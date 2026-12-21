@@ -1,0 +1,472 @@
+/* Local proofing desk. The artwork is never sized by the dimensions of the browser. */
+.lab-page .lab-console {
+  --accent:#124cdb; --soft:#eff4ff; --muted:#52637c; --rule:#dce3ef;
+  border-radius:1.35rem; border:1px solid var(--rule);
+  box-shadow:0 20px 56px -30px #10285838,0 3px 8px #17325b05;
+  background:#fff; position:relative;
+}
+.lab-page .lab-console .console-rail { padding:1rem 1.45rem; gap:.25rem .9rem; border-bottom:1px solid #e5eaf2 }
+.lab-page .console-rail h2 { font-weight:680; letter-spacing:.005em }
+.lab-page .console-rail p { font-size:.83rem; line-height:1.5; color:var(--muted) }
+.lab-page .proof-mark { color:var(--accent); flex:none }
+.lab-console .proof { position:relative; border-radius:0 0 1.35rem 1.35rem; font:500 .89rem/1.45 var(--sans); color:#15233a; background:#fbfcff }
+.lab-console .proof [hidden] { display:none!important }
+.lab-console .proof-grid { display:grid; grid-template-columns:minmax(0,1fr) clamp(25rem,36%,29rem); grid-template-areas:"result quick" "result settings"; grid-template-rows:auto 1fr }
+.lab-console .proof-grid > *, .proof .proof-controls > * { min-width:0 }
+.lab-console .proof :is(button,summary) {
+  appearance:none; background:none; color:inherit; box-shadow:none; margin:0;
+  font:inherit; padding:0; text-align:inherit; border:0; cursor:pointer; border-radius:.65rem;
+  display:flex; align-items:center; justify-content:center; gap:.38rem;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.lab-console .proof button:disabled { cursor:default }
+.lab-console .proof :is(button,summary,input,a,.crop):focus-visible { outline:2px solid #2259ee; outline-offset:2px }
+.lab-console .proof .proof-stage :is(button,input,.crop):focus-visible { outline-color:white }
+.proof .sr-only, .lab-console .proof select.native-sync { clip-path:inset(50%); position:absolute; width:1px; height:1px; min-height:0; pointer-events:none; padding:0; border:0; margin:0; white-space:nowrap; overflow:hidden }
+.proof .native-sync { inset:auto auto 0 0; opacity:0 }
+.proof svg { flex:none; display:block }
+.lab-console .proof-choices, .lab-console .proof-controls {
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:0; padding:1.25rem clamp(1.15rem,1.9vw,1.7rem) 0; background:none;
+}
+.lab-console .proof-controls { padding:0 clamp(1.15rem,1.9vw,1.7rem) 1.45rem; gap:1rem }
+.proof .field-head { display:flex; align-items:center; justify-content:space-between; min-height:1.9rem; margin:0 0 .35rem; gap:.18rem .5rem; flex-wrap:wrap; font-weight:660 }
+.lab-console .proof-choices h3 { display:block; margin:0; font:inherit; color:inherit }
+.proof .field-head :is(#size-note,#variantCount,#provider) { color:var(--muted); font-size:.8rem; font-weight:500; font-variant-numeric:tabular-nums }
+.proof .field-head #provider { font-weight:610; color:#40567d; letter-spacing:.02em }
+.proof .field-head :is(#reset,#original-ratio) { min-height:2rem; color:var(--accent); font-size:.8rem; font-weight:550; gap:.26rem }
+.proof .field-head #original-ratio:disabled { font-weight:470; color:var(--muted) }
+.proof #reset svg { width:1rem; height:1rem }
+.proof .choices, .proof #size-picks, .proof #ratio-picks, .proof .format-row { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:.44rem; position:relative }
+.proof #cases { margin-bottom:.86rem }
+.lab-console .proof :is(.choices,#ratio-picks,#size-picks) button, .lab-console .proof .model-menu summary {
+  background:white; min-height:2.8rem; padding:.4rem .12rem; color:#34445a;
+  box-shadow:0 1px 3px #17325b0a,0 0 0 1px #dde4ef inset; border-radius:.79rem;
+  line-height:1.32; font-size:.855rem; font-weight:550; text-align:center; overflow-wrap:anywhere;
+}
+.lab-console .proof #cases button { flex-direction:column; gap:.45rem; padding:.66rem .15rem .56rem; position:relative; font-weight:610; border-radius:.95rem }
+.lab-console .proof #cases img { width:3.05rem; height:3.05rem; border-radius:.62rem; object-fit:cover; background:transparent; box-shadow:0 2px 6px #071b4629 }
+.lab-console .proof #cases button[aria-pressed=true]::after {
+  content:""; position:absolute; right:.45rem; top:.45rem; width:1rem; height:1rem; border-radius:50%;
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l3 3 5-6' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / cover;
+  box-shadow:0 0 0 2px #edf3ff;
+}
+.proof .variants { padding-bottom:1.17rem; margin-bottom:.92rem; border-bottom:1px solid var(--rule) }
+.lab-console .proof .variants button { flex-direction:column; font-size:.82rem; gap:.36rem; padding:.55rem .06rem; min-height:4.28rem }
+.proof .variants svg { width:1.38rem; height:1.38rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+.proof .ratio-shape { display:block; box-shadow:inset 0 0 0 1.45px currentColor; border-radius:.18rem; font-size:1.25rem; flex:none }
+.proof .variants .ratio-shape { font-size:1.38rem; margin-block:auto }
+.proof .format-row { grid-template-columns:minmax(0,4fr) minmax(0,1fr) }
+.proof .format-row #ratios-menu { position:static }
+.lab-console .proof #ratio-picks button,.lab-console .proof #more-ratios,.lab-console .proof #ratio-options button {
+  flex-direction:column; gap:.3rem; min-height:3.8rem; height:100%; font-size:.8rem; font-weight:560; font-variant-numeric:tabular-nums
+}
+.lab-console .proof #ratio-picks button .ratio-shape,.lab-console .proof #ratio-options button .ratio-shape { margin-block:auto }
+.lab-console .proof #more-ratios { justify-content:space-evenly; gap:0; padding:.37rem 0 }
+.proof #more-ratios i { order:-1; margin:.25rem auto .46rem }
+.lab-console .proof :is(.choices,#ratio-picks,#size-picks,#ratio-options) button[aria-pressed=true], .lab-console .proof .model-menu[open] summary {
+  color:#1047cf; box-shadow:inset 0 0 0 1.5px #608cf8,0 3px 7px #2a55b510;
+  background:linear-gradient(150deg,#f5f9ff,#e6efff); font-weight:650;
+}
+.lab-console .proof #size-picks button:disabled { color:#778398; background:#f0f3f8; box-shadow:none }
+.proof .model-menu { position:relative; min-width:0 }
+.lab-console .proof #model { justify-content:space-between; padding:.75rem 1rem; gap:.65rem; font-size:.91rem }
+.proof #model-value { font-weight:620; color:#1b2d48; flex:1; text-align:left }
+.proof #model::before { content:""; display:block; width:1.26rem; height:1.26rem; background:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' stroke='%23245cde' fill='none' stroke-width='1.65' stroke-linejoin='round'%3E%3Cpath d='M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5'/%3E%3C/svg%3E") center/cover }
+.proof .model-menu summary::-webkit-details-marker { display:none }
+.proof .model-menu i { width:.48rem; height:.48rem; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:rotate(45deg); margin:-.2rem .16rem 0; flex:none }
+.proof .model-menu[open] i { transform:rotate(225deg); translate:0 .18rem }
+.proof :is(#model-options,#ratio-options) {
+  display:grid; grid-template-columns:1fr; position:absolute; inset:calc(100% + .38rem) 0 auto; z-index:10;
+  background:#fffffff7; backdrop-filter:blur(22px); padding:.45rem; border:1px solid #dbe3f2; border-radius:1rem;
+  max-height:min(23rem,var(--menu-room,45vh)); overflow-y:auto; overscroll-behavior:contain;
+  box-shadow:0 18px 38px -7px #182f5d32,0 2px 8px #182f5d0e; gap:.12rem;
+}
+.proof #ratio-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.22rem }
+.proof .model-menu[data-above] :is(#model-options,#ratio-options) { inset:auto 0 calc(100% + .38rem) }
+.proof #model-options button { padding:.53rem .65rem; gap:.45rem; font-weight:590; line-height:1.35; min-height:3rem; text-align:left }
+.proof #model-options button::before { content:""; width:.48rem; height:.48rem; border:1px solid #a9b7ce; border-radius:50%; flex:none; margin-right:.2rem }
+.proof #model-options button[aria-pressed=true]::before { border-color:currentColor; background:currentColor; box-shadow:0 0 0 3px #dce8ff }
+.proof #model-options button[aria-pressed=true] { color:var(--accent); background:var(--soft) }
+.proof #model-options small { color:var(--muted); margin-left:auto; font-weight:480; font-size:.78rem }
+.proof .model-menu button:focus-visible { outline-offset:-2px!important }
+.proof .back-to-proof,.proof .mobile-proof-actions { display:none }
+.proof .size-field { position:relative }
+.lab-console #proof-toast.inline-toast { top:auto; bottom:100%; right:0; width:max-content; max-width:100% }
+.proof #model-options button { display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto auto; gap:.18rem .44rem }
+.proof #model-options button::before { grid-row:1/3 }
+.proof #model-options .model-spec { grid-area:2/2/3/4; font-weight:470; color:var(--muted); font-size:.77rem }
+.proof #model-options small { align-self:center }
+
+
+/* Image, origin locator and controls occupy separate tracks, including in the dialog. */
+.lab-console .proof-result {
+  margin:0; padding:0; min-width:0; position:relative; color:#fff; display:flex; flex-direction:column;
+  background:var(--stage-outer); border-radius:0 0 0 1.32rem; isolation:isolate; overflow:hidden;
+}
+.lab-console .proof-result .proof-stage {
+  --gutter:clamp(.85rem,1.45vw,1.3rem);
+  min-height:28rem; height:auto; flex:1 1 auto; isolation:isolate; display:flex; flex-direction:column;
+  align-items:stretch; justify-content:space-between; gap:1rem; position:relative; padding:var(--gutter) var(--gutter) .9rem;
+  background:radial-gradient(ellipse at 44% 30%,var(--stage-colour),var(--stage-outer) 90%); overflow:hidden;
+}
+.proof .proof-bar { display:flex; align-items:center; justify-content:space-between; flex:none; gap:.4rem; flex-wrap:wrap }
+.proof .glass { display:flex; align-items:center; padding:.2rem; border-radius:2rem;
+  color:#fff; background:#0b101c70; backdrop-filter:blur(20px) saturate(135%);
+  box-shadow:inset 0 0 0 1px #ffffff30,0 .25rem 1rem #0a102210;
+  font-size:.82rem; font-weight:570; }
+.proof .glass button { border-radius:2rem; min-width:2.48rem; min-height:2.36rem; color:#fff; padding:0 .52rem; flex:none; gap:.33rem }
+.proof .glass button svg { width:1.16rem; height:1.16rem }
+.proof .fit-modes button { padding:0 .85rem }
+.proof .glass button[aria-pressed=true] { background:#ffffffef; color:#172336; box-shadow:0 2px 6px #0a112536 }
+.proof .glass button:disabled { opacity:.46 }
+.proof .preview-sheet { display:flex; position:relative; min-height:0; min-width:0; flex:1; gap:1.5rem; container:proofSheet / inline-size }
+.proof :is(.work-mat,.source-pane) {
+  position:relative; flex:1; display:flex; align-items:center; justify-content:center;
+  container-type:size; min-width:0; min-height:0;
+}
+.proof .preview-sheet.paired .source-pane { flex:1.14 }
+.proof .preview-sheet.paired :is(.work-mat,.source-pane) { margin-bottom:1.94rem }
+.proof .preview-sheet :is(#source-caption,#target-caption) {
+  position:absolute; bottom:-1.85rem; text-align:center; font-size:.8rem; font-weight:550;
+  color:#fff; text-shadow:0 1px 4px #10172a99; font-variant-numeric:tabular-nums; word-spacing:.18em
+}
+.proof .preview-sheet :is(.crop,.origin-map) {
+  width:min(100cqw,calc(100cqh * var(--ratio))); max-width:100%; aspect-ratio:var(--ratio);
+  position:relative; isolation:isolate; overflow:hidden; user-select:none; -webkit-user-select:none;
+  border-radius:.22rem; outline:1px solid #fff4;
+  box-shadow:0 12px 34px -4px #04061752,0 3px 6px #04061724; background:var(--stage-outer);
+}
+.proof .preview-sheet .origin-map {
+  aspect-ratio:var(--native); width:min(100cqw,calc(100cqh * var(--native)));
+  background:var(--source-image,none) center/contain no-repeat;
+}
+.proof .map-window { position:absolute; box-shadow:inset 0 0 0 2px #fff,0 0 0 2000px #02031179 }
+.proof .crop.pannable { cursor:grab; touch-action:pan-y pinch-zoom }
+.proof .crop.pannable:active { cursor:grabbing }
+.lab-console .proof .proof-stage .crop img#art {
+  display:block; position:absolute; max-width:none; max-height:none; inset:auto; transform:translate(-50%,-50%); object-fit:fill;
+  scale:none; translate:none; rotate:none; pointer-events:none; opacity:1; border-radius:0; animation:none; margin:0;
+}
+.proof .crop .rule-thirds { position:absolute; inset:0; pointer-events:none;
+  --thirds:transparent calc(33.333% - .5px),#fffd calc(33.333% - .5px) calc(33.333% + .5px),transparent calc(33.333% + .5px) calc(66.667% - .5px),#fffd calc(66.667% - .5px) calc(66.667% + .5px),transparent calc(66.667% + .5px);
+  background:linear-gradient(to right,var(--thirds)),linear-gradient(to bottom,var(--thirds)); filter:drop-shadow(0 0 1px #0007)
+}
+.proof #proof-media-status { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:100%; border-radius:1rem; background:#111929e6; padding:.75rem 1rem; text-align:center; color:white }
+.proof #proof-media-status button { margin:.45rem auto 0; background:white; padding:.45rem 1.1rem; color:#143561; min-height:2.75rem }
+.proof .zoom-tools { align-self:center; flex:none; max-width:100%; padding:.16rem .3rem }
+.proof .zoom-tools button { min-width:2.42rem }
+.proof .zoom-tools output { width:3.55rem; font:550 .81rem/1.6 ui-monospace,Consolas,monospace; text-align:center; border-right:1px solid #fff4; margin-right:.2rem; padding-right:.24rem }
+.proof #zoom { appearance:none; height:2.3rem; outline-offset:1px; width:clamp(4.2rem,12vw,8.75rem); min-width:1.65rem; cursor:pointer; border-radius:1rem; margin:0; background:transparent; padding:0; touch-action:pan-y }
+.proof #zoom::-webkit-slider-runnable-track { height:3px; border-radius:1rem; background:linear-gradient(90deg,#fff var(--filled),#ffffff4d var(--filled)) }
+.proof #zoom::-webkit-slider-thumb { appearance:none; background:white; margin-top:-6px; width:15px; height:15px; border-radius:50%; box-shadow:0 1px 4px #04081755 }
+.proof #zoom::-moz-range-track { height:3px; background:#ffffff5c }
+.proof #zoom::-moz-range-progress { background:white }
+.proof #zoom::-moz-range-thumb { background:white; border:0; width:15px; height:15px }
+.lab-console .proof-result figcaption { padding:.95rem 1.55rem 1.16rem; display:grid; gap:.25rem; color:white; background:var(--stage-outer); border-top:1px solid #ffffff24 }
+.proof .caption-line,.proof .advice,.proof .caption-line>div { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.25rem .55rem }
+.lab-console .proof-result figcaption small { color:#ffffffd9; font:540 .88rem/1.5 var(--sans); display:inline-flex; align-items:center; gap:.58rem }
+.proof #subtitle::after { content:""; height:.88rem; width:1px; background:#ffffff60 }
+.lab-console .proof-result figcaption strong { font:640 1.13rem/1.5 var(--sans); color:white; letter-spacing:.01em }
+.proof #ratioOut { color:#fff; font:550 .84rem/1.5 ui-monospace,Consolas,monospace; white-space:pre }
+.lab-console .proof-result figcaption .sample-rationale { margin:0; padding:0; font:450 .88rem/1.58 var(--sans); color:#ffffffd6; text-wrap:pretty }
+.proof .advice { min-height:2rem }
+.proof #use-draft { color:white; border-radius:2rem; background:#ffffff18; box-shadow:inset 0 0 0 1px #ffffff35; padding:.36rem .84rem; font-size:.81rem; min-height:2rem }
+.proof #use-draft:focus-visible { outline-color:white }
+.proof #proof-view { margin:auto; width:min(94vw,97rem); max-width:none; height:92vh; height:92dvh; max-height:none; padding:0; border:0; color:#fff; border-radius:1.35rem; background:var(--stage-outer) }
+.proof #proof-view::backdrop { background:#050a17d9; backdrop-filter:blur(8px) }
+.proof #proof-view .proof-result { height:100%; border-radius:inherit }
+.proof #proof-view .proof-stage { min-height:0 }
+.proof #proof-view .crop.pannable { touch-action:pinch-zoom }
+.proof #proof-view #expand-proof { padding:0 .85rem }
+.proof #proof-view #expand-proof svg { display:none }
+html:has(#proof-view[open]) { overflow:hidden }
+@container proofSheet (max-width:27rem) {
+ .proof .preview-sheet.paired .source-pane, .proof .preview-sheet #target-caption { display:none }
+ .proof .preview-sheet.paired .work-mat { margin-bottom:0 }
+}
+
+@media (max-width:62rem) {
+ .lab-console .proof-grid { grid-template-columns:minmax(0,1fr) 22.5rem }
+ .lab-console .proof :is(.proof-choices,.proof-controls) { padding-inline:1rem }
+ .lab-console .proof-result .proof-stage { padding-inline:.75rem }
+ .lab-console .proof-result figcaption { padding:1rem }
+}
+@media (max-width:52rem) {
+ .lab-page .lab-console .console-rail { padding:.8rem 1rem; align-items:flex-start }
+ .lab-page .console-rail p { font-size:.78rem }
+ .lab-console .proof-grid { display:flex; flex-direction:column }
+ .lab-console .proof-grid .proof-choices { order:0; padding:.58rem .88rem .95rem; gap:0 }
+ .lab-console .proof-result { order:1; border-radius:0 }
+ .lab-console .proof-grid .proof-controls { order:2; padding:1rem; gap:.7rem }
+ .lab-console .proof-result .proof-stage { height:clamp(22rem,92vw,32rem); min-height:0; flex:none; padding:.72rem; gap:.73rem }
+ .proof #proof-view .proof-stage { flex:1; height:auto }
+ .lab-console .proof .field-head { font-size:.85rem; min-height:1.6rem; margin-bottom:.32rem }
+ .lab-console .proof #cases { margin-bottom:.65rem }
+ .lab-console .proof #cases button { flex-direction:row; padding:.42rem .1rem; gap:.32rem; font-size:.8rem; min-height:3.22rem; border-radius:.75rem }
+ .lab-console .proof #cases img { width:1.78rem; height:2.08rem; border-radius:.38rem }
+ .lab-console .proof #cases button[aria-pressed=true]::after { display:none }
+ .lab-console .proof .variants { padding:0; border:0; margin:0 }
+ .lab-console .proof .variants button { font-size:.785rem; min-height:3.5rem; padding:.38rem .05rem; gap:.22rem }
+ .lab-console .proof .variants :is(.ratio-shape,svg) { font-size:1.12rem; max-height:1.12rem }
+ .proof .glass button { min-width:2.55rem; min-height:2.55rem }
+ .proof .glass button svg { width:1.08rem; height:1.08rem }
+ .proof .fit-modes button { padding:0 .68rem }
+ .proof #zoom { width:26vw }
+ .lab-console .proof-result figcaption { padding:.78rem .95rem .9rem; gap:.36rem }
+ .lab-console .proof-result figcaption .sample-rationale,.proof #ratioOut { font-size:.8rem }
+ .lab-console .proof-result figcaption strong { font-size:1rem }
+ .proof .advice { gap:.56rem }
+ .proof .advice #use-draft { min-height:2.35rem }
+ .proof .mobile-proof-actions { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; padding-top:.24rem }
+ .lab-console .proof #quick-save { color:white; background:var(--accent); font-weight:590; border-radius:.8rem }
+ .lab-console .proof #quick-save:disabled { opacity:.5 }
+ .proof .back-to-proof { display:flex; justify-content:center; align-items:center; gap:.44rem; min-height:2.75rem; background:#edf3ff; border-radius:.8rem; color:var(--accent); font-weight:580; text-decoration:none }
+ .proof .back-to-proof::before { content:"↑" }
+ .proof #proof-view { width:97vw; height:95dvh; border-radius:1.1rem }
+}
+@media(max-width:26rem) {
+ .lab-console .proof :is(.choices,.format-row,#ratio-picks,#size-picks) { gap:.28rem }
+ .lab-page .lab-console .console-rail { gap:.28rem; }
+ .lab-console .proof .proof-grid :is(.proof-choices,.proof-controls) { padding-inline:.72rem }
+ .lab-console .proof .variants button { font-size:.76rem }
+ .proof .glass button { gap:.23rem; font-size:.78rem }
+ .proof .fit-modes button { padding:0 .52rem }
+}
+@media(max-width:23rem) {
+ .lab-console .proof #cases button { flex-direction:column; gap:.25rem; font-size:.76rem }
+ .lab-console .proof .variants button { font-size:.71rem }
+ .proof .fit-modes button { padding:0 .54rem }
+ .proof .fit-modes button svg { display:none }
+ .proof .glass button { min-width:2.45rem }
+ .proof .zoom-tools output { width:3.1rem }
+ .lab-console .proof :is(#ratio-picks,#ratio-options) button { font-size:.73rem }
+ .proof #model-options button { padding:.38rem; font-size:.8rem }
+}
+@media(max-height:32rem) {
+ .proof #proof-view { width:99vw; height:98dvh }
+ .proof #proof-view .proof-stage { padding:.48rem; gap:.45rem }
+ .proof #proof-view figcaption { display:none }
+}
+@media(hover:hover) {
+ .lab-console .proof :is(.choices,#ratio-picks,#ratio-options,#size-picks,#model-options) button:not(:disabled,[aria-pressed=true]):hover,.lab-console .proof .model-menu summary:hover {
+  background:#eff4fd; color:var(--accent); box-shadow:0 0 0 1px #bdd0f6 inset
+ }
+ .proof .glass button:not(:disabled,[aria-pressed=true]):hover, .proof #use-draft:hover { background:#ffffff36 }
+ .proof .field-head button:not(:disabled):hover { text-decoration:underline; text-underline-offset:3px }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .lab-console .proof :is(button,summary,.model-menu i,#cases img) { transition:background-color .18s,color .18s,box-shadow .18s,transform .23s cubic-bezier(.2,.75,.23,1) }
+ .lab-console .proof button:not(:disabled):active { transform:scale(.965) }
+ .proof #cases button[aria-pressed=true] img { transform:translateY(-1px) scale(1.035) }
+ .proof .model-menu[open] :is(#ratio-options,#model-options),.proof #proof-view[open] { animation:proof-open .22s ease-out }
+ .lab-console .proof .proof-result .proof-stage img#art:not([hidden]) { animation:proof-in .18s ease-out }
+ @keyframes proof-open { from { opacity:0; transform:translateY(.35rem) scale(.985) } }
+ @keyframes proof-in { from { opacity:.2 } }
+}
+@media (forced-colors:active) {
+ .lab-console .proof :is(button,summary,.ratio-shape) { border:1px solid ButtonText }
+ .lab-console .proof button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+ .proof #zoom { appearance:auto }
+}
+/* A single primary action saves a local raster including the crop, without guides. */
+.lab-page .lab-console .console-rail { position:relative; align-items:center; padding-block:.76rem }
+.lab-console .console-rail .proof-actions { gap:1rem }
+.lab-console #save-proof { display:inline-flex; align-items:center; gap:.38rem; justify-content:center; border:none; min-height:2.55rem; border-radius:2rem; font:600 .84rem/1.25 var(--sans); background:#124cdb; color:white; padding:0 1.06rem; cursor:pointer; box-shadow:0 2px 6px #124cdb23,inset 0 1px 0 #ffffff26 }
+.lab-console #save-proof:hover { background:#0d40bf }
+.lab-console #save-proof:disabled { opacity:.55; cursor:default }
+.lab-console #save-proof[hidden],.lab-console #proof-toast[hidden] { display:none }
+.lab-console #proof-toast { position:absolute; top:calc(100% + .65rem); right:.75rem; max-width:calc(100% - 1.5rem); z-index:20; pointer-events:none; padding:.76rem 1.12rem; font-size:.87rem; background:#0f1b34f2; color:white; border-radius:.84rem; box-shadow:0 6px 20px #0b1b3d33 }
+.proof .preview-sheet .origin-map.can-aim { cursor:crosshair; touch-action:pan-y pinch-zoom }
+.proof .origin-map.can-aim .map-window { cursor:grab }
+.proof #proof-view .origin-map.can-aim { touch-action:pinch-zoom }
+.proof .preview-sheet .origin-map.can-aim:active { cursor:grabbing }
+.proof .preview-sheet.paired::before { content:""; position:absolute; left:54%; top:calc(50% - 1rem); width:1.44rem; height:1.44rem; transform:translate(-50%,-50%); opacity:.85; background:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' stroke='white' fill='none' stroke-linecap='round' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat }
+.proof .preview-sheet.paired .source-pane { padding-right:.92rem }
+.proof .preview-sheet.paired .work-mat { padding-left:.92rem }
+@media(max-width:62rem) {
+ .lab-console .proof-grid .preview-sheet.paired::before { display:none }
+}
+@container proofSheet (max-width:27rem) {
+ .proof .preview-sheet.paired .work-mat { padding:0 }
+}
+@media (min-width:52.01rem) and (max-height:51rem) {
+ .lab-page .lab-console .console-rail { padding-block:.45rem }
+ .lab-console .proof-grid .proof-choices { padding-top:.52rem }
+ .lab-console .proof-grid .proof-controls { gap:.56rem; padding-bottom:.78rem }
+ .lab-console .proof-grid .field-head { margin-bottom:.26rem; min-height:1.42rem }
+ .lab-console .proof-grid #cases { margin-bottom:.56rem }
+ .lab-console .proof-grid #cases button { padding:.49rem .12rem; gap:.28rem }
+ .lab-console .proof-grid #cases img { width:2.34rem; height:2.34rem }
+ .lab-console .proof .variants { padding-bottom:.72rem; margin-bottom:.66rem }
+ .lab-console .proof .variants button,.lab-console .proof #ratio-picks button,.lab-console .proof #more-ratios { padding-block:.36rem; min-height:3.38rem }
+ .lab-console .proof-grid .proof-stage { min-height:23.3rem; gap:.6rem; padding:.85rem 1rem .72rem }
+ .lab-console .proof-grid .proof-result figcaption { padding-block:.66rem .82rem }
+}
+@media(max-width:52rem) {
+ .lab-page .lab-console .console-rail { padding:.67rem .9rem }
+ .lab-page .lab-console .console-rail .proof-actions { gap:.45rem }
+ .lab-console #save-proof { min-height:2.6rem; font-size:.8rem; padding-inline:.9rem }
+ .lab-page .console-rail h2 { font-size:.96rem }
+ .lab-console .proof-grid .preview-sheet.paired::before { display:none }
+}
+@media(max-width:38rem) {
+ .lab-page .lab-console .console-rail { display:grid; grid-template-columns:1fr auto; row-gap:.12rem; column-gap:.5rem; padding:.7rem .85rem }
+ .lab-page .lab-console .console-rail .proof-actions { display:contents }
+ .lab-page .lab-console .console-rail .proof-actions p { grid-column:1; font-size:.75rem; line-height:1.45; padding-left:1.57rem }
+ .lab-page .lab-console .console-rail>div:first-child { gap:.4rem }
+ .lab-page .console-rail .proof-mark { width:1.16rem }
+ .lab-console #save-proof { grid-area:1/2/3; padding-inline:.75rem; gap:.25rem }
+}
+@media(max-width:22rem) {
+ .lab-page .lab-console .console-rail .proof-actions p { padding-left:0 }
+ .lab-page .lab-console .console-rail .proof-mark { display:none }
+ .lab-console #save-proof { padding-inline:.63rem }
+ .lab-page .lab-console .console-rail h2 { font-size:.88rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .lab-console #save-proof { transition:background-color .18s,transform .2s }
+ .lab-console #save-proof:not(:disabled):active { transform:scale(.97) }
+ .lab-console #proof-toast:not([hidden]) { animation:proof-open .16s ease-out }
+}
+/* The three Sculta sets have two cameras each. The stage follows the target format. */
+.proof #set-layer {
+  position:absolute; inset:0; isolation:isolate; overflow:hidden; z-index:-2; pointer-events:none;
+  transform:scale(var(--lens,1)); transform-origin:50% 55%;
+}
+.proof #set-layer img {
+  position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  object-fit:cover; object-position:50% 54%; scale:none; translate:none; transform:none; opacity:1;
+}
+.lab-console .proof-result .proof-stage::after { display:none }
+.lab-console .proof-result .proof-stage::before {
+  background:linear-gradient(180deg,#07112866 0%,#07112808 23%,transparent 70%,#040a1c62 100%),
+    radial-gradient(ellipse at center,#0b122333 0%,#080f2226 62%,#080c173b 100%);
+}
+.proof .preview-sheet .crop {
+  outline:1px solid #ffffff80;
+  box-shadow:0 2px 3px #10182538,0 17px 28px -8px #09102352,0 32px 68px -12px #0810204d;
+}
+.proof .crop.has-margins::before {
+  content:""; position:absolute; inset:0; pointer-events:none; background:
+   linear-gradient(#080e1c36,#080e1c36),var(--scene-image,none) center/cover no-repeat;
+}
+.proof .proof-stage .glass { background:#080f20a3; backdrop-filter:blur(18px) saturate(145%); box-shadow:0 3px 9px #01091a12,inset 0 0 0 1px #ffffff30 }
+.proof #view-set { padding-inline:.85rem }
+.proof #set-note {
+  pointer-events:none; position:absolute; bottom:1.32rem; color:white;
+  left:50%; translate:-50% 0; font-size:.82rem; font-weight:580; white-space:pre;
+  letter-spacing:.02em; padding:.48rem 1rem; background:#08132ca6; border-radius:2rem; backdrop-filter:blur(16px)
+}
+.proof .proof-stage.solo :is(.fit-modes,.preview-sheet,.zoom-tools) { opacity:0; visibility:hidden; pointer-events:none }
+.proof .proof-stage.set-extended:not(.solo) #set-layer {
+  transform:scale(1.12); filter:blur(6px) brightness(.72) saturate(.88);
+}
+.proof .proof-stage.solo #set-layer { transform:none }
+.proof .proof-stage.solo::before { opacity:.28 }
+.proof .proof-stage.solo #guide-toggle { display:none }
+.proof .proof-stage .tool-group { margin-left:auto }
+.proof .preview-sheet :is(#source-caption,#target-caption) {
+  border-radius:1.5rem; background:#0b112aa1; backdrop-filter:blur(14px); padding:.17rem .7rem; bottom:-2.1rem; font-size:.78rem;
+}
+.proof .preview-sheet.paired :is(.source-pane,.work-mat) { margin-bottom:2.15rem }
+.lab-console .proof-grid .proof-stage {
+  --rest:clamp(24rem,calc(100vh - 20rem),30rem);
+  --extra:clamp(3.8rem,calc(100vh - 48rem),9.5rem);
+  flex:1 0 auto; min-height:0; height:calc(var(--rest) + var(--shape,.5)*var(--extra));
+}
+.lab-console .proof-grid .proof-result { align-self:stretch }
+.lab-console .proof-grid .proof-controls {
+  align-content:space-between;
+  margin-bottom:0;
+  gap:calc(.63rem + .72rem * var(--shape,.5));
+}
+.lab-console .proof-grid .proof-choices {
+  padding-top:calc(.8rem + .9rem * var(--shape,.5));
+}
+.lab-console .proof-grid .proof-choices #cases { margin-bottom:calc(.6rem + .67rem * var(--shape,.5)) }
+.lab-console .proof-grid .proof-choices .variants { margin-bottom:calc(.68rem + .72rem * var(--shape,.5)); padding-bottom:calc(.78rem + .64rem * var(--shape,.5)) }
+.lab-console .proof-grid .proof-stage .preview-sheet:not(.paired) {
+  margin-inline:clamp(.4rem,1.5vw,1.6rem);
+}
+@container proofSheet (max-width:27rem) {
+ .proof .preview-sheet.paired .work-mat { margin-bottom:0 }
+}
+@media(min-width:52.01rem) {
+ .lab-console .proof[data-layout=wide] #cases button { flex-direction:row; gap:.5rem; padding:.52rem .12rem; min-height:4rem }
+ .lab-console .proof[data-layout=wide] #cases img { width:2.2rem; height:2.62rem; border-radius:.43rem }
+ .lab-console .proof[data-layout=wide] #cases button::after { display:none }
+ .lab-console .proof[data-layout=wide] .proof-grid .proof-controls { padding-bottom:1.1rem }
+ .lab-console .proof .proof-grid .preview-sheet :is(.source-pane,.work-mat) { min-height:0 }
+ .lab-console .proof[data-layout=tall] .proof-controls { padding-bottom:1.65rem }
+}
+@media(min-width:52.01rem) and (max-width:62rem) {
+ .lab-console .proof-grid #view-set span { display:none }
+ .lab-console .proof-grid #view-set { padding-inline:.52rem }
+ .lab-console .proof[data-layout=wide] #cases button { gap:.34rem; font-size:.8rem }
+ .lab-console .proof[data-layout=wide] #cases img { width:1.76rem; height:2.1rem }
+}
+@media(min-width:52.01rem) and (max-height:51rem) {
+ .lab-console .proof-grid .proof-stage { --rest:20.8rem; --extra:clamp(5.8rem,calc(100vh - 39rem),8.25rem) }
+ .lab-console .proof-grid .proof-choices { padding-top:calc(.34rem + .23rem * var(--shape,.5)) }
+ .lab-console .proof-grid .proof-controls { gap:calc(.34rem + .33rem * var(--shape,.5)); padding-bottom:.61rem }
+ .lab-console .proof-grid .proof-choices #cases { margin-bottom:.5rem }
+ .lab-console .proof-grid .proof-choices .variants { margin-bottom:.53rem; padding-bottom:.63rem }
+ .lab-console .proof[data-layout=wide] #cases button { min-height:3.25rem; padding-block:.38rem }
+ .lab-console .proof[data-layout=wide] #cases img { width:1.8rem; height:2.13rem }
+ .lab-console .proof[data-layout] .proof-grid .proof-controls { padding-bottom:.75rem }
+}
+@media(max-width:52rem) {
+ .lab-console .proof-grid .proof-stage {
+   --rest:clamp(18.8rem,69vw,27.5rem); --extra:clamp(6.2rem,42vw,12.5rem);
+   flex:none; height:min(calc(var(--rest) + var(--shape,.5)*var(--extra)),max(22rem,67svh));
+ }
+ .lab-console .proof-grid .proof-choices .variants { padding:0; margin:0 }
+ .lab-console .proof-grid .proof-choices #cases { margin-bottom:.65rem }
+ .lab-console .proof-grid .proof-choices { padding-top:.58rem }
+ .lab-console .proof-grid .proof-controls { gap:.7rem }
+ .lab-console .proof-grid .proof-stage .preview-sheet:not(.paired) { margin-inline:.13rem }
+ .proof .proof-stage #set-layer img { object-position:50% center }
+}
+@media(max-width:33rem) {
+ .proof #view-set span { display:none }
+ .proof #view-set { padding-inline:.5rem }
+ .proof .solo #view-set span { display:inline }
+ .proof .solo .fit-modes { position:absolute }
+ .proof .solo .proof-bar { justify-content:flex-end }
+ .proof .proof-bar { gap:.24rem }
+ .proof .preview-sheet.paired .work-mat { margin:0 }
+}
+@media(max-width:24rem) {
+ .proof .fit-modes button svg { display:none }
+ .lab-console .proof .proof-bar button { min-width:2.5rem; padding-inline:.5rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .proof .proof-stage :is(.preview-sheet,.fit-modes,.zoom-tools) { transition:opacity .22s ease,visibility .22s }
+ .proof .proof-stage::before { transition:opacity .32s ease }
+ .proof #set-layer { transition:transform .58s cubic-bezier(.23,.7,.19,1),filter .35s ease }
+ .proof #set-layer img { animation:set-expose .28s ease-out }
+ .lab-console .proof[data-framed] .proof-grid .proof-stage { transition:height .34s cubic-bezier(.22,.7,.2,1) }
+ @keyframes set-expose { from { opacity:.48 } }
+}
+
+/* Panoramas have room for an original above the strip, even on phones. */
+.proof .preview-sheet.stacked { flex-direction:column; gap:.68rem }
+.proof .preview-sheet.stacked::before { display:none }
+.proof .preview-sheet.stacked :is(.work-mat,.source-pane) {
+  display:flex; flex:1 1 0; padding:0; margin:0;
+}
+.proof .preview-sheet.stacked :is(#source-caption,#target-caption) {
+  display:block; bottom:auto; top:50%; left:.3rem; translate:0 -50%; font-size:.72rem; padding:.22rem .58rem
+}
+.proof .preview-sheet.stacked #target-caption { display:none }
+.proof .preview-sheet.stacked .source-pane { flex:1.25 }
+.proof .preview-sheet.stacked .work-mat { flex:1 }
+@container proofSheet (max-width:29rem) {
+ .proof .preview-sheet.stacked #source-caption { display:none }
+ .proof .preview-sheet.stacked .source-pane { flex:1.42 }
+ .proof .preview-sheet.stacked .origin-map { max-width:80% }
+}
+@media (max-width:33rem) {
+ .lab-console .proof .solo .fit-modes { visibility:hidden }
+ .lab-console .proof .solo .tool-group { z-index:1 }
+}

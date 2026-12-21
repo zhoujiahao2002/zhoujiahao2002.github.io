@@ -1,0 +1,145 @@
+.mu-loading .mu-tools[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.mu-loading .mu-preview{position:absolute;max-height:94%;object-fit:contain}
+/* The scene and its shadow share a focal point. Never transform a hit area or a text column. */
+@media screen and (prefers-reduced-motion:no-preference){
+ .folio-range.is-pinned .folio-pin{translate:0 var(--coast,0px)}
+ .folio-range .folio-pin{
+   --look-x:0;--look-y:0;--light:0;
+   --seen:calc(1 - var(--drift,0));
+ }
+ .folio-range.is-pinned .folio-rail{
+   opacity:calc(.37 + .63 * var(--seen));
+   translate:0 calc(16px * var(--edge,0));
+ }
+ .folio-range.is-pinned .folio-rail:focus-within{opacity:1;translate:none}
+ .folio-range.is-pinned .folio-rail>svg{
+   transform:translate(calc(3.5px * var(--look-x)),calc(6px * var(--edge,0) + 2px * var(--look-y)))
+     rotate(calc(-5deg * var(--edge,0) + var(--look-x) * 2deg));
+ }
+ .folio-range.is-pinned .folio-work:not(:focus-within){opacity:calc(.79 + .21 * var(--seen))}
+ .folio-range .folio-line{
+   transition:opacity .15s,visibility 0s .15s,translate .25s cubic-bezier(.22,.7,.18,1);
+ }
+ .folio-range.is-pinned .folio-line[aria-hidden=true]{translate:0 -6px}
+ .folio-range.is-pinned .folio-rail[data-direction=back] .folio-line[aria-hidden=true]{translate:0 6px}
+ .folio-range.is-pinned .folio-line[aria-hidden=false]{
+   visibility:visible;transition:none;animation:folio-read .32s .055s cubic-bezier(.2,.75,.24,1) both;
+ }
+ .folio-pin .folio-tabs{transform-origin:right;scale:calc(.83 + .17 * var(--seen,1)) 1}
+ .folio-pin .folio-tabs:focus-within{scale:1}
+ .folio-range.is-pinned .folio-work:not(:focus-within) :is(.audio-plates .exhibit,.export-spread .exhibit,.gate-sheet,.path-table>div,.pc-proof-leaves,.kit-pattern,.kit-flip,.kit-stamp,.mu-theater iframe,.jewel-illustration){
+   scale:calc(1 - .036 * var(--drift,0));
+ }
+ .register-needle,.gold-catch,.scent-catch{opacity:0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ /* Chapter covers. The graduated ring sits behind the moving model. */
+ .scene-art{--look-x:0;--look-y:0;--light:0}
+ .scene-art .scene-orbit{
+   translate:calc(-10px * var(--look-x)) calc(-7px * var(--look-y));
+   scale:calc(1 + .018 * var(--light));
+ }
+ .scene-art .scene-orbit::after{translate:calc(-4px * var(--look-x)) calc(-4px * var(--look-y))}
+ .scene-art .scene-orbit::before{
+   background:radial-gradient(closest-side at calc(50% + 24% * var(--look-x)) calc(50% + 24% * var(--look-y)),rgb(var(--beam)/calc(.25 * var(--light))),transparent);
+ }
+ .scene-art .pc-contact{translate:calc(-6px * var(--look-x)) calc(-3px * var(--look-y))}
+ .scene-art .house-model [data-gift-shadow]{translate:calc(-8px * var(--look-x)) 0}
+ /* Artwork proofs. The brightest layer is the print nearest the pointer. */
+ .folio-range[data-folio=exports] .layout-register{
+   translate:calc(-4px * var(--look-x)) calc(-3px * var(--look-y));
+   opacity:calc(.92 - .54 * var(--playhead,0) + .22 * var(--light));
+ }
+ .layout-register .register-needle{
+   translate:calc(50% + 46% * var(--look-x)) 0;
+   opacity:calc(.83 * var(--light));stroke:#285ed6;stroke-dasharray:30 2 11 3 30 2 11 5 1 6;stroke-width:.88;
+ }
+ .lab-page .folio-range .export-spread .exhibit a{
+   rotate:y calc(3.25deg * var(--look-x));
+   translate:calc(4px * var(--look-x)) calc(3px * var(--look-y) - 7px * var(--near,0));
+   box-shadow:calc(-5px * var(--look-x)) calc(14px * var(--stack) + 10px * var(--near,0))
+    calc(24px * var(--stack) + 18px * var(--near,0)) rgb(33 37 71 / .15);
+ }
+ .lab-page .folio-range .audio-wing{
+   rotate:y calc(3.2deg * var(--look-x));
+   translate:calc(5px * var(--look-x)) calc(3px * var(--look-y) - 5px * var(--near,0));
+ }
+ .folio-range :is(.audio-wing,.export-spread a)::before{
+   content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+   border-radius:inherit;opacity:calc(.27 * var(--light) + .73 * var(--near,0));
+   background:linear-gradient(110deg,transparent 26%,#fcffff25 44%,#f2ffff0a 51%,transparent 68%) no-repeat;
+   background-size:235% 100%;
+   background-position:calc(50% - 46% * var(--look-x)) 0;
+   box-shadow:inset 0 1px 0 #fff6;
+ }
+ .sound-wing{--sign:1}
+ .sound-wing+.sound-wing{--sign:-1}
+ .sound-layer{
+   transform-origin:50% 50%;transform-box:view-box;
+   transform:translate(calc((5px + 6px * var(--stratum)) * var(--look-x) * var(--sign)),
+             calc((23px + 10px * var(--stratum)) * var(--look-y) * var(--sign)))
+     scale(1,calc(1 + .08 * var(--light) - .18 * var(--look-x) * var(--sign)));
+ }
+ .sound-layer circle{r:calc(1.75px + 1.3px * var(--light))}
+ .folio-range[data-folio=audio] .folio-work::before{
+   content:'';position:absolute;inset:0;opacity:var(--light);pointer-events:none;
+   background:radial-gradient(ellipse 38% 80% at calc(50% + var(--look-x) * 45%) calc(50% + var(--look-y) * 35%),#4579d655,transparent);
+ }
+ /* Blue paper and foil. Light and shadow separate without altering the hinges. */
+ .folio-range .gate-sheet{
+   transform:rotateX(calc(var(--lean) - 2.7deg * var(--look-y))) rotateY(calc(4deg * var(--look-x))) scale(var(--lift));
+ }
+ .gate-room::before,.path-table::after{translate:calc(-10px * var(--look-x,0)) calc(-3px * var(--look-y,0))}
+ .gate-room .gate-center::after,.gate-room .gate-wing :is(i,b)::before,.path-print::after,.path-glass::after{
+   content:'';position:absolute;inset:0;opacity:var(--light,0);pointer-events:none;
+   background:linear-gradient(112deg,transparent 25%,#79b8ff0a 37%,#ffdfa22b 45%,#fffcec0d 53%,transparent 62%);
+   background-size:255% 110%;background-position:calc(50% - 54% * var(--look-x,0) + var(--shift,0%)) calc(50% - 50% * var(--look-y,0));
+ }
+ .gate-left i,.gate-right b{--shift:45%}
+ .gate-right i,.gate-left b{--shift:-45%}
+ .folio-range .jewel-plane{width:min(100%,28rem);margin-inline:auto}
+ .folio-range .jewel-illustration{
+    transform:perspective(64rem) rotateY(calc(3.8deg * var(--look-x))) rotateX(calc(-2.6deg * var(--look-y)));
+ }
+ .folio-range .path-pack,.folio-range .path-glass{
+   rotate:y calc(4.4deg * var(--look-x));
+   translate:calc(.28rem * var(--look-x)) calc(.2rem * var(--look-y));
+ }
+ .folio-range .path-glass{translate:calc(.67rem * var(--look-x)) calc(.39rem * var(--look-y))}
+ .path-table::before{translate:calc(-8px * var(--look-x,0)) calc(-6px * var(--look-y,0))}
+ .folio-range .gold-spacing{translate:calc(5px * var(--look-x)) calc(4px * var(--look-y))}
+ .gold-catch,.scent-catch{
+   stroke-dasharray:.036 1;stroke-dashoffset:calc(-.48 - .45 * var(--look-x));
+   stroke-width:3;stroke-linecap:round;stroke:#fffad2;
+   opacity:calc(var(--exposed,0) * var(--light));
+ }
+ /* Product studies. The artwork turns, the proof notes keep their original baseline. */
+ #pixel .folio-range .pc-proof-leaf{
+   rotate:y calc(4.5deg * var(--look-x));
+   translate:calc(var(--look-x) * 6px) calc(var(--look-y) * 4px);
+ }
+ #pixel .folio-range .faces [data-side=pair] .zoomable img{
+   rotate:y calc(3deg * var(--look-x));
+   translate:calc(var(--look-x) * -4px) calc(var(--look-y) * -3px);
+ }
+ #pixel .folio-range .pc-street-rack .pc-street-card{
+   background-position:calc(50% + var(--look-x) * (12% - 3% * var(--slot))) 50%;
+ }
+ #pixel .folio-range .pc-street-rack .zoomable img{
+   rotate:y calc(3deg * var(--look-x));
+   translate:calc(-3px * var(--look-x)) calc(-3px * var(--look-y));
+ }
+ .folio-range .kit-pattern{translate:calc(-6px * var(--look-x)) calc(-4px * var(--look-y))}
+ .folio-range .kit-stamp{translate:calc(12px * var(--look-x)) calc(8px * var(--look-y));rotate:calc(4deg * var(--look-x))}
+ .folio-range .kit-flip{
+    transform:rotate(6deg) rotateY(calc(5deg * var(--look-x))) rotateX(calc(-4deg * var(--look-y)));
+    translate:calc(4px * var(--look-x)) calc(3px * var(--look-y));
+ }
+ .bottle-orbits{
+   translate:calc(-10px * var(--look-x)) calc(-7px * var(--look-y));
+   rotate:calc(var(--look-x) * 3.5deg);
+ }
+ .scent-catch{stroke:inherit;stroke-width:2.4;stroke-dasharray:.024 1}
+ .bottle-orbits :nth-child(3),.bottle-orbits :nth-child(4){translate:calc(-5px * var(--look-x)) calc(-3px * var(--look-y))}
+ .bottle-orbits :nth-child(5),.bottle-orbits :nth-child(6){translate:calc(-10px * var(--look-x)) calc(-7px * var(--look-y))}
+}

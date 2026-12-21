@@ -1,0 +1,10 @@
+.s61-media,.s61-media canvas.s61-canvas,.s61-media .s61-tile,[data-still61]{position:absolute!important;display:block;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:contain;pointer-events:none;user-select:none;transform:none!important}
+.s61-media{container-type:size}
+.s61-tile{margin:auto;visibility:hidden;background-repeat:no-repeat;aspect-ratio:3/5;width:min(100cqw,60cqh)!important;height:min(100cqh,166.667cqw)!important}
+.s61-bottle,.s61-box,.s61-proof{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;cursor:grab}
+.s61-box .s61-tile{aspect-ratio:26/21;width:min(100cqw,123.81cqh)!important;height:min(100cqh,80.769cqw)!important}
+.s61-oldhead .s61-tile{aspect-ratio:4/3;width:min(100cqw,133.33cqh)!important;height:min(100cqh,75cqw)!important}
+.s61-media.plotted61:not(.on61) .s61-tile{visibility:visible}
+:has(>.s61-media:is(.plotted61,.on61))>[data-still61],.s61-oldhead:has(.s61-media:is(.plotted61,.on61))>img{opacity:0!important}
+.held61{cursor:grabbing}
+@supports not (width:1cqw){.s61-media .s61-tile{width:60%!important;max-width:100%;height:auto!important}}

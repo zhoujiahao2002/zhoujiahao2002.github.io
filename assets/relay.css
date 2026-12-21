@@ -1,0 +1,97 @@
+/* Editorial hand-offs stay under the two navigation bars. The picture & its
+   hit area remain in the document, with a zero-size, non-interactive ink layer. */
+.relay-ink,.relay-hint{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .studio-intro[data-study].relay-ready>.studio-stage{
+   translate:none;transform:none;opacity:1
+ }
+ .studio-intro[data-study].relay-ready .studio-piece{
+   transform-origin:50% 50%;
+ }
+ .studio-intro[data-study].in-relay{z-index:4}
+ .studio-intro[data-study].in-relay>.studio-stage{z-index:1}
+ .studio-intro.in-relay .studio-piece,
+ .studio-intro.in-relay .relay-ink{
+   display:block;position:fixed;inset:0 auto auto 0;pointer-events:none;
+   max-width:none;max-height:none;margin:0;touch-action:auto;
+   user-select:none;-webkit-user-select:none
+ }
+ .studio-intro.in-relay .studio-piece{
+   z-index:2;will-change:transform,opacity;
+   filter:drop-shadow(0 14px 15px rgb(var(--halo)/.2))
+ }
+ .studio-intro.in-relay .relay-ink{width:100%;height:100%;z-index:1;overflow:hidden}
+ .studio-intro.in-relay .relay-ink *{pointer-events:none}
+ .studio-intro.in-relay:not(:has(.studio-stage:focus-visible)) .studio-stage:not(.turning){cursor:auto}
+ .studio-intro.in-relay .studio-ornament{opacity:var(--ink-home,.73)}
+ .studio-intro.in-relay .studio-stage::before{opacity:var(--ink-fade,1)}
+ .studio-intro.in-relay .studio-legend{opacity:var(--ink-fade,1)}
+ .studio-intro.in-relay .studio-reset:not(:focus-visible){opacity:var(--ink-fade,1);pointer-events:none}
+ .studio-intro.in-relay .studio-piece>img{
+    transform:perspective(52em) rotateY(calc(var(--idle)*11deg + var(--twist)*31deg + var(--drift)*7deg + var(--bank,0deg)))
+      rotateZ(var(--tilt,0deg))
+ }
+ .studio-intro.relay-past .studio-piece{visibility:hidden}
+ .studio-intro.relay-past .studio-legend,.studio-intro.relay-past .studio-reset:not(:focus-visible){opacity:0;pointer-events:none}
+ .relay-hint{display:flex;align-items:center;gap:.38em}
+ .relay-hint svg{height:1.18em;width:1.18em}
+ .studio-legend .relay-hint{padding-left:1.12em;border-left:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+ /* Feather out just the headset in the original while its scene is being set.
+    All original pixels and all zoom links are restored after the ink catches. */
+ .audio-wing .relay-print{
+   mask-image:radial-gradient(ellipse var(--aperture) at var(--origin),
+     rgb(0 0 0 / var(--expose,1)) 0 89%,#000 113%),
+     linear-gradient(to bottom,#000 calc(var(--sweep,-10%) - 2%),transparent calc(var(--sweep,-10%) + 2%));
+ }
+ .studio-intro[data-study=audio].in-relay .studio-piece{
+   mask-image:linear-gradient(to bottom,transparent calc(var(--seam,-10%) - 3.5%),#000 calc(var(--seam,-10%) + 3.5%));
+ }
+ .folio-range[data-folio=drawer][data-arriving] .cover-jewel{
+   opacity:var(--gold,1)
+ }
+ .folio-range[data-folio=drawer][data-arriving] .jewel-illustration [stroke="url(#zj-gold)"]>path{
+   opacity:var(--gold,1)
+ }
+ .audio-wing:has(.relay-print){background:var(--print-bed,#bfc2c6)}
+ .audio-wing:has(img[src*="audio-1"].relay-print){--print-bed:linear-gradient(125deg,#132344,#081737 55%,#050c20)}
+ .audio-wing:has(img[src*="audio-3"].relay-print){--print-bed:linear-gradient(153deg,#3e4656,#ba6841 51%,#334261 72%)}
+ .audio-wing img[src*="audio-1"].relay-print{--origin:50% 34%;--aperture:47% 30%}
+ .audio-wing img[src*="audio-2"].relay-print{--origin:55% 59%;--aperture:46% 30%}
+ .audio-wing img[src*="audio-3"].relay-print{--origin:50% 31%;--aperture:47% 30%}
+ .relay-print{transition:none!important}
+ .folio-range:is([data-folio=fit],[data-folio=drawer],[data-folio=basket],[data-folio=proposal],[data-folio=screen]).is-pinned .folio-pin{
+   translate:0 max(-5px,var(--coast,0px))
+ }
+ .folio-range.is-pinned.rail-first[data-arriving] .folio-rail:not(:focus-within){
+   opacity:calc(var(--caption-ink,1) * (1 - var(--drift,0)*.53))
+ }
+ .folio-range[data-covering] .folio-rail:not(:focus-within),
+ .folio-range[data-covering] .folio-rail:not(:focus-within) .folio-cue{pointer-events:none}
+
+ .relay-path{stroke-linecap:round;stroke-linejoin:round;fill:none}
+ @media(max-width:60rem){
+   .studio-intro .studio-legend{gap:.86em}
+   .studio-legend .relay-hint{padding-left:.86em}
+ }
+ @media(max-width:42rem){
+   .studio-intro .studio-legend{font-size:.75rem;gap:.82em}
+   /* Move the proof switch under the boxes on narrow pages: the cup has a
+      clear route to the brewing diagram, and the tabs stay within thumb reach. */
+   #pixel .face-deck{display:grid;grid-template-columns:minmax(0,1fr)}
+   #pixel .face-layout{display:contents}
+   #pixel .face-layout .faces{grid-row:1}
+   #pixel .face-toolbar{grid-row:2;border-top:1px solid #24211a10}
+   #pixel .face-layout .face-notes{grid-row:3}
+   #pixel .face-layout .faces figcaption{padding-bottom:.7rem}
+   #pixel .face-layout .faces{padding-top:.6rem}
+   .studio-legend .relay-hint{padding-left:.77em}
+ }
+ @media(max-width:23rem){
+   .studio-intro .studio-legend{font-size:.69rem;gap:.55em}
+   .studio-legend .relay-hint{padding-left:.61em}
+ }
+}
+@media print,(prefers-reduced-motion:reduce){
+ .studio-intro .studio-piece{visibility:visible!important;transform:none!important;opacity:1!important;width:100%!important;height:100%!important}
+ .studio-intro .relay-hint,.studio-intro .relay-ink{display:none!important}
+}

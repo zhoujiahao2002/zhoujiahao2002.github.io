@@ -1,0 +1,166 @@
+/* Paper 74 — shared interaction and editorial rhythm */
+:root{--sheet:#f9f5ee;--stock:#efede9;--ink74:#161511;--body74:#403d37;--line74:#c9c4bb;--ring74:#164aae;--sans74:jh,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--serif74:PaperSong,"Songti SC",SimSun,serif;--press74:180ms cubic-bezier(.22,.61,.36,1);--fg74:var(--ink74);--bg74:var(--sheet);--tray74:#eae6de;--track74:#aaa69f}
+html body[data-paper74] :is(#focus,.nt,#notch.nt,#layers,#streets,#retouch,#vibe,#pixel-series,.nd-control,.nt-illum,.nt-options,dialog.nt-cinema){--fg74:#f9f5ee;--bg74:#201f1c;--tray74:#383733;--track74:#73716b;color-scheme:dark}
+html body[data-paper74] :is(button,a[href],input,summary,select,[tabindex]):focus-visible{outline:3px solid var(--ring74)!important;outline-offset:3px!important;box-shadow:0 0 0 3px white,0 0 0 7px #fff!important;z-index:12}
+html body[data-paper74] :is(a,button,input,summary){scroll-margin-block:110px 36px;-webkit-tap-highlight-color:transparent}
+html body[data-paper74] button:disabled{cursor:not-allowed}
+html body[data-paper74] .choices74>button,html body[data-paper74] :is(.switch73,.relief73,.fold73 button,.resume74,.index72){font-family:var(--sans74);letter-spacing:.012em;min-height:44px;min-width:44px;transition:background-color var(--press74),color var(--press74),box-shadow var(--press74),opacity var(--press74);line-height:1.45;font-variant-numeric:tabular-nums}
+html body[data-paper74] :is(.choices74:not(.story-steps,.selector,.launchbar61,.nt-sizes),.switch73,.fold73) button{font-size:clamp(14px,1vw,17px)}
+html body[data-paper74] :is(.options,.acts,.picks,.launchbar61,.nt-modes,.nt-views,.nt-colors,.craft-tabs,.nd-set,.control .tabs,.pin .tabs).choices74{background:var(--tray74)!important;box-shadow:none!important;border-radius:7px!important;padding:3px;gap:3px}
+html body[data-paper74] :is(.options,.acts,.picks,.launchbar61,.nt-modes,.nt-views,.nt-colors,.craft-tabs,.nd-set,.control .tabs,.pin .tabs).choices74>button{background:transparent!important;color:var(--fg74)!important;border:1px solid transparent!important;border-radius:5px!important;box-shadow:none!important;text-decoration:none}
+html body[data-paper74] :is(.options,.acts,.picks,.launchbar61,.nt-modes,.nt-views,.nt-colors,.craft-tabs,.nd-set,.control .tabs,.pin .tabs).choices74>button[aria-pressed=true]{color:var(--bg74)!important;background:var(--fg74)!important;font-weight:700!important}
+html body[data-paper74] :is(.scrub,.campaign-model,.shelf73,.rail73) button[aria-pressed]{background:transparent!important;color:var(--fg74)!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:.82}
+html body[data-paper74] :is(.scrub,.campaign-model,.shelf73,.rail73) button[aria-pressed=true]{opacity:1;font-weight:700!important;background:linear-gradient(var(--fg74),var(--fg74)) 50% 100%/100% 2px no-repeat!important}
+html body[data-paper74] .scrub button span{color:inherit!important}
+html body[data-paper74] .nt .choices74>button[aria-pressed]::after{border-color:currentColor}
+html body[data-paper74] :is(.nt-modes,.nt-views,.nt-colors,.nt-sizes,.nd-set) button{min-height:44px!important}
+html body[data-paper74] :is(.nt-options,.nd-control) .nt-dials label span,html body[data-paper74] .nd-set b{color:#eeeae0!important;opacity:1!important}
+html body[data-paper74] .nt .nd-export:disabled,html body[data-paper74] .nt .nt-open:disabled{opacity:1!important;background:#484944!important;color:#f9f5ee!important;box-shadow:none!important;border-color:transparent!important}
+html body[data-paper74] :is(.nt,.nt-shop,.nt-foot) .nt-dials output{font-variant-numeric:tabular-nums}
+html body[data-paper74] :is(.nt-modes,.nt-colors,.nd-set) button i{outline:1px solid #89867d77;outline-offset:1px}
+@media(hover:hover) and (pointer:fine){
+ html body[data-paper74] :is(.choices74>button,.shelf73 button,.fold73 button,.relief73,.resume74,.index72):not(:disabled,[aria-pressed=true]):hover{background-color:color-mix(in srgb,var(--fg74) 12%,transparent)!important;color:var(--fg74)!important;text-decoration:underline;text-underline-offset:4px}
+ html body[data-paper74] .choices74>button[aria-pressed=true]:hover{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+}
+html body[data-paper74] .choices74>button:not(:disabled):active{opacity:.72;transition-duration:70ms}
+html body[data-paper74] input[type=range].range74{
+ appearance:none!important;-webkit-appearance:none!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;height:44px!important;min-height:44px!important;cursor:ew-resize;touch-action:pan-y;min-width:0;margin-block:0;max-width:100%;outline-offset:0;--rail74:linear-gradient(90deg,var(--fg74) 0 var(--val74,0%),var(--track74) var(--val74,0%) 100%)
+}
+html body[data-paper74] input.range74::-webkit-slider-runnable-track{height:3px!important;background:var(--rail74)!important;border-radius:2px!important;border:0;box-shadow:none}
+html body[data-paper74] input.range74::-moz-range-track{height:3px;background:var(--rail74);border-radius:2px}
+html body[data-paper74] input.range74::-webkit-slider-thumb{appearance:none!important;width:17px!important;height:17px!important;border:2px solid var(--bg74)!important;border-radius:50%!important;background:var(--fg74)!important;box-shadow:0 0 0 1px var(--fg74)!important;margin-top:-7px!important;transition:transform var(--press74)}
+html body[data-paper74] input.range74::-moz-range-thumb{width:15px;height:15px;border:2px solid var(--bg74);border-radius:50%;background:var(--fg74);box-shadow:0 0 0 1px var(--fg74)}
+html body[data-paper74] input.range74:is(:active,.drag74)::-webkit-slider-thumb{transform:scale(1.24)}
+html body[data-paper74] :is(.wipe73,.fold73,.adjust label,.rail73,.craft-adjust,.tbnav73){font:500 14px/1.55 var(--sans74);color:var(--fg74);font-variant-numeric:tabular-nums}
+html body[data-paper74] .wipe73 output{min-width:4ch;text-align:right}
+html body[data-paper74] .fold73 span{min-width:4.5em;text-align:end;white-space:nowrap}
+html body[data-paper74] .fold73 button{min-width:4em;border:0!important;text-decoration:underline;text-underline-offset:5px}
+html body[data-paper74] .resume74{visibility:hidden;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:500 13px/1.2 var(--sans74);color:var(--fg74);height:44px;min-width:72px;border:0;padding:0;background:none;white-space:nowrap}
+html body[data-paper74] .resume74:before{content:"↺";font-size:17px}
+html body[data-paper74] .manual74 .resume74{visibility:visible}
+html body[data-paper74] #register .rowhead{position:relative}
+html body[data-paper74] #register .rowhead .resume74{position:absolute;right:0;bottom:100%;background:var(--sheet);padding-left:10px}
+html body[data-paper74] #streets .caption73{position:relative;padding-right:82px;align-items:baseline}
+html body[data-paper74] #streets .caption73 .resume74{position:absolute;right:0;top:-7px}
+html body[data-paper74] #tinbai72 .reg73 .resume74{margin-block:-12px;margin-left:auto;order:4}
+html body[data-paper74] #tinbai72:not(.manual74) .resume74{display:none}
+html body[data-paper74] .tank73 .reg73 span:nth-child(2){order:3}
+html body[data-paper74] .rail73 input{display:block}
+html body[data-paper74] .explain73 b{color:var(--ink74)}
+html body[data-paper74="gallery"]{background:var(--sheet);color:var(--ink74);--mono72:var(--sans74)}
+html body[data-paper74] #cover :is(.index61,.type61),html body[data-paper74] #retouch :is(.photo-left,.photo-right){background:#211f1ce8!important;color:#f9f5ee!important;font:500 13px/1.5 var(--sans74);letter-spacing:.01em;border-radius:3px;text-shadow:none;opacity:1}
+html body[data-paper74] #cover h1{font-family:var(--serif74)!important;font-weight:700;letter-spacing:-.05em}
+html body[data-paper74] #cover :is(.slide61-home,.launchbar61,.bar61,.copy61,.watch61,.play,.pause62,.light61,.g61){--accent:#161511;--primary:#161511}
+html body[data-paper74] #cover .light61{border-radius:4px!important}
+html body[data-paper74] #cover .watch61{border-radius:6px}
+html body[data-paper74] .passage63{--run63:.79!important}
+html body[data-paper74] #chapter-02.passage63{--run63:1.06!important}
+html body[data-paper74] #chapter-04.passage63{--run63:.72!important}
+html body[data-paper74] .opening62 .dim74:not(:focus-within){visibility:hidden}
+html body[data-paper74] .opening62 :is(.lead62,.micro63){font:500 14px/1.45 var(--sans74)!important;letter-spacing:.02em!important}
+html body[data-paper74] .opening62 .go62 a{font-family:var(--sans74);color:inherit;text-decoration:underline;text-underline-offset:6px}
+html body[data-paper74] .opening62 :is(.lead62,.go62) svg{color:inherit}
+html body[data-paper74] .opening62 .scroller63{min-width:44px;min-height:44px}
+html body[data-paper74] .spread .leaf>header,html body[data-paper74] :is(.reg73,.craft-index,.copy .tag,.tile figcaption,.nt .nd-actions,.nt .nd-info,.study72 small,.story-text,.shot-titles span){font:500 clamp(13px,1vw,16px)/1.55 var(--sans74)!important;letter-spacing:.015em!important;font-variant-numeric:tabular-nums}
+html body[data-paper74] .spread .leaf>header>div{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;opacity:1}
+html body[data-paper74] .spread .leaf>header>div:first-child{font-weight:650!important}
+html body[data-paper74] .spread .leaf>header>div:last-child{font-weight:400!important;text-align:right}
+html body[data-paper74] .spread:not(#cover) :is(.leaf,.craft-leaf)>footer :is(small,b){font:500 13px/1.5 var(--sans74)!important;color:var(--fg74)!important;letter-spacing:.02em;opacity:1}
+html body[data-paper74] .spread:not(#cover) :is(.leaf,.craft-leaf)>footer{opacity:1!important}
+html body[data-paper74] #layers .scrub button,html body[data-paper74] #pixel-series .scrub button{color:var(--sheet)!important}
+html body[data-paper74] #illustration h2 span,html body[data-paper74] #pixel-series h2 span{color:inherit!important;font:inherit}
+html body[data-paper74] #roast .revision{min-height:3.3em}
+html body[data-paper74] #roast .mosaic figcaption{font:500 13px/1.55 var(--sans74)!important}
+html body[data-paper74] :is(.copy p,.craft-intro p,.explain73 p){line-height:1.68}
+html body[data-paper74] :is(.shot,.scene-field,.craft-work,.craft-frame,.nt-studio){font-variant-numeric:tabular-nums}
+html body[data-paper74] .nt :is(.nt-meta,.nt-actions,.nd-info,.nd-set,.nt-sign,.nt-views,.nt-modes,.nt-dials,.nt-kicker),html body[data-paper74] :is(.micro63,.crumbs,.craft-index,.ref63,.tag,.step,.options,.mode73,.a-links,.bar61,.type61,.index61){letter-spacing:.01em!important;font-family:var(--sans74)!important}
+html body[data-paper74] #skills :is(.craft-cta,.grade-reset,.record-reset,.story-text button){min-height:44px;font-size:14px}
+html body[data-paper74] #skills .craft-frame .photo-left,html body[data-paper74] #skills .craft-frame .photo-right{padding:4px 9px}
+@media(max-width:760px){
+ html body[data-paper74] :is(.copy p,.craft-intro p,.explain73 p){font-size:16px}
+ html body[data-paper74] :is(.reg73,.craft-index,.copy .tag,.tile figcaption,.story-text,.shot-titles span,.spread .leaf>header){font-size:13px!important}
+ html body[data-paper74] .spread .leaf>header{gap:12px}
+ html body[data-paper74] .spread .leaf>header>div:last-child{max-width:40%;text-wrap:balance}
+ html body[data-paper74] #register .rowhead .resume74{bottom:auto;top:100%;z-index:1;background:var(--sheet)}
+ html body[data-paper74] .wipe73{gap:8px;flex-wrap:nowrap}
+ html body[data-paper74] .wipe73 :is(output,span){font-size:13px;white-space:nowrap}
+ html body[data-paper74] #streets .caption73{padding-right:0}
+ html body[data-paper74] #streets .caption73 p{margin-top:9px}
+ html body[data-paper74] #streets .caption73 .resume74{top:-9px}
+ html body[data-paper74] :is(.shelf73,.fold73,.rail73){gap:6px}
+ html body[data-paper74] #tinbai72.manual74 .reg73 span:first-child{display:none}
+ html body[data-paper74] #tinbai72 .reg73 span:first-child{font-size:12px}
+ html body[data-paper74] .choices74>button{padding-inline:7px}
+ html body[data-paper74] .opening62 :is(.lead62,.micro63){font-size:12px!important}
+ html body[data-paper74] .launchbar61.choices74>button{padding-inline:6px;min-width:0}
+ html body[data-paper74] #cover .launchbar61{gap:0}
+}
+@media(max-width:380px){html body[data-paper74] .choices74>button{padding-inline:4px}html body[data-paper74] .shelf73 button{min-width:44px}}
+@media(prefers-reduced-motion:reduce){html body[data-paper74] *,html body[data-paper74] *:before,html body[data-paper74] *:after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
+@media(forced-colors:active){html body[data-paper74] input.range74{appearance:auto!important}html body[data-paper74] button[aria-pressed=true]{border:2px solid Highlight!important}}
+
+html body[data-paper74] #cover .launchbar61.choices74 button[aria-pressed=true]{color:var(--sheet)!important;background:var(--ink74)!important}
+html body[data-paper74] .nt :is(.nt-illum,.nt-capture.nt-pending){opacity:1!important}
+html body[data-paper74] .nt :is(.nt-illum,.nt-capture.nt-pending) button:disabled{cursor:not-allowed!important;box-shadow:none!important;text-decoration:underline dotted;text-underline-offset:.35em}
+html body[data-paper74] .tank73 .reg73{gap:12px}
+html body[data-paper74] .tank73 .reg73 span:nth-child(2){margin-left:auto}
+html body[data-paper74] .tank73.manual74 .reg73 .resume74{margin-left:0}
+html body[data-paper74] :is(.craft-nav,.story-text,.story-steps,.craft-ctrl,.craft-work,.craft-side,.craft-copy) button:is([aria-current=true],.active),html body[data-paper74] .story-text button{color:var(--fg74)!important;font-weight:700}
+html body[data-paper74] .story-text button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+html body[data-paper74] :is(#register .rowhead,#streets .caption73) .resume74:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:780px){html body[data-paper74] .tank73.manual74 .reg73 span:nth-child(2){margin-left:0}}
+
+html body[data-paper74] #cover .launchbar61.choices74>button{min-height:44px!important;height:auto!important;line-height:1.45!important}
+html body[data-paper74] .choices74>button{min-height:44px!important}
+html body[data-paper74] .story-steps button[aria-current=true]{text-decoration:underline;text-underline-offset:.28em}
+html body[data-paper74] .story-text b{color:inherit!important}
+html body[data-paper74] .story-steps button{color:var(--body74)!important}
+html body[data-paper74] #retouch .story-steps button,html body[data-paper74] #vibe .story-steps button{color:var(--sheet)!important}
+
+/* 图中颜色由作品保留，图外操作沿用纸与墨。 */
+html body[data-paper74] :is(.craft-cta,.nt-open,.nd-export,.nt-save):not(:disabled){
+ color:var(--bg74)!important;background:var(--fg74)!important;border:0!important;min-height:44px!important;
+ font-family:var(--sans74)!important;letter-spacing:.01em!important;border-radius:5px!important
+}
+html body[data-paper74] :is(.craft-cta,.nt-open,.nd-export,.nt-save):not(:disabled):hover{text-decoration:underline;text-underline-offset:4px}
+html body[data-paper74] :is(.nt-compare,.nt-pick,.nd-control,.campaign-files,.nt-sizes,.nt-colors,.nt-views,.nt-modes,.nt-illum,.nt-dials,.nd-set){--accent:var(--sheet)}
+html body[data-paper74] .nt-pick button{color:var(--sheet)!important;background:var(--tray74)!important;border:0!important;border-radius:4px}
+html body[data-paper74] .nt-pick button[aria-pressed=true]{color:var(--bg74)!important;background:var(--sheet)!important}
+html body[data-paper74] .nt-big,html body[data-paper74="index"] .turn .code{font-family:var(--sans74)!important;font-variant-numeric:lining-nums;letter-spacing:-.065em}
+html body[data-paper74] .nt .nt-kicker,html body[data-paper74] .d56boardHd small{font:500 clamp(12px,1vw,15px)/1.5 var(--sans74)!important;letter-spacing:.015em!important}
+html body[data-paper74="intern"] a span small{font:600 clamp(12px,1vw,15px)/1.45 var(--sans74)!important;letter-spacing:.012em!important}
+html body[data-paper74="intern"] #production .kicker{opacity:1!important;color:var(--body74)!important}
+html body[data-paper74="tinbai"] .features figure i{font:600 14px/1.35 var(--sans74);color:var(--sheet)!important;background:#201f1c!important;padding:5px 10px;border-radius:3px;opacity:1!important;height:auto}
+html body[data-paper74="tinbai"] .selector button[aria-pressed=true]{color:var(--sheet)!important;text-decoration:none!important}
+html body[data-paper74="tinbai"] .selector button[aria-pressed=true]:focus-visible{box-shadow:0 0 0 3px white,0 0 0 7px white!important}
+html body[data-paper74] .craft-work figcaption{flex-wrap:wrap;gap:3px 8px}
+@media(max-width:1080px){
+ html body[data-paper74] :is(.place61,.watch61 time,.craft-work figcaption span,.mode73,.nt-instruct,.nt-dials label output,.nt-compare summary span,.nt-pick button,.d56boards button small,.entry58 span small,.paper-key63 span){font-size:12px!important;line-height:1.5!important;letter-spacing:.01em!important}
+ html body[data-paper74] .nt-dials label output{min-width:3.7em;text-align:end;font-variant-numeric:tabular-nums}
+ html body[data-paper74] .nt .nt-pick button{min-height:44px!important;padding-inline:4px}
+ html body[data-paper74] .craft-work figcaption span{min-width:0}
+}
+
+html body[data-paper74="tinbai"] #focus .selector button{opacity:1;color:#c4d2e1;text-decoration:none!important}
+html body[data-paper74="tinbai"] #focus .selector button[aria-pressed=true] strong{color:var(--sheet);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+html body[data-paper74="tinbai"] #focus .selector button:not([aria-pressed=true]):hover{color:white!important;background:#ffffff0d!important}
+html body[data-paper74="tinbai"] #focus h2{text-wrap:balance;word-break:normal}
+html body[data-paper74] #cover .pair61 a.watch61 b,html body[data-paper74] #cover .pair61 a.watch61 b svg{color:var(--ink74)!important}
+html body[data-paper74] #cover .pair61 a.watch61 b{background:var(--sheet)!important}
+html body[data-paper74] #cover .pair61 a.watch61 b svg path{fill:currentColor!important;stroke:currentColor!important}
+@media(max-width:370px),(max-height:719px) and (max-width:760px){
+ html body[data-paper74="gallery"] #cover .place61{margin-top:23px!important}
+ html body[data-paper74="tinbai"] #focus h2{max-width:7em}
+}
+@media(prefers-reduced-motion:no-preference){
+ html body[data-paper74] .nt-shop.nt-arrive :is(.nt-options,.nt-visual){animation-delay:0s!important;animation-duration:.34s!important}
+}
+
+html body[data-paper74="tinbai"] #focus h2 .detail74{display:inline-block;white-space:nowrap}
+
+@media(max-width:380px){
+ html body[data-paper74] #tinbai72 .reg73{gap:6px;flex-wrap:wrap}
+ html body[data-paper74] #tinbai72 .reg73 span,html body[data-paper74] #roast .mosaic figcaption{font-size:12px!important;letter-spacing:0!important;white-space:nowrap}
+ html body[data-paper74] #register .steps figcaption{text-wrap:balance}
+}
+@media(max-width:380px){html body[data-paper74] #roast .copy h2 br{display:block!important}}

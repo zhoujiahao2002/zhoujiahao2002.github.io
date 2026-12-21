@@ -1,0 +1,63 @@
+/* Two accessible downloads. Uses the navigation typography and project colors. */
+.docs57 {display:inline-flex;flex-wrap:nowrap;gap:7px;align-items:center;isolation:isolate}
+.docs57>a.pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;font-size:.875rem;padding:.38rem .92rem;line-height:1.1;border:1px solid #16202d3a;color:inherit;min-width:0;white-space:nowrap;text-decoration:none;letter-spacing:0}
+.docs57 .pdf small{font:640 .77rem/1.1 Consolas,ui-monospace,monospace;letter-spacing:0}
+.docs57 .pdf .icon{width:1.09rem;height:1.09rem;flex:none}
+.head .nav .docs57>a.pdf{color:#f2f3f6;background:transparent;border-color:#ffffff47}
+.docs57>a.book57{background:#101723;color:#fff;border-color:transparent}
+.head .nav .docs57>a.book57{background:#eef2f4;color:#0c1421;border-color:transparent}
+body.aigc .head .nav .docs57>a.book57{background:#e1ff92}
+body.product .head .nav .docs57>a.book57{background:#b7deff}
+body.packaging-design .head .nav .docs57>a.book57{background:#f7dfa8}
+.docs57 .pdf:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.head .nav .docs57 .pdf:focus-visible{outline-color:#fff}
+@media(hover:hover){
+ .head .nav .docs57 .pdf:hover{background:white;color:#0e1018}
+ .head .nav .docs57 .book57:hover{filter:brightness(1.07)}
+ footer .docs57>a.pdf:hover{background:var(--ink);color:white}
+}
+@media(prefers-reduced-motion:no-preference){
+ .docs57>a.pdf{transition:background-color .18s,filter .18s,color .18s,transform .26s ease-out}
+ .docs57>a.pdf:active{transform:scale(.97)}
+}
+@media(max-width:64rem){
+ .docs57>a.pdf{padding-inline:.8rem;gap:6px}
+ .head .nav .docs57 .pdf small{display:none}
+ .head .nav nav{gap:clamp(.66rem,2.25vw,1.45rem)}
+}
+@media(max-width:51rem){
+ .docs57 {gap:5px}
+ .head .nav .docs57>a.pdf{padding-inline:.66rem;min-height:44px;font-size:.82rem}
+ .head .nav nav{gap:clamp(.4rem,1.77vw,1rem)}
+ .docs57 .pdf .icon{width:15px;height:15px}
+}
+@media(max-width:41rem){
+ .head .nav .docs57{grid-column:2;grid-row:1;justify-self:end}
+ .head .nav nav{gap:4px}
+ footer.inner .docs57>a.pdf{padding-inline:.7rem;min-height:44px;font-size:.86rem}
+ footer.inner .docs57 .pdf small{display:none}
+}
+@media(max-width:24rem){
+ .head .nav .docs57>a.pdf,footer.inner .docs57>a.pdf{padding-inline:.54rem;gap:4px;font-size:.79rem}
+ .head .nav .docs57 .pdf .icon,footer.inner .docs57 .pdf .icon{width:14px;height:14px}
+ footer.inner>a{font-size:.85rem}
+}
+.hero .by .degree57{white-space:nowrap}
+.hero .by .author57{word-spacing:.47em}
+.hero .prose .note{text-wrap:balance}
+@media(max-width:32rem){
+ .hero .by .author57{word-spacing:.25em}
+ .hero .prose .by .d56mark{margin-right:.35em}
+ .hero .prose>p{text-wrap:balance}
+}
+@media(max-width:22.5rem){
+ .hero .by .author57{word-spacing:0}
+ .hero .prose .by{letter-spacing:0;gap:4px}
+ .hero .prose .by .d56mark{margin-right:.13em;width:2.28em}
+}
+@media(max-width:18.8rem){
+ .head .nav .brand{font-size:0;gap:0}
+ footer.inner{flex-wrap:wrap;row-gap:.6rem}
+}
+@media print{.docs57{display:none}}
+

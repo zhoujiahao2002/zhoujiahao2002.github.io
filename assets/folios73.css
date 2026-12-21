@@ -1,0 +1,202 @@
+/* Paper / V73 • artwork supplies colour */
+.print73{--cream:var(--p72);--coal:var(--type72);--rule:var(--line72);--fine73:500 13px/1.45 var(--mono72);--ink73:var(--type72);--serif73:var(--roman72)}
+html body.print73.edition-index :is(#sound,#prototype,#roast,#house,#register,#folds,#paths,#mu,#scents,#cards,#press,#illustration,#turntable){background:var(--cream)!important;color:var(--coal)!important;--ink:var(--coal);--light:var(--cream);--accent:var(--copy72)}
+html body.print73.edition-index :is(#layers,#pixel-series,#streets,#retouch,#vibe,#notch){background:#201f1c!important;color:var(--cream);--ink73:var(--cream);--rule:#585651}
+html .print73.edition-index :is(.spread,.craft,.nt):not(#cover)>.ambient62{opacity:.15!important;filter:grayscale(1)}
+html body.print73 .spread:not(.cover):not(.about) :is(.leaf,.craft-leaf){background:transparent!important}
+html .print73.edition-index .spread:not(.cover):not(.about) .leaf>header{font:var(--fine73);border-bottom:1px dotted var(--rule);color:var(--ink73);letter-spacing:.04em}
+html .print73 :is(#house,#register,#paths,#roast,#mu,#scents,#cards,#illustration,#turntable) h2{font-family:var(--serif73);letter-spacing:-.042em;line-height:1.2;text-wrap:balance;color:var(--coal)}
+html .print73 :is(#sound,#roast,#prototype,#house,#register,#folds,#paths,#scents,#cards,#press,#illustration,#turntable) :is(.copy p,.rowhead p,.craft-intro p,.craft-note,.revision,.tag,.copy .link){color:var(--copy72);text-wrap:pretty}
+html .print73 :is(#sound,#roast,#press,#illustration,#turntable) :is(.options,.craft-tabs){background:var(--card72);box-shadow:none;color:var(--copy72);border-radius:4px}
+html .print73 :is(#sound,#roast,#press,#illustration,#turntable) :is(.options,.craft-tabs) button{border-radius:3px;min-height:44px;font-size:clamp(14px,1.04vw,18px);transition:background-color .25s,color .25s;color:var(--copy72)}
+html body.print73 :is(#sound,#roast,#press,#illustration,#turntable) :is(.options,.craft-tabs) button:is([aria-pressed=true],.active){background:var(--coal)!important;color:var(--cream)!important;box-shadow:none}
+html .print73 #skills>.craft :is(.craft-grid,.craft-tools){background:transparent;border-radius:0;box-shadow:none}
+html .print73 #skills .craft-tools{border-top:1px dotted var(--rule);padding-inline:0}
+html .print73 :is(#illustration,#turntable) .craft-index{font:var(--fine73);color:var(--copy72)}
+html body.print73 :is(#register,#streets,#tinbai72).hold73{position:relative;height:calc(100svh + var(--travel73,80svh));overflow:visible!important;display:block}
+html body.print73 :is(#register,#streets,#tinbai72).hold73>:is(.leaf,.water73){position:sticky!important;top:var(--pin73);margin-inline:auto}
+html body.print73 :is(#register,#streets,#tinbai72){scroll-margin-top:56px}
+.print73 .reg73,.print73 .wipe73,.print73 .fold73,.print73 .shelf73,.print73 .tbnav73,.print73 .rail73 div{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.print73 .reg73{font:var(--fine73);letter-spacing:.035em;padding-bottom:13px;border-bottom:1px dotted var(--rule);color:var(--sub72)}
+.print73 :is(.fold73,.rail73,.shelf73) button,.print73 .relief73{background:transparent;font:600 14px/1.3 system-ui;cursor:pointer;color:inherit;min-height:44px;padding:0 12px;border:0;box-shadow:none}
+html .print73 :is(.fold73,.rail73,.wipe73) input[type=range]{cursor:ew-resize;flex:1;min-width:42px;width:100%;min-height:44px;margin:0;appearance:auto;accent-color:var(--coal);touch-action:pan-y;background:transparent;border:0}
+.print73 :is(.wipe73,.fold73){font-size:14px;color:var(--copy72)}
+.print73 :is(.wipe73,.fold73) span{white-space:nowrap}
+.print73 :is(.shelf73,.fold73,.rail73,.wipe73,.tbnav73) :focus-visible,.print73 .relief73:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html .print73 :is(#roast,#register,#streets) .leaf{min-height:0;padding-block:24px}
+html .print73 :is(#roast,#register,#streets) .leaf .body{padding-block:clamp(20px,2.7vw,52px)}
+html .print73 :is(#roast,#register,#streets) .leaf footer{margin:0}
+html .print73 #roast .test{width:57%}
+html .print73 #roast .mosaic{display:grid;grid-template-columns:46fr 24fr 30fr;gap:15px;perspective:1150px;margin:17px 0 0;align-items:end}
+html body.print73.edition-index #roast .mosaic figure.tile{grid-row:auto;grid-column:auto;animation:none!important;position:relative;display:grid;align-items:end;margin:0;width:100%;padding:0;gap:0;transform:rotateY(calc(var(--lift73,0)*31deg)) translateZ(calc(var(--lift73,0)*65px)) rotateX(calc(var(--lift73,0)*-8deg))!important;box-shadow:none;background:transparent}
+html body.print73.edition-index #roast .mosaic .tile.t1{grid-area:1/1/3/2;align-self:start}
+html body.print73.edition-index #roast .mosaic .tile.t3{grid-area:1/2/2/4}
+html body.print73.edition-index #roast .mosaic .tile.t2{grid-area:2/2/3/3}
+html body.print73.edition-index #roast .mosaic .tile.t4{grid-area:2/3/3/4}
+html body.print73 #roast .mosaic .tile img{width:100%;height:auto;max-height:none;grid-area:1/1;opacity:1!important;clip-path:none;transform:none!important;transition:none;box-shadow:none;object-fit:contain}
+html body.print73 #roast .mosaic .tile img.after{z-index:1;clip-path:inset(0 calc(100% - var(--cut73,0%)) 0 0)!important}
+html .print73 #roast .half73 .tile:not(.t4):after{content:"";width:1px;z-index:2;background:var(--cream);justify-self:start;grid-area:1/1;align-self:stretch;position:relative;left:var(--cut73);box-shadow:1px 0 4px #1e1c19}
+html body.print73 #roast .mosaic .tile figcaption{grid-area:2/1;margin:6px 0 0;padding:0;font:var(--fine73);color:var(--sub72);position:static}
+.print73 .wipe73{margin-top:9px;border-bottom:1px dotted var(--rule)}
+html .print73 #roast .test p{font-size:13px;line-height:1.65;color:var(--sub72);margin:12px 0 0}
+html .print73 #roast .copy{width:36%}
+html .print73 #roast .copy h2{font-size:clamp(34px,3.4vw,72px)}
+html .print73 #roast .copy .tag{font:var(--fine73)}
+html .print73 #register{--travel73:65svh}
+html .print73 #register .adjust>svg{width:100%;background-color:#efede9;background-image:linear-gradient(#5b585312 1px,transparent 1px),linear-gradient(90deg,#5b585312 1px,transparent 1px);background-size:22px 22px;box-shadow:none}
+html .print73 #register .adjust{background:transparent;color:var(--coal)}
+html .print73 #register .sketch figure{box-shadow:none;border:none;background:none}
+.print73 #register .net73,.print73 #register .folded73 :is(.wire,.rule63){display:none}
+.print73 #register .folded73 .net73{display:block}
+html .print73 #register .fold73 button,.print73 #illustration .relief73{border-top:1px solid currentColor;border-bottom:1px solid currentColor;border-radius:0;padding:0;margin:0}
+.print73 .fold73{margin:0 0 14px}
+html .print73 #register .adjust label{min-height:44px}
+html .print73 #streets{--travel73:132svh}
+html .print73 #streets .body{display:block;width:auto}
+html .print73 #streets .rowhead{align-items:end;gap:16px;margin-bottom:18px}
+html .print73 #streets .rowhead h2{font:700 clamp(32px,3.3vw,63px)/1.2 var(--serif73);letter-spacing:-.035em;color:var(--cream)}
+html .print73 #streets .rowhead p{font-size:clamp(14px,1.12vw,20px);line-height:1.65;color:#dedad3}
+html .print73 #streets .case73{width:100%}
+html .print73 #streets .streetlist{display:flex;align-items:center;justify-content:center;perspective:1080px;position:relative;height:clamp(290px,min(38vw,47svh),600px);overflow:clip;touch-action:pan-y pinch-zoom;gap:1.4%;isolation:isolate}
+html .print73 #streets .streetlist .inset63{display:none!important}
+html body.print73 #streets .streetlist figure{position:absolute;display:block;opacity:1!important;width:auto;height:94%;aspect-ratio:928/1232;flex:none;padding:0;margin:0;border:0;animation:none!important;background:transparent;box-shadow:0 18px 30px -14px #111;transition:filter .32s;filter:brightness(.66)}
+html .print73 #streets .streetlist figure.main73{filter:none}
+html .print73 #streets .streetlist figure :is(h3,small){display:none}
+html body.print73 #streets .streetlist figure :is(button,img){width:100%;height:100%;padding:0;margin:0;opacity:1!important;object-fit:cover;display:block;border-radius:0}
+html body.print73 #streets .streetlist figure:not(.main73) button:after{display:none}
+html body.print73 #streets.table73 .streetlist figure{position:relative;width:23.65%;height:auto;max-width:min(35svh,440px)}
+.print73 .shelf73{border-block:1px dotted #79746b;margin:12px 0 0}
+html .print73 #streets .shelf73 .switch73{padding:0;color:var(--cream)}
+.print73 .shelf73 span{font-size:13px;color:#d4d1cc}
+.print73 .shelf73 div{display:flex}
+html .print73 #streets .shelf73 [data-place]{font:15px var(--mono72);min-width:46px;border-bottom:2px solid transparent;color:#bcbab6}
+html .print73 #streets .shelf73 [aria-pressed=true]{border-color:var(--cream);color:var(--cream)}
+html .print73 #streets .caption73{display:flex;gap:26px;align-items:baseline;margin:14px 0 0}
+html .print73 #streets .caption73 p{font-size:15px;line-height:1.64;margin:0;color:#dedad3}
+.print73 .caption73 b{font:700 22px/1.4 var(--serif73);white-space:nowrap}
+.print73 .plates73{position:absolute;inset:0;pointer-events:none;perspective:1200px;display:none}
+.print73 .open73>.plates73{display:block}
+.print73 .open73>svg:first-child>g:has(>.ridge){opacity:0}
+.print73 .open73>svg:first-child>.hill-detail:last-child{visibility:hidden}
+.print73 .plates73 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #16150f30)}
+html .print73 #illustration .relief73{margin:12px 0 0;color:var(--coal);display:flex;align-items:center;gap:18px}
+.print73 .relief73:after{content:'＋'}
+.print73 .relief73[aria-pressed=true]:after{content:'－'}
+html body.print73 .tank73{background:var(--cream);color:var(--coal);position:relative;--travel73:162svh}
+.print73 .water73{margin:auto;max-width:1640px;padding:24px 5vw 32px}
+.print73 .core73{display:grid;grid-template-columns:37% minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:5%;align-content:center;align-items:center}
+.print73 .title73 h2{font:normal clamp(74px,8.6vw,154px)/1 Georgia,serif;letter-spacing:-.072em;margin:0}
+.print73 .title73 p{margin:6px 0 0;font:500 16px/1.65 system-ui}
+.print73 .still73{position:relative;grid-area:1/2/5/3;height:clamp(465px,70svh,810px);width:100%;isolation:isolate;overflow:hidden;background:#e5f0fa;margin-top:20px}
+.print73 .still73 :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.print73 .still73 canvas{opacity:0}
+.print73 .live73 .still73 canvas{opacity:1}
+.print73 .live73 .still73 img{visibility:hidden}
+.print73 .mode73{font:var(--fine73);color:#1c3141;position:absolute;inset:auto auto 12px 14px;background:#f9f5eecc;padding:5px 9px}
+.print73 .explain73>div{display:flex;align-items:baseline;gap:16px}
+.print73 .explain73 b{font:italic 21px Georgia,serif;color:#204db9}
+.print73 .explain73 h3{font:700 clamp(23px,2.07vw,40px)/1.24 var(--serif73);letter-spacing:-.025em;margin:0}
+.print73 .explain73 p{font-size:clamp(15px,1.16vw,20px);line-height:1.72;color:var(--copy72);margin:12px 0 0;min-height:5.2em;text-wrap:pretty}
+.print73 .rail73 div{gap:0;border-top:1px dotted var(--rule)}
+html .print73 .rail73 button{color:var(--sub72);padding:0;min-width:44px;border-top:2px solid transparent}
+html .print73 .rail73 button[aria-pressed=true]{color:#204db9;border-color:currentColor}
+html .print73 .rail73 input[type=range]{accent-color:#204db9}
+html .print73 .tbnav73{justify-content:flex-start;gap:26px}
+html .print73 .tbnav73 a{font:600 15px/44px system-ui;color:var(--coal);text-underline-offset:6px;text-decoration:underline}
+@media(max-width:960px){
+html .print73 #roast :is(.test,.copy){width:100%}
+html .print73 #roast .split{display:flex;flex-direction:column;gap:24px}
+html .print73 #roast .copy h2 br{display:none}
+html .print73 #roast .mosaic{gap:8px}
+html .print73 #streets .streetlist{height:min(49svh,54vw)}
+html .print73 #streets .rowhead{gap:8px}
+html .print73 #streets .rowhead br{display:none}
+html .print73 #streets .rowhead h2{white-space:nowrap}
+.print73 .core73{grid-template-columns:43% minmax(0,1fr);column-gap:3%}
+.print73 .still73{height:min(64svh,65vw)}
+.print73 .title73{margin-top:15px}
+.print73 .explain73{margin-top:20px}
+}
+@media(max-width:720px){
+html .print73 :is(#roast,#register,#streets) .leaf .body{padding-block:0}
+html .print73 #roast .copy h2{font-size:clamp(27px,7.3vw,44px)}
+html .print73 #roast .mosaic{grid-template-columns:49fr 22fr 29fr;gap:10px 6px}
+html .print73 #roast .mosaic .tile figcaption{font-size:11px}
+html .print73 #roast .reg73,html .print73 .tank73 .reg73{font-size:11px;letter-spacing:0;gap:4px}
+.print73 .wipe73,.print73 .fold73{font-size:13px;gap:9px}
+html .print73 #register .register-flow{gap:10px}
+html .print73 #register .sketch figure svg{max-height:114px}
+html .print73 #register .adjust label{font-size:14px}
+html .print73 #register .adjust p{font-size:14px;line-height:1.6}
+html .print73 #register .rowhead p{font-size:14px}
+html .print73 #streets .streetlist{height:min(46svh,104vw)}
+html .print73 #streets .streetlist figure{height:88%}
+html .print73 #streets.table73 .streetlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:10px;padding:6px 0}
+html body.print73 #streets.table73 .streetlist figure{width:100%;max-width:24svh;height:auto;justify-self:center}
+html .print73 #streets .rowhead{display:block;margin:0 0 8px}
+html .print73 #streets .rowhead h2{font-size:clamp(24px,7.1vw,36px)}
+html .print73 #streets .rowhead p{font-size:14px;line-height:1.65}
+.print73 .shelf73{gap:4px;margin-top:8px}
+.print73 .shelf73 span{display:none}
+html .print73 #streets .shelf73 [data-place]{min-width:44px;padding-inline:6px}
+html .print73 #streets .caption73{display:block;margin:12px 0}
+html .print73 #streets .caption73 p{font-size:14px;margin-top:5px;min-height:3.3em}
+html .print73 #illustration .craft-tools .relief73{font-size:14px;min-height:44px;display:inline-flex;margin:10px 0}
+.print73 .water73{padding:19px 5.1vw 20px}
+.print73 .core73{display:flex;flex-direction:column;align-items:stretch}
+.print73 .title73{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0 12px}
+.print73 .title73 h2{font-size:clamp(44px,14vw,72px)}
+.print73 .title73 p{font-size:13px}
+.print73 .still73{margin:0;height:min(42svh,94vw)}
+.print73 .explain73{margin-top:18px}
+.print73 .explain73 h3{font-size:23px}
+.print73 .explain73 p{font-size:14px;line-height:1.6;margin-top:8px;min-height:3.2em}
+.print73 .mode73{inset:auto auto 7px 7px;font-size:11px}
+html .print73 .tbnav73{justify-content:space-between;gap:8px}
+html .print73 .tbnav73 a{font-size:14px}
+}
+@media(max-width:360px){.print73 .title73 p{font-size:12px}.print73 .title73 h2{font-size:42px}.print73 .explain73 p{min-height:4.8em}html .print73 #roast .reg73 span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.print73 :is(.shelf73,.fold73,.rail73,.streetlist,.mosaic,.plates73) *{transition:none!important;animation:none!important}}
+@media print{html .print73 #streets .streetlist{display:flex;height:auto}html .print73 #streets .streetlist figure{position:relative;transform:none!important;width:24%;filter:none}html body.print73 :is(#register,#streets,#tinbai72).hold73{height:auto}}
+@media(min-width:961px){
+html body.print73 :is(#roast,#register,#streets) .leaf{padding-top:calc(3.9vw + 26px);padding-bottom:calc(2vw + 20px)}
+html body.print73 :is(#roast,#register,#streets) .leaf .body{padding-block:clamp(19px,1.65vw,34px)}
+html body.print73 #streets .streetlist{height:min(34vw,41svh)}
+html body.print73 #register .adjust>svg{max-height:38svh}
+}
+@media(min-width:721px) and (max-width:960px){html .print73 #streets .rowhead{display:block}html .print73 #streets .rowhead h2{white-space:normal}}
+html body.print73 #streets .streetlist{overflow:hidden}
+html body.print73 #streets .streetlist figure{transition:filter .24s}
+html body.print73 #register .adjust .checks{margin-top:8px}
+html body.print73 #illustration .hill-frame.open73>svg:not(:first-child){opacity:0}
+html body.print73 #illustration .craft-work figcaption:has(.relief73){align-items:center;margin-top:0;gap:6px}
+html body.print73 #illustration .craft-work figcaption:has(.relief73)>span:nth-child(2){display:none}
+html body.print73 #illustration .craft-work figcaption .relief73{margin:0;font-size:13px;gap:6px;border:0;white-space:nowrap}
+html body.print73 #illustration .craft-work figcaption .relief73:after{font-size:16px}
+html body.print73 #streets .streetlist figure img{max-height:none}
+html body.print73 .tank73{isolation:isolate}
+html body.print73 :is(#retouch,#vibe) .craft-tools{background:none;box-shadow:none}
+@media(max-width:720px){html body.print73 #streets.table73 .streetlist figure{max-width:20.5svh}
+html body.print73 #streets .caption73 p{min-height:3.25em}
+html body.print73 #streets .body{margin-block:24px}
+}
+
+html body.print73 #illustration .open73 .plates73 svg{filter:none}
+html body.print73 #illustration .hill-frame svg *{transition:none}
+html body.print73 #illustration .hill-frame svg{transition:background-color .25s}
+@media(max-width:720px){
+ html body.print73 #streets.table73 .streetlist{height:min(46svh,104vw);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;gap:8px;justify-items:center;padding:0}
+ html body.print73 #streets.table73 .streetlist figure{height:100%;width:auto;max-width:100%}
+ html body.print73 #streets .caption73 p{font-size:13px;min-height:3.35em}
+}
+html body.print73 #streets .caption73 b{font-size:clamp(18px,1.55vw,28px)}
+html body.print73 #streets .caption73{min-height:2.2em}
+html body.print73 #register .sketch figcaption{text-wrap:balance}
+html body.print73 #roast .test .wipe73 input,html body.print73 #register .fold73 input{cursor:ew-resize}
+
+html body.print73 #streets.table73 .streetlist figure h3{display:block;position:absolute;inset:auto auto 0 0;pointer-events:none;background:var(--coal);color:var(--cream);padding:6px 9px;font:500 clamp(11px,1vw,15px)/1.25 system-ui;letter-spacing:.02em;margin:0}
+@media(max-width:720px){html body.print73 #streets.table73 .streetlist figure h3{padding:5px;font-size:10px}
+html body.print73 #streets.table73 .streetlist button:after{top:5px;bottom:auto;right:5px}}
+html body.print73 #register .adjust svg:not(.folded73) .net73,html body.print73 #register .adjust svg.folded73 :is(.wire,.rule63){display:none!important}
+html body.print73 #register .adjust svg.folded73 .net73{display:block!important}
+html body.print73 #register .adjust .net73 *{transition:none!important}
