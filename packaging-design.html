@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周嘉豪　包装设计师作品集</title><meta name="description" content="我负责包装效果图、图案拆分、刀版对位和工艺文件交付。拿到工厂刀版后，我会按盒面重新定位图案，检查折线、转角和开合时的遮挡。">
+<meta name="theme-color" content="#f3f5fa"><style data-source="assets/roles.css">
+@font-face{font-family:Ink;src:url("./assets/Sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Pen;src:url("./assets/Serif.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--sans:Ink,"Microsoft YaHei",sans-serif;--ease:cubic-bezier(.19,.8,.24,1);--head:74px;scroll-padding-top:calc(var(--head) + 14px)}
+*{box-sizing:border-box}body,h1,h2,h3,figure,p{margin:0}body{font:460 1rem/1.7 var(--sans);color:#131c28;background:white;overflow-wrap:anywhere}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}button{border:0;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid #1469ef;outline-offset:3px}
+img,svg{display:block;max-width:100%}svg.icon{flex:none;width:1.17em;height:1.17em}
+.inner{margin:auto;width:min(90%,1240px)}.skip{position:fixed;top:-90px;background:white;z-index:12;padding:1rem}.skip:focus{top:0}
+.head{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--paper) 87%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid #21375912}
+.nav,nav,.brand,.pdf,.actions,.actions a,.links,.links a,.heading,footer,.kicker,figcaption,.pills{display:flex;align-items:center}
+.nav,figcaption,footer{justify-content:space-between}.nav{min-height:var(--head);gap:1rem}.brand{gap:.66rem;font-weight:720;letter-spacing:.04em;font-size:1.15rem;white-space:nowrap}
+.brand svg{width:34px;color:var(--ink)}
+nav{gap:clamp(1.2rem,3.4vw,3.5rem);font-size:.944rem;font-weight:590}
+nav a,footer>a,.brand{display:flex;align-items:center;min-height:44px}nav a{position:relative}
+nav a::after{content:"";position:absolute;bottom:1px;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+.pdf{gap:.46rem;min-height:44px;border:1px solid color-mix(in srgb,var(--ink) 26%,transparent);border-radius:30px;padding:4px 1.1rem;font-size:.91rem;font-weight:640;color:var(--ink);white-space:nowrap}
+.pdf small,.actions small{font:600 .795rem/1.2 Consolas,monospace}
+.hero{background:linear-gradient(167deg,var(--paper) 38%,var(--tint));border-bottom:1px solid #223b4612}
+.intro{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:5%;padding-block:clamp(2.6rem,5.35vw,5.5rem) clamp(2.3rem,4vw,4rem)}
+.prose{padding-block:1.6rem 2.8rem}
+.kicker{color:var(--ink);font-weight:600;gap:.82rem;font-size:.93rem}
+.kicker em{height:1px;width:2.2rem;background:currentColor;opacity:.56}
+h1{font-size:clamp(2.65rem,5.05vw,4.55rem);line-height:1.23;letter-spacing:-.045em;font-weight:750;margin:1.15rem 0 .32rem}
+.aigc h1{font-size:clamp(2.18rem,4.12vw,3.62rem)}
+.latin,.heading span{font-family:Georgia,"Times New Roman",serif;color:var(--ink);font-weight:400;font-style:italic;line-height:1.18;letter-spacing:-.035em}
+.latin{font-size:clamp(1.48rem,2.6vw,2.42rem)}
+.prose p,.info p,.bio p{max-width:31em;line-height:1.92;color:#3b4c57;font-size:clamp(1rem,1.18vw,1.1rem);text-wrap:pretty}
+.prose p{margin:1.6rem 0 1.8rem;max-width:26em}
+.actions{gap:.6rem 1.42rem;flex-wrap:wrap}
+.actions a{gap:.6rem;justify-content:center;font-size:.97rem;font-weight:640;min-height:48px}
+.actions .primary{color:white;padding:.75rem 1.28rem;border-radius:50px;background:var(--ink);box-shadow:0 4px 9px -5px var(--ink)}
+.actions .film{color:var(--ink)}
+.film .icon{fill:currentColor;width:.88em}
+.note{display:block;margin-top:1.1rem;font-size:.83rem;color:#566570}
+figure{min-width:0}.artboard{position:relative;border-radius:1.2rem;aspect-ratio:1.55;isolation:isolate;overflow:hidden;background:#dce8df;box-shadow:0 21px 35px -27px #0b231d5c,0 3px 6px -4px #0f2b241c;touch-action:pan-y pinch-zoom}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none}
+.slide.visible{opacity:1;z-index:1}.slide img{width:100%;height:100%;object-fit:cover}
+.product .artboard{background:radial-gradient(ellipse at 70% 45%,#3e69bd,#0d2350 79%)}
+.product .artboard::before{content:"";position:absolute;inset:-25%;background:repeating-radial-gradient(ellipse at 66% 76%,#bcd5ff22 0 1px,transparent 1px 16px);transform:rotate(-16deg)}
+.product .slide{display:grid;place-items:center;padding:4.8%}
+.product .slide img{height:auto;border-radius:7px;box-shadow:0 14px 36px -9px #020e2d99}
+.packaging-design .artboard,.art.house{background:linear-gradient(#5977a51a 1px,transparent 1px),linear-gradient(90deg,#5977a51a 1px,transparent 1px),linear-gradient(145deg,#f6faff,#c6d9fa);background-size:24px 24px,24px 24px,100% 100%}
+.fold-study{width:100%;height:100%;filter:drop-shadow(0 12px 11px #14367419)}
+.artboard .wire>g{transform-box:fill-box;transform-origin:center}
+.artboard[data-state="1"] .wire>g:nth-child(5){translate:0 -11%}
+.artboard[data-state="1"] .wire>g:nth-child(4){translate:-6% 9%}
+.artboard[data-state="1"] .wire>g:nth-child(3){translate:11% -1%}
+.artboard[data-state="2"] .wire>g:is(:nth-child(3),:nth-child(5)){opacity:.17}
+.artboard[data-state="2"] .wire>g:nth-child(4){scale:1.16;translate:6% -4%}
+.artboard[data-state="2"] .wire use{filter:drop-shadow(0 0 4px #db8b28);stroke-width:2}
+.artboard .crease{opacity:.1}.artboard[data-state="2"] .crease{opacity:1}
+figcaption{gap:.8rem;margin-top:1.2rem;flex-wrap:wrap}.caption b,.caption span{display:block}
+.caption b{font-weight:650;font-size:1rem}.caption span{font-size:.835rem;color:#4b5969}
+.pills{border-radius:50px;background:#fff9;padding:3px;box-shadow:inset 0 0 0 1px #1a2a3711}
+.pills button{font-size:.89rem;font-weight:570;min-height:42px;min-width:44px;padding:.25rem .93rem;border-radius:50px}
+.pills button[aria-pressed=true]{color:white;background:var(--ink);box-shadow:0 3px 10px -5px var(--ink)}
+#projects{padding-block:4.4rem 5.2rem}
+.heading{gap:1.3rem;align-items:baseline}
+h2{font-size:clamp(2rem,3.2vw,2.85rem);line-height:1.28;letter-spacing:-.045em}
+.heading span{font-size:clamp(1.28rem,2vw,1.83rem)}
+.heading::after{content:"";flex:1;height:1px;background:#d8dfe4;align-self:center}
+article{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:center;gap:6.5%;padding-top:clamp(2.1rem,4vw,3.7rem)}
+article+article{margin-top:clamp(2.1rem,4vw,3.7rem);border-top:1px solid #d8dfe4}
+.art{position:relative;display:flex;aspect-ratio:1.7;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;background:var(--paper)}
+.art img{width:100%;height:100%;object-fit:cover}
+.art>i{position:absolute;right:14px;bottom:14px;width:38px;height:38px;display:grid;place-items:center;border-radius:100%;color:var(--ink);background:#fffe;box-shadow:0 2px 8px #0001}
+.art.drawer{background:radial-gradient(circle at 50% 50%,#fafcff,#dae7ff)}
+.art.drawer svg.jewel-illustration{height:99%;width:auto}
+.art.triptych{padding:5% 5%;background:linear-gradient(144deg,#0e1f3e,#365784);gap:3.1%}
+.art.triptych img{width:30%;height:auto;box-shadow:0 12px 21px -5px #060c1f5e}
+.art.pair{background:#f5efe7;gap:5%}.pair span{width:39%;text-align:center}.pair img{display:block;aspect-ratio:1;border-radius:3px;box-shadow:0 5px 16px -9px #44211655}
+.pair small{display:block;font-size:.8rem;color:#724831;margin-top:6px}
+.info h3,.bio h3{font-size:clamp(1.46rem,2.3vw,2.12rem);letter-spacing:-.035em;line-height:1.33;text-wrap:balance;margin:.85rem 0 1rem}
+.kicker strong{font:600 1rem Consolas,monospace}
+.info .links{margin-top:1.15rem;gap:0 1.15rem;flex-wrap:wrap}
+.links a{min-height:44px;color:var(--ink);font-size:.92rem;font-weight:610;gap:.28rem}
+.links .icon{width:1em}.links a:hover{text-decoration:underline;text-underline-offset:.24em}
+.bio{background:var(--paper)}.about{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:4%;padding-block:4.6rem}.bio h2{margin:.7rem 0}.bio h3{font-size:1.55rem;margin:0 0 .8rem}.bio p{max-width:100%}.bio h3 small,.bio strong,.tools{font-size:.94rem;color:#526075;font-weight:500}.tools{margin-top:1rem;color:var(--ink)}
+footer{padding-block:1.5rem;color:var(--ink)}
+@media(max-width:68rem){
+ .intro{gap:4%;grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr)}.prose{padding-block:0}
+ .pills button{padding-inline:.75rem}
+ .caption{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center}
+ figcaption{margin-top:1rem;gap:.7rem}
+ .prose p{margin-block:1rem 1.3rem}
+}
+@media(max-width:55rem){
+ :root{--head:62px}.nav{gap:6px}.brand{gap:5px;font-size:1rem}.brand svg{width:26px}nav{gap:1.3rem;font-size:.9rem}
+ .nav .pdf{padding-inline:.75rem}.nav .pdf small{display:none}
+ .intro,article{grid-template-columns:minmax(0,1fr);gap:1.75rem}.intro{padding-block:2.3rem}
+ .intro,.inner#projects,.about{max-width:43rem}.prose p{max-width:38em}.prose h1{font-size:clamp(2.1rem,9.4vw,3.5rem);margin:.57rem 0 .2rem}
+ .prose .latin{font-size:1.6rem}.artboard{aspect-ratio:1.58}.info p{max-width:100%}.info .links{margin-top:.67rem}
+ .about{padding-block:2.7rem;grid-template-columns:auto 1fr;gap:2rem}.heading{gap:.8rem}
+ #projects{padding-block:2.7rem 3rem}
+}
+@media(max-width:41rem){
+ :root{--head:96px}
+ .nav{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:4px}.nav nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px;flex-wrap:wrap}.nav .pdf{font-size:.85rem;min-height:40px}
+ nav a{font-size:.85rem}.intro{padding-block:1.52rem 1.7rem;gap:1.42rem}.prose p,.info p,.bio p{font-size:.972rem;line-height:1.8}
+ .prose p{margin-block:.85rem 1.1rem}.prose .latin{font-size:1.36rem}.kicker{font-size:.845rem}.actions{gap:.15rem .87rem}.actions a{font-size:.9rem;gap:.42rem;min-height:44px}.actions .primary{padding:.61rem 1rem}.note{margin-top:.8rem;font-size:.78rem}
+ .artboard,.art{border-radius:10px}.pills{width:100%}.pills button{flex:1 1 0;min-height:44px;padding:.33rem .12rem;font-size:.85rem}.caption{width:100%;justify-content:space-between;gap:.25rem .5rem}.caption b{font-size:.93rem}.caption span{font-size:.8rem}
+ figcaption{margin-top:.7rem}.art>i{width:28px;height:28px;bottom:6px;right:6px}.art>i .icon{width:1em}.pair small{font-size:.69rem;margin-top:2px}
+ article{gap:1.25rem}.about{grid-template-columns:1fr;gap:1.35rem}.bio h2{margin:.45rem 0}
+ .info h3{margin:.54rem 0}.links a{font-size:.9rem}
+}
+@media(max-width:23rem){.film small{display:none}.aigc .prose h1{font-size:9.1vw}.prose .latin{font-size:1.28rem}}
+@media(prefers-reduced-motion:no-preference){
+ :root{scroll-behavior:smooth}
+ .slide{transform:scale(1.035);transition:opacity .5s ease,transform .72s var(--ease)}
+ .slide.visible{transform:scale(1)}
+ .artboard .wire>g{transition:translate .6s var(--ease),scale .6s var(--ease),opacity .4s}
+ .prose>*{animation:lift .65s var(--ease) backwards}
+ .prose h1{animation-delay:50ms}.latin{animation-delay:90ms}.prose p{animation-delay:125ms}.actions{animation-delay:165ms}
+ figure{animation:lift .8s var(--ease) .08s backwards}
+ @keyframes lift{from{opacity:.22;transform:translateY(14px)}}
+ .pills button,.icon,.actions a,.pdf,nav a::after,.art>i,.art img,.art .fold-study,.art .jewel-tray{transition:background-color .28s,color .28s,transform .5s var(--ease),translate .55s var(--ease)}
+ .pills button:active,.actions a:active{transform:scale(.96)}
+ @media(hover:hover){
+  .pills button:hover,.actions .primary:hover,.pdf:hover{transform:translateY(-2px)}
+  .pdf:hover{background:var(--ink);color:white}
+  .art:hover i,.links a:hover svg{translate:2px -2px}
+  .art:hover img,.art:hover .fold-study{transform:scale(1.024)}
+  .art.triptych:hover img:nth-child(2){translate:0 -3%}
+  .art:hover .jewel-tray{translate:-20px 12px}
+  .primary:hover svg{translate:3px 0}
+ }
+}
+@media(forced-colors:active){.pills button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{.head{position:static}.film,.pills,.art i{display:none}article,figure,.bio{break-inside:avoid}}
+
+</style><style data-source="assets/playback.css">
+/* Reserve a separate, stable control track. The image never sits behind the seek bar. */
+.has-transport {
+ --transport-h:44px; --control-color:var(--lit,var(--accent,#a9c9ff));
+ position:relative; isolation:isolate; display:grid; align-items:stretch;
+ grid-template-rows:minmax(0,1fr) var(--transport-h); grid-template-columns:minmax(0,1fr);
+ width:100%;min-width:0;min-height:0;container:screening/inline-size; background:#050810;
+}
+.has-transport::before{content:"";grid-area:1/1;width:100%;aspect-ratio:var(--ratio);pointer-events:none}
+.has-transport video,.reel-screen .reel-mount.has-transport video,.film-theatre .film-frame.has-transport video {
+ grid-area:auto;position:absolute;inset:0 0 auto;width:100%;height:calc(100% - var(--transport-h));border:0;min-height:0;max-height:none;object-fit:contain;
+ object-position:center;cursor:pointer;outline-offset:-4px;z-index:0;background:#02050b;
+}
+.has-transport .movie-controls {
+ display:flex;grid-area:2/1;align-items:center;justify-content:center;gap:3px;
+ padding-inline:8px;color:white;line-height:1;background:#0d1220;
+ position:relative;z-index:1; min-width:0;
+}
+.has-transport .movie-controls button{
+ min-width:0;width:42px;height:100%;min-height:0;display:flex;flex:0 0 auto;
+ align-items:center;justify-content:center;background:none;border:none;color:#f1f6ff;
+ font:600 clamp(.78rem,3.45cqw,.95rem)/1.1 var(--sans);padding:0;border-radius:.32rem;
+}
+.movie-controls svg,.reel-screen .movie-controls svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.65}
+.movie-controls .m-play:not(.loop) path{fill:currentColor;stroke-width:1}
+.movie-controls .m-time{font:500 clamp(.79rem,2.9cqw,.89rem)/1.2 Consolas,ui-monospace,monospace;white-space:nowrap;padding-inline:2px;font-variant-numeric:tabular-nums}
+.movie-controls .m-time span+span{color:#b2bfd6}
+.movie-controls input[type=range]{min-width:0;width:0;max-width:none;cursor:pointer;height:100%;appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:none;flex:1;touch-action:pan-y}
+.movie-controls .m-seek{margin-inline:9px!important}
+.movie-controls input.m-volume[type=range]{flex:0 0 clamp(56px,8cqw,90px);margin-right:8px}
+.movie-controls input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--control-color) var(--played),#525e74 var(--played))}
+.movie-controls input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--control-color) var(--played),#525e74 var(--played))}
+.movie-controls input::-webkit-slider-thumb{border:none;border-radius:50%;background:white;width:14px;height:14px;-webkit-appearance:none;margin-top:-5px}
+.movie-controls input::-moz-range-thumb{border:none;border-radius:50%;background:white;width:14px;height:14px}
+.movie-controls :disabled{opacity:.55}
+.has-transport .movie-controls :focus-visible{outline:2px solid var(--control-color);outline-offset:-3px}
+@media(hover:hover){.has-transport .movie-controls button:hover{background:#a5c5ff1f;color:var(--control-color)}}
+@container screening (max-width:41rem){.movie-controls .m-volume{display:none}}
+@container screening (max-width:32rem){
+ .has-transport .movie-controls{gap:1px;padding-inline:3px}
+ .has-transport .movie-controls button{width:40px}
+ .movie-controls .m-pip,.movie-controls .m-time span+span{display:none!important}
+}
+@container screening (max-width:23rem){
+ .has-transport .movie-controls .m-rate{display:none}
+ .has-transport .movie-controls .m-time{font-size:.77rem}
+}
+@container screening (max-width:12rem){.has-transport .movie-controls .m-time{display:none}}
+.has-transport:fullscreen,.reel-mount.has-transport:fullscreen{position:fixed;inset:0;background:black;width:100%;height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.has-transport:fullscreen::before{content:none}
+@media(forced-colors:active){.movie-controls input[type=range]{appearance:auto}}
+/* Header, media and navigation are independent grid rows. The media gives up
+   space first on small displays, and every frame keeps its source ratio. */
+dialog.reel-screen[open]:has(.has-transport){
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ --usable-h:calc(var(--app-h) - 10.25rem - 60px);
+ width:min(81rem,calc(100vw - 2rem),max(22rem,calc(var(--usable-h)*var(--ratio))));
+ max-height:calc(var(--app-h) - 1rem);padding:0;
+}
+.reel-screen .reel-stage:has(.has-transport){display:grid;min-width:0;min-height:0;max-height:none;aspect-ratio:auto;place-items:stretch}
+.reel-screen .reel-mount.has-transport{grid-area:1/1;position:relative;inset:auto;height:auto}
+.reel-stage:has(.has-transport) :is(.reel-wait,.reel-recovery){position:absolute;inset:0 0 44px;width:fit-content;height:fit-content;max-width:94%;max-height:calc(100% - 44px);overflow:auto;margin:auto}
+.reel-screen .reel-body{padding:.74rem 1.05rem .58rem;container-name:chapters}
+.reel-screen .reel-chapters button{font-size:clamp(.85rem,3.8cqw,.96rem);line-height:1.24;min-height:46px;gap:.17rem;padding:.5rem 0 .15rem}
+.reel-screen .reel-chapters button time{font-size:max(.75rem,.82em)}
+.reel-screen .reel-more{margin-top:.34rem;padding-top:.25rem}
+.reel-screen .reel-more strong{font-size:.9rem;overflow-wrap:anywhere}
+.reel-screen .reel-more a{flex:none}
+.reel-screen .screen-head{min-height:0;padding:.35rem .64rem .35rem 1rem}
+.reel-screen .screen-head h2{font-size:.95rem;line-height:1.25}
+.reel-screen .screen-head button,.reel-screen .reel-link{min-height:42px}
+.reel-screen .screen-head .reel-exit{width:42px;min-width:42px;height:42px;padding:0}
+.reel-screen .screen-head .reel-aspect{min-width:max-content;padding:.31rem .79rem}
+.reel-screen .screen-head .reel-exit svg{max-width:24px}
+.reel-screen .screen-head .reel-aspect svg{max-width:18px}
+@media(max-width:35rem){
+ dialog.reel-screen[open]:has(.has-transport){width:100%;max-height:var(--app-h);border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .reel-screen .reel-body{padding:.62rem .8rem .31rem}
+ .reel-screen .reel-head{padding-block:.2rem}
+ .reel-screen .reel-more{padding-top:0}
+ .reel-screen[data-shape="tall"] .reel-chapters{gap:.27rem}
+}
+@media(max-width:25rem){
+ .reel-screen .screen-head{gap:.27rem;padding:.24rem .49rem .24rem .79rem}
+ .reel-screen .screen-head h2{font-size:.86rem}
+ .reel-screen .screen-head .reel-aspect{font-size:.82rem;padding:.32rem .62rem}
+}
+@container chapters (max-width:25rem){
+ .reel-chapters{grid-template-columns:1fr 1fr 1.18fr .72fr}
+ .reel-screen .reel-chapters button{font-size:.835rem}
+}
+@container chapters (max-width:17.25rem){
+ .reel-chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+ .reel-screen .reel-chapters button{font-size:.8rem;padding:8px 0 3px;white-space:normal;min-height:42px;overflow-wrap:anywhere}
+ .reel-screen .reel-chapters button time{display:none}
+ .reel-screen .reel-more strong{font-size:.74rem}
+ .reel-screen .reel-more a,.reel-screen .reel-replay{font-size:.73rem;gap:.2em}
+}
+@container chapters (max-width:13rem){
+ .reel-screen .reel-more strong,.reel-screen .reel-more svg{display:none}
+ .reel-screen .reel-more{justify-content:center}
+}
+@media(max-height:32rem) and (orientation:portrait){
+ .reel-screen .reel-more{position:static;display:flex;margin:0}
+ .reel-screen .reel-body{padding:.48rem .75rem .15rem}
+}
+@media(max-width:19rem){
+ .reel-screen .screen-head h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .reel-screen .screen-head .reel-aspect{padding-inline:.37rem}
+}
+@media(max-height:32rem) and (orientation:landscape){
+ dialog.reel-screen[open]:has(.has-transport){
+  width:min(100vw,max(28rem,calc((100dvh - 92px) * 1.77778 + 9.5rem)));
+  grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(120px,20vw,175px);
+  height:var(--app-h);max-height:var(--app-h);border-radius:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ }
+ .reel-screen .screen-head{grid-column:1/-1;min-height:46px;padding:2px 7px 2px 14px;gap:6px}
+ .reel-screen .screen-head h2{font-size:.92rem}
+ .reel-screen .screen-head .reel-aspect{min-height:38px;padding:2px 10px}
+ .reel-screen .reel-body{display:flex;flex-direction:column;min-height:0;container-type:normal;padding:6px 10px 0;overflow:auto;overscroll-behavior:contain}
+ .reel-screen .reel-chapters{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:4px;flex:1}
+ .reel-screen .reel-chapters button{justify-content:center;align-items:flex-start;flex-direction:column;gap:1px;min-height:39px;font-size:.86rem;line-height:1.2;padding:4px 0;white-space:normal;overflow-wrap:anywhere}
+ .reel-screen .reel-chapters button time{font-size:.75rem;display:inline}
+ .reel-screen .reel-more{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:2px;padding:0;border-top:1px solid #ffffff26}
+ .reel-screen .reel-more strong{display:none}
+ .reel-screen .reel-more .reel-link,.reel-screen .reel-replay{font-size:.83rem;line-height:1.15;min-height:42px;text-align:left;white-space:normal}
+}
+@media(max-height:22.5rem) and (orientation:landscape){
+ .reel-screen .reel-chapters button time{display:none}
+ .reel-screen .reel-more:has(.reel-replay:not([hidden])){flex-direction:column}
+ .reel-screen .reel-more .reel-replay{display:none}
+}
+
+.film-theatre[open]:has(.has-transport){
+ --ratio:1.77777778;--available:calc(100dvh - 13.4rem);
+ width:min(80rem,var(--available-x),max(19.5rem,calc(var(--available)*var(--ratio))));
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);max-height:calc(100dvh - 1rem)
+}
+.film-theatre[open][data-cut=tall]:has(.has-transport){--ratio:.5625}
+.film-theatre .film-shell:has(.has-transport){display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.film-shell .film-frame.has-transport{place-items:stretch}
+.film-theatre .film-actions{flex-wrap:wrap;gap:4px}
+.film-theatre .film-actions :is(button,a){max-width:100%;white-space:normal}
+.film-theatre .film-top h2{overflow-wrap:anywhere}
+.film-theatre .film-buffer{bottom:50%}
+@media(max-width:42rem){
+ .film-theatre[open]:has(.has-transport){--available-x:100vw;width:100%;max-height:100dvh;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+ .film-theatre .film-top{padding:.52rem .72rem}
+ .film-theatre .film-actions{padding:.36rem .5rem}
+ .film-theatre .film-actions :is(button,a){padding-inline:.5rem}
+}
+@media(max-height:31rem){
+ .film-theatre[open]:has(.has-transport){--available:calc(100dvh - 153px);max-height:100dvh;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ .film-theatre .film-top,.film-theatre .film-actions{padding:2px 8px}
+}
+
+@media(max-width:67rem){
+ html:has(dialog.reel-screen[open]), html:has(dialog.film-theatre[open]){scrollbar-gutter:auto}
+}
+.has-transport:fullscreen video{height:calc(100% - var(--transport-h) - env(safe-area-inset-bottom) - env(safe-area-inset-top))!important;top:env(safe-area-inset-top)!important}
+.has-transport .movie-controls [hidden]{display:none!important}
+.film-theatre .film-caption{text-wrap:balance}
+
+</style><style data-source="assets/films.css">
+html.from-screening.in-page-navigation,html.from-screening{scroll-behavior:auto!important}
+html.watching-short{overflow:hidden;scrollbar-gutter:stable;scroll-behavior:auto!important}
+/* Same accent as the object. Keep a real MP4 link for script-free reading. */
+.studio-reading .watch-film{
+ display:inline-flex;align-items:center;justify-content:center;gap:.52rem;
+ width:max-content;max-width:100%;min-height:2.8rem;padding:.54rem 1.12rem .54rem .88rem;
+ border:0;border-radius:100px;margin-top:clamp(.85rem,1.47vw,1.46rem);
+ background:var(--title);color:#fff;text-decoration:none;text-underline-offset:.2rem;
+ font:590 .925rem/1.4 var(--sans);letter-spacing:.012em;
+ box-shadow:inset 0 1px 0 #ffffff21,0 4px 9px -6px rgb(var(--halo)/.45),0 13px 23px -17px rgb(var(--halo)/.55);
+ transition:transform .28s cubic-bezier(.23,.86,.24,1),box-shadow .28s ease,background .24s ease
+}
+[data-study=paper] .studio-reading .watch-film{background:#fff1ce;color:#102c5e}
+.watch-film svg{height:1rem;width:1rem;flex:none;transform:translateX(-1px);transition:transform .28s cubic-bezier(.2,.88,.26,1.45)}
+.watch-film .reel-time{border-left:1px solid color-mix(in srgb,currentColor 32%,transparent);padding-left:.71rem;margin-left:.22rem;opacity:.85;font:520 .84rem/1.12 var(--sans);font-variant-numeric:tabular-nums}
+.watch-film:focus-visible{outline:3px solid var(--tint);outline-offset:4px}
+@media(hover:hover){
+ .studio-reading .watch-film:hover{transform:translateY(-2px);box-shadow:0 7px 14px -6px rgb(var(--halo)/.34),0 19px 29px -20px rgb(var(--halo)/.64)}
+ .watch-film:hover svg,.watch-film:focus-visible svg{transform:translateX(1px) scale(1.13)}
+}
+.studio-reading .watch-film:active{transform:scale(.964)}
+.film-theatre{
+ --accent:#b2cfff;--available:calc(100dvh - 11.25rem);--available-x:calc(100vw - 2rem);
+ width:min(80rem,var(--available-x),var(--available)*16/9);max-width:var(--available-x);
+ min-width:min(19.5rem,var(--available-x));max-height:calc(100dvh - 1.5rem);
+ margin:auto;padding:0;border:none;background:#0d1017;overflow:auto;overscroll-behavior:contain;
+ color:#f7f9fc;box-shadow:0 1rem 5.2rem #0007;border-radius:1.16rem;isolation:isolate;
+ font:500 1rem/1.5 var(--sans);font-synthesis:none;color-scheme:dark
+}
+.film-theatre[data-reel=paper]{--accent:#f2d69b}
+.film-theatre[data-reel=cafe]{--accent:#ffbf3d}
+.film-theatre[data-reel=mu]{--accent:#d5eea1}
+.film-theatre[data-cut=tall]{width:min(40rem,var(--available-x),var(--available)*9/16)}
+.film-theatre::backdrop{background:rgb(7 11 20/.80);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.film-shell{min-width:0}
+.film-top,.film-actions{
+ display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem 1rem .75rem 1.15rem
+}
+.film-top h2{font:640 1.08rem/1.44 var(--sans);margin:0;letter-spacing:.012em;color:#fff;text-wrap:balance}
+.film-caption{font-size:.875rem;color:#bcc2cf}
+.film-theatre :is(button,.film-next){background:none;color:#f8fbff;border:0;margin:0;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;min-height:44px;flex:none;gap:.5rem;padding:.42rem .7rem;border-radius:100rem;font:560 .9rem/1.22 var(--sans);transition:background-color .2s ease,color .2s ease}
+.film-theatre .film-exit{border-radius:100%;background:#ffffff12;width:44px;height:44px;padding:0}
+.film-theatre :is(button,a):focus-visible{outline-offset:2px;outline:2px solid var(--accent)}
+.film-theatre :is(button,a):hover{background:#ffffff25}
+.film-theatre .film-next,.film-theatre .film-load button{color:var(--accent);padding-inline:1.03rem;background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.film-theatre.has-run .film-next,.film-theatre .film-next:hover,.film-theatre .film-load button:hover{background:var(--accent);color:#0a1020}
+.film-frame{margin:0;position:relative;min-width:0;background:#020305;display:grid;place-items:center}
+.film-frame video{display:block;aspect-ratio:16/9;height:auto;max-height:max(8rem,var(--available));width:100%;max-width:none;object-fit:contain;outline-offset:-3px}
+.film-frame video:fullscreen{width:100%;height:100%;max-height:none}
+.film-theatre[data-cut=tall] video{aspect-ratio:9/16}
+.film-actions{padding:.53rem .875rem .62rem .64rem}
+.switch-cut span:first-child{display:inline-block;width:.78rem;height:1.08rem;border:1.55px solid currentColor;border-radius:.2rem;transition:transform .3s ease}
+.film-theatre[data-cut=tall] .switch-cut span:first-child{transform:rotate(90deg)}
+.film-load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:.72rem;text-align:center;background:#050813e3;font-size:.91rem;color:white;padding:.7rem}
+.film-buffer{position:absolute;left:50%;bottom:min(2.1rem,10%);transform:translateX(-50%);font:500 .82rem/1.5 var(--sans);font-variant-numeric:tabular-nums;padding:.46rem .96rem;border-radius:4rem;white-space:nowrap;color:#fff;background:#091021ce;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);pointer-events:none}
+.film-load[hidden],.film-buffer[hidden]{display:none}
+.film-alt{position:absolute!important;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:42rem){
+ .film-theatre{--available-x:calc(100vw - 1rem);--available:calc(100dvh - 10.4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .studio-intro[data-study] .studio-reading{padding-top:1.36rem;padding-bottom:.42rem}
+ .studio-reading .watch-film{margin-top:.79rem;font-size:.9rem}
+ .film-top{padding:.65rem .8rem .62rem 1rem}
+ .film-actions{padding:.48rem .57rem}
+}
+@media(max-height:31rem){
+ .film-theatre{--available:calc(100dvh - 7.1rem);max-height:calc(100dvh - .45rem);border-radius:.86rem}
+ .film-top,.film-actions{padding:.19rem .72rem}
+ .film-top h2{font-size:1rem}
+ .film-caption{display:none}
+ .film-theatre .film-exit{background:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .film-theatre[open]{animation:screen-rise .28s cubic-bezier(.2,.83,.21,1) both}
+ .film-theatre[open]::backdrop{animation:screen-dim .2s ease-out both}
+ @keyframes screen-rise{from{transform:translateY(14px) scale(.975);opacity:0}to{transform:none;opacity:1}}
+ @keyframes screen-dim{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){.film-theatre *{transition:none!important}}
+@media print{.studio-reading .watch-film,.film-theatre{display:none!important}}
+</style>
+<script src="./assets/playback.js" defer></script><script src="./assets/films.js?v=a4f9d12a5461" defer></script><script src="./assets/roles.js" defer></script><meta name="portfolio-edition" content="56"><script defer src="./assets/media56.js?v=ace90fec3ff0"></script><link rel="stylesheet" href="./assets/studio56.css?v=d0e4fcc2afc0"><meta name="portfolio-documents" content="65"><link rel="stylesheet" href="./assets/documents57.css?v=3162e1673d1d"><link rel="stylesheet" href="./assets/editions58.css?v=f03e87bd104e"><link rel="stylesheet" href="./assets/matter61.css?v=f3eb63631ead"><link rel="stylesheet" href="./assets/salon61.css?v=8215b3f25d97"><script type="module" src="./assets/salon61.js?v=143d002de257"></script><meta name="portfolio-experience" content="64"><link rel="stylesheet" href="./assets/chapters62.css?v=72cb481c8a9782"><script type="module" src="./assets/live62.js?v=5afb4821bb7c"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M10 13h28L12 35h25' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E"><link rel="stylesheet" href="assets/paper72.css?v=fcb57cb1b"><link rel="canonical" href="https://zhoujiahao2002.github.io/packaging-design.html"><link rel="alternate" type="text/markdown" title="周嘉豪作品集全文" href="/portfolio.md"><link rel="alternate" type="application/json" href="/portfolio.json"><meta name="robots" content="index,follow,max-image-preview:large"></head>
+<body data-cut="packaging-design" class="v61 packaging-design" id="top" style="--ink:#1549ac;--paper:#ffffff;--tint:#f1f7ff">
+<a class="skip" href="#projects">跳至作品</a>
+<header class="head"><div class="inner nav"><a class="brand" href="./" aria-label="周嘉豪，返回作品集首页"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M5 4h29L12 26h19l-6 6H0L22 10H0z"/></svg>周嘉豪</a><nav aria-label="作品章节"><a href="./packaging.html?via=packaging-design">包装工作</a><a href="./personal.html?via=packaging-design">个人视觉</a><a href="./workbench.html?via=packaging-design">AI 工作台</a><a href="#about">关于我</a></nav><div class="docs57" role="group" aria-label="下载投递资料"><a class="pdf cv57" download="周嘉豪_包装设计师_简历.pdf" href="./assets/cv-packaging-design.pdf?v=61" title="下载周嘉豪的包装设计师简历 PDF，1 页" aria-label="下载周嘉豪的包装设计师简历 PDF，1 页"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg><span>简历</span><small>PDF</small></a><a class="pdf book57" download="周嘉豪_包装设计师_作品集.pdf" href="portfolio-packaging.pdf" download title="下载周嘉豪的包装设计师作品集 PDF，20 页" aria-label="下载周嘉豪的包装设计师作品集 PDF，20 页"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg><span>作品集</span><small>PDF</small></a></div></div></header>
+<main><section class="hero intro61" data-room62="crease"><div class="ambient62" data-art62="crease" aria-hidden="true"><div class="render62" aria-hidden="true"><picture><source media="(max-width:479px), (max-width:570px) and (min-height:416px)" srcset="./assets/back62-crease-m.webp"><img src="./assets/back62-crease-d.webp" alt="" loading="lazy" decoding="async" draggable="false"></picture></div></div><button class="pause62" data-pause62 type="button" data-state="playing" aria-label="暂停三维背景" title="暂停三维背景"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="20" cy="20" r="17" opacity=".25"/><path class="lap62" stroke-linecap="round" d="M20 3A17 17 0 0 1 37 20"/><path class="still-icon62" stroke-width="3" d="M17 14v12m6-12v12"/><path class="play62" stroke="none" fill="currentColor" d="M16 13 27 20 16 27Z"/></svg></button><div class="inner intro">
+<div class="prose"><div class="kicker by"><svg class="d56mark" viewBox="0 0 56 36" width="56" height="36" aria-hidden="true"><path d="M4 30H52M8 30V16L19 5L30 16V30M19 5H39L50 16H30M50 16V30M15 30V20H22V30M36 21H44V25H36Z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></svg><span class="author57">周嘉豪 / 广州 / <span class="degree57">视觉传达设计本科</span></span></div>
+<h1>包装设计师</h1><div class="latin" lang="en">Packaging Design</div>
+<p>三层抽屉首饰盒里，我负责盖面和三道前片的图案。把中层拉开，看图案为什么停在前片边缘。</p><div class="actions"><a class="primary" href="./packaging.html?via=packaging-design#house-work">看屋形礼盒<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+<a class="watch61 small61" href="./assets/jewel61-wide.mp4" data-watch61="jewel61" data-label61="一线之间 · 首饰盒" aria-haspopup="dialog"><b><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L20 12L7 20Z"/></svg></b>观看短片 <time>00:18</time></a></div>
+<small class="note">原项目已投产。为保密重新绘制图案与模型。</small><a class="collect58" href="./packaging-book.html" aria-label="在线翻阅包装设计师，共 20 页"><span class="pages58" aria-hidden="true"><img src="./assets/sheets58/s-72-packaging14.webp?v=4ea21173d4" width="352" height="220" alt="" decoding="async" draggable="false"><img src="./assets/sheets58/s-72-packaging5.webp?v=215cfa774d" width="352" height="220" alt="" decoding="async" draggable="false"><img src="./assets/sheets58/s-72-packaging1.webp?v=45f11af0dd" width="352" height="220" alt="" decoding="async" draggable="false"></span><span>在线翻阅<small>20 页</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+<div class="stage61" id="jewel"><div class="stagehead61">抽屉首饰盒　/　匿名重建</div><div class="rack61 cabinet61 flat61" data-model61="cabinet" data-sku="tea">
+ <div class="well61">
+ <div class="top61"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 7L12 2L21 7V17L12 22L2.8 17ZM3 7L12 12L21 7M12 12V22"/></svg> <b data-mode61>三维样机</b></span><button type="button" class="icon61" data-home61 aria-label="复位视角" title="复位视角"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12A8 8 0 1 0 7 5.76L4 9M4 3V9H10"/></svg></button></div>
+ <div class="s61-box" aria-label="旋转抽屉盒，可拖动或使用方向键" role="slider" aria-valuemin="-56" aria-valuemax="56" aria-valuenow="0" tabindex="0"><img data-still61 class="" draggable="false" decoding="async" fetchpriority="high" src="./assets/case61-hero.webp" alt="抽屉盒"></div>
+ <div class="tip61"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M8 8L4 12L8 16M16 8L20 12L16 16"/></svg> <span>左右拖动</span><output data-angle61>0°</output></div>
+ </div><label class="slide61"><span>抽出</span><input type="range" min="0" max="100" value="100" aria-label="抽屉拉出距离"><output>100%</output></label>
+ <div class="bottom61"><div class="g61 " role="group" aria-label="抽屉状态"><button type="button" data-draw61="closed" aria-pressed="false">合盖</button><button type="button" data-draw61="open" aria-pressed="true">拉开</button></div><button class="fill61" type="button" data-run61><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12A8 8 0 1 0 7 5.76L4 9M4 3V9H10"/></svg> 演示开合</button></div>
+ </div></div></div></section><section class="newcase61 inner" aria-label="项目补充"><div><span>02　/　项目过程</span><h2>从效果图，回到工厂刀版。</h2><p>屋形礼盒的门窗在效果图上看着合适，放到刀版上却对不上。我按折线校准屋瓦、正门与橱窗，文件已送样。</p><a class="film" href="./assets/spot-paper-wide.mp4" data-reel="paper" data-heading="纸上生形" data-caption="包装视觉与工艺" data-next="projects" data-action="浏览项目"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l12 8-12 8Z"/></svg>看包装过程 <small>0:15</small></a></div><figure aria-label="屋形礼盒"><div class="artboard" data-state="0"><svg class="fold-study" aria-hidden="true" viewBox="0 0 620 388" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="fold-wall" x2=".9" y2=".7"><stop stop-color="#fffbec"/><stop offset="1" stop-color="#f0dcb8"/></linearGradient>
+  <linearGradient id="fold-night" x2=".75" y2="1"><stop stop-color="#376ff2"/><stop offset=".68" stop-color="#1548cd"/><stop offset="1" stop-color="#12399f"/></linearGradient>
+  <pattern id="fold-tile" width="28" height="24" patternUnits="userSpaceOnUse"><path d="M0 0l14 12L28 0M0 24l14-12 14 12" fill="none" stroke="#ffedbf" stroke-opacity=".6" stroke-width=".9"/><path d="m14 7 2 5-2 5-2-5Z" fill="#fff1be"/></pattern>
+  <g id="fold-window" stroke="#12399f" stroke-width="1.4">
+    <path d="M0 0h66v66H0Z" fill="#fff9e4"/><path d="M5 7h56v52H5Z" fill="#0d36ab"/>
+    <g fill="#edcf99" stroke="none"><path d="M32 6h2v55h-2zM4 25h58v1.6H4z"/><path d="m19 34 1.8 6L26 42l-5.2 1.5L19 50l-2-6.5-5-1.5 5-2zM46 30l1.3 4 4 1.4-4 1.3-1.3 4-1-4-4-1.3 4-1.4z"/></g>
+    <path d="M-3 65h72v5H-3Z" fill="#ecbf7c"/>
+    <g transform="translate(-13 3)">
+     <path d="m13-11h67L69 4H-3z" fill="#fffae6"/>
+     <path d="M-3 4h72v3q-4 8-9 0-4 8-9 0-4 8-9 0-4 8-9 0-4 8-9 0-4 8-9 0-4 8-9 0-4 8-9 0Z" fill="#fff6d9"/>
+     <path fill="#2559d9" stroke="none" d="m13-11-16 15v3q4.5 7 9 0V4l15-15zm17 0L15 4v3q4.5 7 9 0V4l14.5-15Zm17 0L33 4v3q4.5 7 9 0V4l13-15Zm16 0L51 4v3q4.5 7 9 0V4l12-15Z"/>
+    </g>
+  </g>
+ </defs>
+ <g class="wire" fill="none" stroke-linejoin="round">
+  <g stroke="#6083c2" stroke-width=".85">
+    <path d="M113 44v258M374 54v314M492 76v214M49 124l497 107M33 251l482 104M63 31l485 104M69 296l476-236M304 359l259-129" opacity=".6" stroke-dasharray="3 4"/>
+    <path d="M89 133v130m-6-119 6-11 6 13m-12 104 6 13 6-11M121 301l252 54m-240-57-12 3 12 8m229 38 11 8-11 3M520 131v120m-4-111 4-9 4 9m-8 101 4 10 4-10"/>
+  </g>
+  <path fill="#133674" opacity=".13" stroke="none" d="m61 289 170-80 261 58-143 85Z"/>
+  <g transform="matrix(1 -.495 0 1 374 194.4)" stroke="#112e72" stroke-width="1.4">
+    <path d="M0 0 59-54 118 0V130H0Z" fill="#103bb0"/><path d="M7 4 59-43 111 4v119H7Z" fill="none" stroke="#ffe5a9"/>
+    <path d="M13 114V9l46-42 46 42v105Z" fill="#16388b" stroke="#d7b77e" stroke-width=".8"/>
+    <circle cx="59" cy="14" r="19" stroke="#f7da9c"/><path fill="#ffeabe" stroke="none" d="m59-2 4 12 10 4-10 4-4 12-4-12-10-4 10-4z"/>
+    <path stroke="#f0d59a" stroke-width="1" d="M35 104V70a24 24 0 0 1 48 0v34M59 45v60M35 70h48M30 105h58"/>
+  </g>
+  <g transform="matrix(1 .215 0 1 121 140)" stroke="#1a3792" stroke-width="1.45">
+    <rect width="253" height="130" fill="url(#fold-wall)"/><rect width="253" height="30" fill="url(#fold-night)"/>
+    <path stroke="#ffe3ac" d="M5 4h243v22H5zM20 15h65m82 0h66" stroke-width="1"/>
+    <circle cx="126.5" cy="13" r="20" fill="#14389d" stroke="#ecca8d"/>
+    <path fill="#ffefc8" stroke="none" d="M127-3l3 12 13 4-13 3-3 14-4-14-13-3 13-4z"/>
+    <use href="#fold-window" transform="translate(19 45)"/><use href="#fold-window" transform="translate(169 45)"/>
+    <rect y="122" width="253" height="8" fill="#133da7"/>
+    <path d="M98 130V70a29 29 0 0 1 58 0v60z" fill="#2254cf"/>
+    <path d="M103 127V70a24 24 0 0 1 48 0v57ZM127 46v81M103 70h48m-41-17 17 17 17-17" stroke="#fce4b3"/>
+    <path d="M108 76h14v38h-14zm24 0h14v38h-14Z" stroke="#ffe4ad" stroke-width=".8"/>
+  </g>
+  <g transform="matrix(1 .215 -.7024 1 121 140)" stroke="#142b70" stroke-width="1.5">
+   <path d="M0 0v-84h253V0Z" fill="url(#fold-night)"/>
+   <path d="M4-4v-76h245v76Z" fill="url(#fold-tile)" stroke="#ffd99b" stroke-width="1"/>
+  </g>
+  <g class="crease" stroke="#094ccf" stroke-dasharray="5 5" stroke-width="1.6"><path d="M121 143l253 54 118-58" pathLength="1" stroke-dasharray=".012 .013"/><path d="M121 270 374 325 492 266"/></g>
+ </g>
+</svg></div>
+<figcaption><div class="caption"><b>屋形礼盒</b><span aria-live="polite">成盒，检查正侧比例</span></div><div class="pills" role="group" aria-label="选择展示画面"><button type="button" data-n="0" aria-pressed="true" data-caption="成盒，检查正侧比例">成盒</button><button type="button" data-n="1" aria-pressed="false" data-caption="拆分屋顶与盒面">拆解</button><button type="button" data-n="2" aria-pressed="false" data-caption="对照门窗与折线">对位</button></div></figcaption></figure></section>
+<a class="study72" href="packaging-book.html#p10"><img loading="lazy" src="assets/tinbai/top.webp" alt=""><div><small>汀白   /   个人概念</small><strong>从水纹取形，分配正侧背三面</strong><span>翻阅案例　↗</span></div></a>
+<section id="projects" class="inner"><div class="heading"><h2>精选项目</h2><span lang="zh-CN">把客户选稿落到工厂刀版</span></div><article><a class="art drawer" href="./packaging.html?via=packaging-design#drawer-work" aria-label="拉开抽屉看收边"><svg class="jewel-illustration" viewBox="0 0 480 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="首饰盒结构示意。盖面和三层前片以钴蓝配金线区分设计区域，抽屉侧壁为无纹样的象牙色。">
+<defs>
+  <linearGradient id="zj-shell" x1="0" x2=".9" y1="0" y2=".65"><stop stop-color="#020f36"/><stop offset=".39" stop-color="#061d63"/><stop offset=".7" stop-color="#092477"/><stop offset="1" stop-color="#04134a"/></linearGradient>
+  <linearGradient id="zj-top" x1=".25" x2=".83" y1="0" y2="1"><stop stop-color="#072783"/><stop offset=".3" stop-color="#1144c0"/><stop offset=".62" stop-color="#2358dc"/><stop offset=".91" stop-color="#487bfe"/><stop offset="1" stop-color="#3266ed"/></linearGradient>
+  <linearGradient id="zj-lacquer" x1="0" x2="1" y1=".35" y2=".55"><stop stop-color="#0d279f"/><stop offset=".12" stop-color="#143bbb"/><stop offset=".45" stop-color="#1b4ad6"/><stop offset=".84" stop-color="#0b309f"/><stop offset="1" stop-color="#09298e"/></linearGradient>
+  <linearGradient id="zj-gold" x1="0" x2="1" y1="0" y2=".1"><stop stop-color="#a87338"/><stop offset=".17" stop-color="#f5cd86"/><stop offset=".29" stop-color="#fff6cf"/><stop offset=".54" stop-color="#cc9851"/><stop offset=".73" stop-color="#f6d998"/><stop offset=".88" stop-color="#fff1c1"/><stop offset="1" stop-color="#986635"/></linearGradient>
+  <linearGradient id="zj-brass" x2="0" y2="1"><stop stop-color="#81522a"/><stop offset=".12" stop-color="#d99852"/><stop offset=".3" stop-color="#fff4c6"/><stop offset=".47" stop-color="#fbd481"/><stop offset=".82" stop-color="#905d32"/><stop offset="1" stop-color="#c0914b"/></linearGradient>
+  <linearGradient id="zj-side" x2="1" y2=".05"><stop stop-color="#fff7e1"/><stop offset=".22" stop-color="#f5e4bc"/><stop offset=".52" stop-color="#d5bf98"/><stop offset=".68" stop-color="#79654d"/><stop offset=".83" stop-color="#49372c"/></linearGradient>
+  <linearGradient id="zj-velvet" x2=".04" y2="1"><stop stop-color="#fff9eb"/><stop offset=".35" stop-color="#eddcb6"/><stop offset=".58" stop-color="#b1916c"/><stop offset=".68" stop-color="#664931"/></linearGradient>
+  <radialGradient id="zj-shade"><stop stop-color="#071238" stop-opacity=".42"/><stop offset="1" stop-color="#273b66" stop-opacity="0"/></radialGradient>
+  <filter id="zj-soft" x="-65%" y="-120%" width="230%" height="340%"><feGaussianBlur stdDeviation="8"/></filter>
+  <clipPath id="zj-opening"><path d="M-100-80H236V160H-100Z"/></clipPath>
+  <g id="zj-front" transform="matrix(1 .1875 0 1 0 0)">
+    <rect width="236" height="46.5" rx="2" fill="#020b2d"/>
+    <rect y="-.6" width="235" height="45.5" rx="2" fill="url(#zj-lacquer)" stroke="#021649" stroke-width="1.1"/>
+    <path d="M1 42V1H234" fill="none" stroke="#7796ff" stroke-width=".9" opacity=".82"/>
+    <path d="M1 44H234V2" fill="none" stroke="#031c77"/>
+    <path d="M5 40V4H230V40Z" stroke="url(#zj-gold)" stroke-width=".7" fill="none"/>
+    <g stroke="url(#zj-gold)" stroke-width=".85" fill="none" opacity=".94">
+      <path d="M6 36C35 38 35 6 64 5M6 31C33 32 34 5 53 5M6 25C23 26 27 9 39 5M8 39C43 37 47 6 79 5M23 39C51 37 56 8 90 5M42 39C59 34 72 11 109 5"/>
+      <path d="M229 8C200 6 200 38 171 39M229 13C202 12 201 39 182 39M229 19C212 18 208 35 196 39M227 5C192 7 188 38 156 39M212 5C184 7 179 36 145 39M193 5C176 10 163 33 126 39"/>
+    </g>
+    <ellipse cx="116" cy="32" rx="42" ry="10" fill="url(#zj-shade)"/>
+    <path d="M97 20l-6 5v5l6-5m43-5-6 5v5l6-5" fill="#ac7b37" stroke="#543d29" stroke-width=".6"/>
+    <rect x="88" y="22" width="51" height="8.5" rx="3" fill="#301b22" opacity=".7"/>
+    <rect x="88" y="21" width="51" height="8" rx="3" fill="url(#zj-brass)"/>
+    <path d="M91 23h44" stroke="url(#zj-gold)" stroke-width="1.35" stroke-linecap="round"/>
+  </g>
+</defs>
+<g class="jewel-body">
+  <ellipse cx="246" cy="245" rx="217" ry="63" fill="url(#zj-shade)"/>
+  <path d="M89 242l255 48 114-57-242-43Z" fill="#101e45" opacity=".52" filter="url(#zj-soft)"/>
+  <path d="M98 237l236 44 108-56-236-44Z" fill="#192747"/>
+  <path d="M98 76l236 44.25V278L98 234Z" fill="#00133f"/>
+  <path d="M334 120.25l108-56V225l-108 56Z" fill="url(#zj-shell)"/>
+  <path d="M334 120.25v158" fill="none" stroke="#657fef" opacity=".6" stroke-width="1.6"/>
+  <g transform="translate(98 233)">
+    <path d="M-3 0l238 45 110-57v8L235 53-3 8Z" fill="#021759"/>
+    <path d="M-3 0l238 45 110-57" fill="none" stroke="#6b89df"/>
+    <path d="M-3 6l238 45 110-57" fill="none" stroke="url(#zj-gold)" stroke-width="1.8"/>
+  </g>
+  <use href="#zj-front" x="98" y="187"/>
+  <g transform="translate(98 138.5)" clip-path="url(#zj-opening)">
+    <path class="jewel-shadow" d="M2 66l211 35-40 20-184-35Z" filter="url(#zj-soft)" opacity=".46" fill="#02091d"/>
+    <g class="jewel-tray">
+      <path d="M235.5 44L343.5-12V34L235.5 90Z" fill="url(#zj-side)"/>
+      <path d="M235.5 46L343.5-10" stroke="#fff1c8" opacity=".95"/>
+      <path d="M236 89L344 33" stroke="#8d6c3f" opacity=".8"/>
+      <g transform="matrix(1 .1875 1 -.51851852 0 0)">
+        <rect width="236" height="108" fill="url(#zj-velvet)"/>
+        <path d="M2 3H233V106H2ZM5 55H231M88 4V106M158 4V106" stroke="#715032" opacity=".48" fill="none" stroke-width="3"/>
+        <path d="M2 3H233V106H2ZM5 56H231M90 4V106M160 4V106" stroke="#fff7d3" opacity=".84" fill="none" stroke-width="2"/>
+      </g>
+      <use href="#zj-front"/>
+    </g>
+  </g>
+  <use href="#zj-front" x="98" y="90"/>
+  <path d="M95 75l239 44 110-57v13l-110 57-239-44Z" fill="#08227a"/>
+  <path d="M95 75l239 44v13L95 88Z" fill="url(#zj-lacquer)"/>
+  <path d="M95 85l239 44 110-57" stroke="url(#zj-gold)" stroke-width="2.5" fill="none"/>
+  <g transform="matrix(1 .1841 -1 .51818 205 18)">
+    <rect width="239" height="110" rx="2" fill="url(#zj-top)" stroke="#769eff" stroke-width="1.2"/>
+    <rect x="6" y="6" width="227" height="98" rx="1" fill="none" stroke="url(#zj-gold)" stroke-width="1"/>
+    <g stroke="url(#zj-gold)" fill="none" stroke-width=".75">
+      <path d="M7 93C59 90 57 8 116 7M7 84C51 78 53 12 96 7M7 72C35 69 52 12 78 7M7 57C30 54 40 13 61 7M7 40C18 38 30 14 41 7M7 26Q18 22 25 7"/>
+      <path d="M232 17C180 20 182 102 123 103M232 26C188 32 186 98 143 103M232 38C204 41 187 98 161 103M232 53C209 56 199 97 178 103M232 70C221 72 209 96 198 103M232 84Q221 88 214 103"/>
+      <ellipse cx="119.5" cy="55" rx="53" ry="36" transform="rotate(-22 119.5 55)"/>
+      <ellipse cx="119.5" cy="55" rx="43" ry="31" transform="rotate(18 119.5 55)"/>
+      <circle cx="119.5" cy="55" r="24"/>
+    </g>
+    <path class="cover-jewel" d="M119.5 37Q121 53 138 55Q121 57 119.5 73Q118 57 101 55Q118 53 119.5 37Z" fill="url(#zj-gold)"/>
+  </g>
+</g>
+</svg><i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></i></a>
+ <div class="info"><div class="kicker"><strong>01</strong><em></em>全职工作 / 抽屉首饰盒</div>
+ <h3>纹样收在前片，侧壁留纯色</h3><p>闭合时，盖面和三层前片形成主要画面。抽出中层时，纯色侧壁与纹样自然分开。我负责图案设计与盒面排布，这款首饰盒已投产。</p><div class="links"><a href="./packaging.html?via=packaging-design#drawer-work">拉开抽屉看收边<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="./packaging.html?via=packaging-design#screen-work">翻开屏风卡<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="./packaging.html?via=packaging-design#pack-handoff">看工厂交接</a><a href="./packaging.html#prepress75">看印前分稿<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></div></article><article><a class="art coffee-pair" href="./personal.html?via=packaging-design#coffee-faces" aria-label="翻看盒面"><img src="./assets/coffee-pair.webp" alt="Pixel Coffee 正面与冲泡说明背面并列" loading="lazy"><i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></i></a>
+ <div class="info"><div class="kicker"><strong>02</strong><em></em>个人包装概念 / Pixel Coffee</div>
+ <h3>正面认款，背面读步骤</h3><p>四款黑盒共用白色品牌栏，以街景区分款式。背面把冲泡说明分成四步，参数和条码放在下方。我用 Illustrator 制作展开稿，以 Blender 检查成盒效果。</p><div class="links"><a href="./personal.html?via=packaging-design#coffee-faces">翻看盒面<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="./personal.html?via=packaging-design#origin-atlas">看街景插画<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="./personal.html?via=packaging-design#scent-scenes">看洗护瓶标<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></div></article><article><a class="art pair" href="./workbench.html?via=packaging-design#type-rule" aria-label="对照字形"><span><img src="./assets/proof-square-1.webp" alt="原稿" loading="lazy"><small>原稿</small></span><span><img src="./assets/proof-square-2.webp" alt="改稿" loading="lazy"><small>改稿</small></span><i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></i></a>
+ <div class="info"><div class="kicker"><strong>03</strong><em></em>个人工具原型 / 延展物料</div>
+ <h3>改文案时，保留已确认的底画</h3><p>包装上的专属字形不一定能覆盖新标题。我把字稿和底画拆成两层，匹配原题才用专属字，文案更换后自动切回可编辑排字。</p><div class="links"><a href="./workbench.html?via=packaging-design#type-rule">对照字形<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="./workbench.html?via=packaging-design#legibility">检查过长标题<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></div></article></section>
+<section class="d56proof d56proof-wash" aria-label="沐间　/　个人包装概念 · AI 辅助"><div class="d56wide"><div class="d56story"><div>沐间　/　个人包装概念 · AI 辅助</div><h2>三款香气，同一扇圆窗。</h2><p>泵嘴朝左，我给内托留出位置，让瓶身与圆窗一起向右移。只用一层瓶标，就能在合盒后看见三款香型图形。仍需实样核对。</p><a href="./mujian.html?sku=yuzu#package">检查瓶标和圆窗</a></div><button data-reel56="36" aria-haspopup="dialog" aria-label="从第 36 秒播放作品集相关片段"><img loading="lazy" src="./assets/shot56-wash.webp" width="760" height="428" alt=""><span>▶　查看合辑片段　00:36</span></button></div></section><section class="bio" id="about"><div class="inner about"><div><div class="kicker"><em></em>关于我</div><h2>周嘉豪</h2><strong>广州　/　本科</strong></div><div><h3>包装设计师　<small>2025.03 至今</small></h3><p>我负责礼盒效果图、图案制作与盒面排布。客户看两套成盒方案，选稿后，我按工厂刀版逐面对位。需要矢量工艺时，另交可编辑的 SVG 轮廓。工作项目均以匿名重绘展示。</p><div class="tools">Illustrator、Photoshop、Blender、Midjourney</div><a href="./gallery.html#turntable" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:5px">技能实作　/　拆解微缩唱片机 ↗</a></div></div></section></main>
+<footer class="inner"><a href="#top">回到顶部 ↑</a><div class="docs57" role="group" aria-label="下载投递资料"><a class="pdf cv57" download="周嘉豪_包装设计师_简历.pdf" href="./assets/cv-packaging-design.pdf?v=61" title="下载周嘉豪的包装设计师简历 PDF，1 页" aria-label="下载周嘉豪的包装设计师简历 PDF，1 页"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg><span>简历</span><small>PDF</small></a><a class="pdf book57" download="周嘉豪_包装设计师_作品集.pdf" href="./assets/portfolio-packaging-design.pdf?v=72" title="下载周嘉豪的包装设计师作品集 PDF，20 页" aria-label="下载周嘉豪的包装设计师作品集 PDF，20 页"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10l5 5 5-5M4 16v4h16v-4"/></svg><span>作品集</span><small>PDF</small></a></div></footer><script src="./assets/studio56.js?v=b10b836498fe" defer></script><dialog class="dialog61 theater61" aria-label="短片播放器"><div class="bar61"><strong></strong><div class="g61 " role="group" aria-label="短片画幅"><button type="button" data-screen61="wide" aria-pressed="true">横屏</button><button type="button" data-screen61="tall" aria-pressed="false">竖屏</button></div><button type="button" data-close61 aria-label="关闭短片"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><video playsinline controls preload="none" aria-label="作品短片，无对白"></video><p class="filmhint61"><span>原创配乐 · 无对白</span><a class="raw61" href="./assets/spot-mu-wide.mp4" download>打开原片 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a></p></dialog>
+ <dialog class="dialog61 zoom61" aria-label="放大查看作品"><div class="bar61"><strong></strong><a class="raw61" href="./assets/mu-series.webp" download>下载此图 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10L12 15L17 10M3 15V21H21V15"/></svg></a><button type="button" data-close61 aria-label="关闭大图"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div><div class="magnify61" tabindex="0" role="region" aria-label="图稿，放大后可拖动查看"><img alt="放大查看"></div><div class="lenses61"><button data-minus61 type="button" aria-label="缩小"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20"/></svg></button><button data-fit61 type="button" aria-label="还原全图">100%</button><button data-plus61 type="button" aria-label="放大一倍"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M12 4V20"/></svg></button><span>点图放大 · 拖动查看</span></div></dialog></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沐间｜泵瓶外观模型</title><link rel="stylesheet" href="./matter61.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}#item{width:100%;height:100%;position:relative;cursor:grab}#item:focus-visible{outline:2px solid #1469da;outline-offset:-3px}</style></head>
+<body><div id="item" role="slider" aria-label="旋转沐间泵瓶" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="22" tabindex="0" class="s61-bottle"><img data-still61 src="./scent61-yuzu.webp" alt="青柚泵瓶"></div>
+<script type="module">
+import {model,scrub,clamp,keyDelta,scents,tween,ease} from './matter61.js'
+const out=o=>{if(parent!==window&&location.origin!=='null')parent.postMessage({component:'mu-preview',...o},location.origin)};
+const host=document.getElementById('item');
+const norm=v=>((v+180)%360+360)%360-180;
+let current='yuzu',angle=22,seq=0,mute=false,cancel=null;
+const state={spin:angle/70.589,ink:1};const view=model(host,current,state);
+function draw(v,a=false){
+ angle=v;
+ const yaw=norm(angle);
+ state.spin=yaw/70.589;view.paint();
+ host.setAttribute('aria-valuenow',yaw===-180?180:Math.round(yaw));
+ const x=clamp(.5+Math.sin(yaw*Math.PI/180)*.137*host.clientHeight/Math.max(host.clientWidth,1),.19,.81);
+ out({kind:'label',variant:current,face:Math.abs(yaw)<71,pin:[x,.241,.117]});
+ if(a)out({kind:'turn',deg:null})
+}
+async function swap(s){
+ const key=++seq;current=s;cancel?.();
+ if(mute){mute=false;view.view(true)}
+ angle=22;state.spin=22/70.589;
+ await view.change(s);
+ if(key!==seq)return;draw(angle);out({kind:'show',value:s})
+}
+function show(v){
+ const initial=angle,d=norm(v-initial);
+ cancel?.();cancel=tween(445,p=>draw(initial+d*ease(p)),()=>out({kind:'turn',deg:v}));
+}
+addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||e.data?.component!=='mu-control')return;
+ const {kind,value:v}=e.data;
+ if(kind==='visible'){mute=!v;view.view(!mute)}
+ if(kind==='variant'&&scents.includes(v)&&current!==v)swap(v);
+ if(kind==='pose'&&v!==null&&Number.isFinite(+v))show(+v);
+ if(kind==='ink'&&Number.isFinite(v)){state.ink=clamp(v,0,1);view.paint()}
+ if(kind==='stream'&&Number.isFinite(v)){cancel?.();draw(v)}
+});
+scrub(host,()=>angle,(v,dx,dy)=>{cancel?.();draw(v+dx/host.clientWidth*247,true)});
+host.addEventListener('keydown',e=>{const k=keyDelta(e);if(k!==undefined)show(k===0?0:Math.abs(k)===100?Math.sign(k)*180:Math.round(angle)+15*k)});
+swap(current).catch(()=>out({kind:'fallback'}));
+</script></body></html>

@@ -1,0 +1,19 @@
+# 周嘉豪的作品集
+
+> 广州，视觉传达设计本科。求职方向为包装与品牌视觉设计、AIGC 视觉设计、AI 产品经理。作品涵盖包装适配与印前校对、商品图像制作、交互原型和三维演示。
+
+公司项目只公开职责、工作流程和匿名重绘。个人概念和 AI 辅助作品不作为商业投放或量产证明。工作台的改稿数据是本地文件自测，尚无真实用户测试数据。请通过投递平台联系。
+
+## 全文与索引
+
+- [完整文字与案例](https://zhoujiahao2002.github.io/portfolio.md)
+- [纯 HTML 阅读版](https://zhoujiahao2002.github.io/read.html)
+- [结构化作品及图片链接](https://zhoujiahao2002.github.io/portfolio.json)
+- [网站首页](https://zhoujiahao2002.github.io/)
+- [互动展厅](https://zhoujiahao2002.github.io/gallery.html)
+
+## 求职作品
+
+- [包装设计师](https://zhoujiahao2002.github.io/packaging-design.html) · [PDF](https://zhoujiahao2002.github.io/portfolio-packaging.pdf)
+- [AIGC 视觉设计师](https://zhoujiahao2002.github.io/aigc.html) · [PDF](https://zhoujiahao2002.github.io/portfolio-aigc.pdf)
+- [AI 产品经理](https://zhoujiahao2002.github.io/product.html) · [PDF](https://zhoujiahao2002.github.io/assets/portfolio-product.pdf)
