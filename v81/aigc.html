@@ -1,0 +1,188 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIGC 视觉设计师 · 周嘉豪</title><link rel="icon" href="jobs-icon.svg"><link rel="stylesheet" href="assets/folio/base.css"><link rel="stylesheet" href="assets/folio/site.css"><link rel="stylesheet" href="assets/folio/v79.css"><link rel="stylesheet" href="assets/folio/asset-tone80.css"><body><div class="r1" id="top"><header><div class="wrap bar"><a class="name" href="index.html">周嘉豪 <i>Jiahao Zhou</i></a><nav><a href="index.html" >包装设计</a><a href="aigc.html" aria-current="page">AIGC 视觉</a><a href="product.html" >AI 产品</a></nav><a class="deliver" href="delivery.html#aigc">交付中心 ↗</a></div></header><main class="wrap" id="main"><section class="hero"><div class="bio"><i>Art direction & CGI</i><h1>一日三香，<br>三种光。</h1><h3>周嘉豪　 /　 AIGC 视觉设计师</h3><p>同一个圆，清晨是水纹，午后是日光，入夜变成月影。</p><div class="links"><a href="aigc-book.html" >在线翻阅 ↗</a><a href="assets/portfolio-aigc.pdf" download>作品集 PDF ↓</a></div></div><figure><img src="assets/bath/sun.webp" alt="沐间三款洗护" decoding="async" ><a href="mujian-shop.html">进入一日三香 ↗</a><figcaption>沐间　 /　 AI 辅助个人概念 · 未投产</figcaption></figure></section><div class="contents" id="projects"><span>广州　 /　 在职包装设计师　 2025.03 至今</span><div><a href="#c02">系列视觉 ↓</a><a href="#keys">产品影像 ↓</a><a href="#c03">包装 ↓</a><a href="#method">交付 ↓</a></div></div><div id="works"></div><div class="chapter" id="c02"><div><i>01</i><h2>沐间 · 一日三香</h2></div><p>AI 辅助个人概念，未投产。以一只泵瓶为起点，把瓶标、开窗、打样与数字广告放到同一套设计里。</p></div><div class="posters"><a href="mujian-shop.html?scent=tea#ritual"><figure><img src="assets/hours/tea-kv.webp" alt="07:30　白茶 / 水纹 ↗" decoding="async" ><figcaption>07:30　白茶 / 水纹 ↗</figcaption></figure></a><a href="mujian-shop.html?scent=yuzu#ritual"><figure><img src="assets/hours/yuzu-kv.webp" alt="13:00　青柚 / 日光 ↗" decoding="async" ><figcaption>13:00　青柚 / 日光 ↗</figcaption></figure></a><a href="mujian-shop.html?scent=wood#ritual"><figure><img src="assets/hours/wood-kv.webp" alt="21:30　乌木 / 月影 ↗" decoding="async" ><figcaption>21:30　乌木 / 月影 ↗</figcaption></figure></a></div><section id="shape" class="pair "><div class="words"><div class="v79-pills"><span class="v79-pill">个人概念</span><span class="v79-pill muted">AI 辅助</span><span class="v79-pill muted">未投产</span></div><h2>收窄瓶肩，加宽按头。</h2><strong class="case-lead">浴室窄架上的三种香气。</strong><dl class="v79-triad"><div><dt>我负责</dt><dd>收窄瓶肩、加宽按头，统一瓶标圆形识别与盒窗位置，延展三种画幅。</dd></div><div><dt>关键判断</dt><dd>用同一个圆串联瓶标与盒窗，三款外盒沿用相同开窗位置。</dd></div><div><dt>阶段结果</dt><dd>个人概念未投产；完成瓶盒与三种画幅，适用性待打样验证。</dd></div></dl><div class="links"><a href="mujian.html#shape" >查看尺寸 ↗</a><a href="mujian-shop.html" >电商详情 ↗</a></div></div><div class="stage"><div class="series "><figure><img src="assets/h61-first.webp" alt="初稿" decoding="async" ><figcaption>初稿</figcaption></figure><figure><img src="assets/h61-press.webp" alt="加宽按头" decoding="async" ><figcaption>加宽按头</figcaption></figure><figure><img src="assets/h61-trio.webp" alt="系列瓶型" decoding="async" ><figcaption>系列瓶型</figcaption></figure></div></div></section><section class="gauge" id="proof"><div><small>MUJIAN　 /　 MJ77-A　 ·　 正面投影</small><h2>这只瓶子，放得下吗？</h2><p>试着把瓶身移回正中，再看左侧泵嘴。右移让开泵嘴，也挤占内托空间。</p>
+<div class="control"><label for="shift">瓶身向右移动</label><output id="amount">7.8 mm</output></div><input id="shift" type="range" min="0" max="10.6" step=".1" value="7.8"><div class="links"><button data-set="0">回到正中</button><button data-set="7.8">恢复设计值</button></div>
+<dl><div><dt>泵嘴左余量</dt><dd id="left"></dd></div><div><dt>瓶身右余量</dt><dd id="right"></dd></div><div><dt>窗心偏差</dt><dd id="delta"></dd></div></dl><p id="warn" aria-live="polite"></p><p class="fine">按外形宽度估算，未扣纸厚、内托与公差。泵嘴按出液口中心估算。深度、锁泵状态及瓶标高度需实测。滑动只影响演示，文件保留设计值。</p></div>
+<figure><svg viewBox="-17 -10 124 214" role="img" aria-label="泵瓶与固定盒窗的相对位置示意"><path d="M0 0H90V180H0Z" fill="#f8f5ef" stroke="#758373" stroke-width=".45"/><path d="M45 0V180" stroke="#c6c8bd" stroke-width=".35" stroke-dasharray="1.2 1.2"/>
+<g id="bottle" transform="translate(7.8 0)"><path d="M10.6 170V60Q10.6 47 24 47H33V39H57V47H66Q79.4 47 79.4 60V170Q79.4 180 69 180H21Q10.6 180 10.6 170Z" fill="#acc7aa" stroke="#396f5b" stroke-width=".5"/><path d="M45 30V14H6L-.2 17" fill="none" stroke="#16483b" stroke-width="6" stroke-linejoin="round"/><rect x="28.65" y="26" width="32.7" height="14" rx="2" fill="#346251"/><image href="assets/token-61-tea.svg" x="21" y="88" width="48" height="48"/></g><circle cx="52.8" cy="112" r="27.5" fill="none" stroke="#9c4028" stroke-dasharray="2 1" stroke-width=".65"/><path d="M0 185v5m0-2.5h90m0-2.5v5" stroke="#485953" stroke-width=".45"/><text x="45" y="197" font-size="5.2" text-anchor="middle" fill="#263b2d">90 mm</text></svg><figcaption>正视校核示意　 /　 虚线为固定圆窗 Ø55</figcaption></figure></section><section id="box" class="pair reverse"><div class="words"><small>沐间   /   纸样验证</small><h2>先拿一只白盒试装。</h2><p>候选为白卡折盒与折纸内托。用实瓶验证顶盖、粘口与窗口边缘，再做印样，检查深色折白、油墨耐擦与三款色差。纸厚和表面处理待签样。</p><div class="links"><a href="assets/folio/MJ77-A.pdf" >原尺寸校核单 ↗</a><a href="assets/folio/MJ77-A.zip" download>下载询样包 ↓</a></div></div><div class="stage"><div class="series "><figure><img src="assets/h61-box-row.webp" alt="纸盒" decoding="async" ><figcaption>纸盒</figcaption></figure><figure><img src="assets/h61-box-window.webp" alt="圆窗" decoding="async" ><figcaption>圆窗</figcaption></figure><figure><img src="assets/folio/tea.svg" alt="正面分稿" decoding="async" ><figcaption>正面分稿</figcaption></figure><figure><img src="assets/h61-tea-flat.webp" alt="白茶展开" decoding="async" ><figcaption>白茶展开</figcaption></figure><figure><img src="assets/h61-yuzu-flat.webp" alt="青柚展开" decoding="async" ><figcaption>青柚展开</figcaption></figure><figure><img src="assets/h61-wood-flat.webp" alt="乌木展开" decoding="async" ><figcaption>乌木展开</figcaption></figure></div></div></section>
+<section class="v79-band v79-band-mujian" id="mujian-s3" aria-label="沐间品牌营销物料与青柚上新实测">
+  <div class="v79-band-head">
+    <div>
+      <div class="v79-pills"><span class="v79-pill">个人概念</span><span class="v79-pill muted">AI 辅助</span><span class="v79-pill muted">S1 + S3 精选</span></div>
+      <h2>从晨光到月影</h2>
+    </div>
+    <p>瓶标上的圆贯穿海报、横幅和社交图。缩到手机搜索页的尺寸，再看青柚能否一眼认出。</p>
+  </div>
+  <div class="v79-s3-mosaic">
+    <figure class="v79-s3-card">
+      <button type="button" data-v79-zoom="assets/v79/s3-muP.webp" data-v79-title="沐间 · 07:30 晨光入浴（活动海报 1620 × 2160）" aria-label="放大查看沐间 07:30 活动海报">
+        <img src="assets/v79/s3-muP.webp" alt="沐间 07:30 白茶晨光入浴海报" loading="lazy" decoding="async">
+        <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+      </button>
+      <figcaption><span>07:30 晨光入浴 · 活动海报</span><span>1620 × 2160</span></figcaption>
+    </figure>
+    <div class="v79-s3-right">
+      <figure class="v79-s3-card">
+        <button type="button" data-v79-zoom="assets/v79/s3-muB.webp" data-v79-title="沐间 · 一日三香（电商横幅 2400 × 1000）" aria-label="放大查看沐间一日三香电商横幅">
+          <img src="assets/v79/s3-muB.webp" alt="沐间一日三香三款并列电商横幅" loading="lazy" decoding="async">
+          <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+        </button>
+        <figcaption><span>一日三香 · 电商横幅</span><span>2400 × 1000</span></figcaption>
+      </figure>
+      <div class="v79-s3-lower">
+        <figure class="v79-s3-card">
+          <button type="button" data-v79-zoom="assets/v79/s3-muS.webp" data-v79-title="沐间 · 21:30 夜归乌木（社交方图 1800 × 1800）" aria-label="放大查看沐间 21:30 夜归乌木社交图">
+            <img src="assets/v79/s3-muS.webp" alt="沐间 21:30 乌木月影社交方图" loading="lazy" decoding="async">
+            <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+          </button>
+          <figcaption><span>21:30 夜归乌木 · 社交方图</span><span>1800 × 1800</span></figcaption>
+        </figure>
+        <aside class="v79-s3-meta">
+          <div>
+            <small>MUJIAN / CAMPAIGN S3</small>
+            <h4>用时间刻度串联三画幅。</h4>
+            <p>白茶取浅水晨光，三香横幅按 07:30 / 13:00 / 21:30 并列排布，乌木压暗水面倒影聚焦夜色月弧。</p>
+          </div>
+          <ul class="v79-s3-specs">
+            <li><span>画幅体系</span><b>3:4 · 24:10 · 1:1</b></li>
+            <li><span>制作方式</span><b>Blender Cycles + SVG</b></li>
+            <li><span>审阅交互</span><b>点击任意画面放大</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="v79-verify160" data-scale="full">
+    <div class="v79-verify-top">
+      <div>
+        <small>MUJIAN S1 · 手机搜索首图识别复核</small>
+        <h3>缩到 160 px，还能一眼分辨单瓶与三香吗？</h3>
+      </div>
+      <div class="v79-tabs" role="group" aria-label="切换主图显示尺寸">
+        <button type="button" data-scale="full" aria-pressed="true">原大对照</button>
+        <button type="button" data-scale="160" aria-pressed="false">模拟 160 px 缩略</button>
+      </div>
+    </div>
+    <div class="v79-ab-grid">
+      <figure class="v79-ab-card" data-kind="ab">
+        <div class="v79-ab-imgwrap">
+          <img src="assets/v79/mujian-ab-A.webp" alt="沐间青柚上新 A 版单品识别方图" loading="lazy" decoding="async">
+        </div>
+        <b>A 版 · 青柚单品识别</b>
+        <p>放大单瓶与果瓣主色，适合单品搜索与明确香型入口。</p>
+      </figure>
+      <figure class="v79-ab-card" data-kind="ab">
+        <div class="v79-ab-imgwrap">
+          <img src="assets/v79/mujian-ab-B.webp" alt="沐间三香选购 B 版方图" loading="lazy" decoding="async">
+        </div>
+        <b>B 版 · 一日三香选购</b>
+        <p>三款色块与时刻同框，适合系列认知与多香组合入口。</p>
+      </figure>
+      <figure class="v79-ab-card" data-kind="proof">
+        <div class="v79-ab-imgwrap">
+          <button type="button" data-v79-zoom="assets/v79/mujian-compare-620.jpg" data-v79-title="沐间青柚 A/B 版 160 px 手机搜索缩略实测对照" aria-label="放大查看 160px 实测对照图">
+            <img src="assets/v79/mujian-compare-160.jpg" alt="160px 手机搜索缩略图对照实测" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <b>160 px 缩略实测卡</b>
+        <p>在 160 px 下比较单瓶与套装的辨识度。仅做设计自查，未投放。</p>
+      </figure>
+    </div>
+  </div>
+</section><div class="chapter" id="personal"><div><i>02</i><h2>从包装到影像</h2></div><p>个人概念项目，AI 辅助。查看街景排版校样，或观看 NOTCH 键盘短片。</p></div><section class="scene78"><div><small>NOTCH　 /　 三维活动提案</small><h2>节拍试验场</h2><p>从旋钮到回车，用八个拍点试出两种布局。</p><div class="links"><a href="notch-live.html" >打开互动 H5 ↗</a><a href="notch-live.html#shop" >进入快闪空间 ↗</a></div></div><div class="frames78"><a href="notch-live.html#posters"><img src="assets/launch/n1.webp" alt="节拍试验场1" decoding="async" ></a><a href="notch-live.html#posters"><img src="assets/launch/n2.webp" alt="节拍试验场2" decoding="async" ></a><a href="notch-live.html#posters"><img src="assets/launch/n3.webp" alt="节拍试验场3" decoding="async" ></a></div></section><section id="keys" class="pair reverse"><div class="words"><div class="v79-pills"><span class="v79-pill">个人概念</span><span class="v79-pill muted">AI 辅助</span><span class="v79-pill muted">未量产</span></div><h2>旋钮与回车，各有一束光。</h2><strong class="case-lead">镜头从型号推进到键帽。</strong><dl class="v79-triad"><div><dt>我负责</dt><dd>逐镜核对型号字与机身配色，安排镜头从型号推进到键帽。</dd></div><div><dt>关键判断</dt><dd>K81 银字呼应旋钮、K68 橙字接住回车键，推近后细节仍保留。</dd></div><div><dt>阶段结果</dt><dd>个人概念未量产；完成两款主视觉与动态演示。</dd></div></dl><div class="links"><a href="notch-live.html" >体验节拍 H5 ↗</a><a href="NOTCH.html" >查看键盘设计 ↗</a><a href="assets/notch-wide.mp4" download>下载短片 ↓</a></div></div><div class="stage"><video controls playsinline preload="none" poster="assets/Pair.webp" aria-label="键盘设计短片"><source src="assets/notch-wide.mp4" type="video/mp4"></video></div></section>
+<section class="v79-band v79-band-dark" id="notch-s3" aria-label="NOTCH 品牌营销物料暗场展板">
+  <div class="v79-band-head">
+    <div>
+      <div class="v79-pills"><span class="v79-pill">个人概念</span><span class="v79-pill muted">Blender Cycles + SVG</span><span class="v79-pill muted">S3 精选</span></div>
+      <h2>冷光落在旋钮，暖光落在回车键</h2>
+    </div>
+    <p>K81 的冷光勾出金属旋钮和独立功能排，K68 用橙色回车键点亮紧凑的五排键帽。</p>
+  </div>
+  <div class="v79-s3-mosaic">
+    <figure class="v79-s3-card">
+      <button type="button" data-v79-zoom="assets/v79/s3-ntP.webp" data-v79-title="NOTCH · 切换主场（活动海报 1620 × 2160）" aria-label="放大查看 NOTCH 切换主场海报">
+        <img src="assets/v79/s3-ntP.webp" alt="NOTCH 切换主场双轨海报" loading="lazy" decoding="async">
+        <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+      </button>
+      <figcaption><span>切换主场 · 双轨海报</span><span>1620 × 2160</span></figcaption>
+    </figure>
+    <div class="v79-s3-right">
+      <figure class="v79-s3-card">
+        <button type="button" data-v79-zoom="assets/v79/s3-ntB.webp" data-v79-title="NOTCH · K81 夜蓝（横幅 2400 × 1000）" aria-label="放大查看 NOTCH K81 夜蓝横幅">
+          <img src="assets/v79/s3-ntB.webp" alt="NOTCH K81 夜蓝机械键盘横幅" loading="lazy" decoding="async">
+          <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+        </button>
+        <figcaption><span>K81 夜蓝 · 店铺横幅</span><span>2400 × 1000</span></figcaption>
+      </figure>
+      <div class="v79-s3-lower">
+        <figure class="v79-s3-card">
+          <button type="button" data-v79-zoom="assets/v79/s3-ntS.webp" data-v79-title="NOTCH · K68 雾白（社交方图 1800 × 1800）" aria-label="放大查看 NOTCH K68 雾白社交图">
+            <img src="assets/v79/s3-ntS.webp" alt="NOTCH K68 雾白社交方图" loading="lazy" decoding="async">
+            <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+          </button>
+          <figcaption><span>K68 雾白 · 社交方图</span><span>1800 × 1800</span></figcaption>
+        </figure>
+        <aside class="v79-s3-meta">
+          <div>
+            <small>NOTCH / CAMPAIGN S3</small>
+            <h4>平行轨道，一键区分配列。</h4>
+            <p>独立搭建 K81 调音桌面与 K68 紧凑桌面，斜向轨道线条承接路径字体与键盘轴线。</p>
+          </div>
+          <ul class="v79-s3-specs">
+            <li><span>双款对比</span><b>K81 旋钮 · K68 紧凑五排</b></li>
+            <li><span>成片规格</span><b>15s · 30fps · 横竖双版</b></li>
+            <li><span>审阅交互</span><b>点击任意画面放大</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section><section id="c03" class="pair "><div class="words"><div class="v79-pills"><span class="v79-pill">个人概念</span><span class="v79-pill muted">MJ 辅助</span><span class="v79-pill muted">未投产</span></div><h2>插画地点，不等于豆源。</h2><strong class="case-lead">四条街，一套包装。</strong><dl class="v79-triad"><div><dt>我负责</dt><dd>Midjourney 生成四幅街景，独立完成包装排版与制作。</dd></div><div><dt>关键判断</dt><dd>白色品牌栏固定阅读起点；地名指向插画，豆源单列在背面。</dd></div><div><dt>阶段结果</dt><dd>未投产个人概念；正面改为「街景系列 · 哥伦比亚篇」。</dd></div></dl><div class="links"><details><summary>正反面交接</summary><p>固定品牌栏与操作顺序，街景分款。豆源与背标资料由品牌方核准后回填。原稿仅作校对示例。</p></details></div></div><div class="stage"><div class="series "><figure><img src="assets/pixel-render2.webp" alt="系列效果" decoding="async" ><figcaption>系列效果</figcaption></figure><figure><img src="assets/pixel-flat.webp" alt="原稿" decoding="async" ><figcaption>原稿</figcaption></figure><figure><img src="assets/paper/edition.svg" alt="修订提案" decoding="async" ><figcaption>修订提案</figcaption></figure></div></div></section><div class="streets"><figure><img src="assets/pixel-brazil.webp" alt="巴西篇" decoding="async" ><figcaption>巴西篇</figcaption></figure><figure><img src="assets/pixel-colombia.webp" alt="哥伦比亚篇" decoding="async" ><figcaption>哥伦比亚篇</figcaption></figure><figure><img src="assets/pixel-ethiopia.webp" alt="埃塞俄比亚篇" decoding="async" ><figcaption>埃塞俄比亚篇</figcaption></figure><figure><img src="assets/pixel-guatemala.webp" alt="危地马拉篇" decoding="async" ><figcaption>危地马拉篇</figcaption></figure></div>
+<section class="v79-band" id="pixel-s3" aria-label="PIXEL COFFEE 街景立体营销物料">
+  <div class="v79-band-head">
+    <div>
+      <div class="v79-pills"><span class="v79-pill">个人概念</span><span class="v79-pill muted">MJ 辅助 + 3D 搭景</span><span class="v79-pill muted">S1 + S3 精选</span></div>
+      <h2>把盒面搭成一条街</h2>
+    </div>
+    <p>四款包装沿棋格路面排开，站号串起单盒和全系列。地名指插画主题，不代表咖啡豆产地。</p>
+  </div>
+  
+  <div class="v79-subhead"><span>02 / 立体街道营销延展 · CAMPAIGN S3</span></div>
+  <div class="v79-s3-mosaic">
+    <figure class="v79-s3-card">
+      <button type="button" data-v79-zoom="assets/v79/s3-pxP.webp" data-v79-title="PIXEL COFFEE · 沿街喝咖啡（海报 1620 × 2160）" aria-label="放大查看 PIXEL 沿街喝咖啡海报">
+        <img src="assets/v79/s3-pxP.webp" alt="PIXEL COFFEE 沿街喝咖啡立体海报" loading="lazy" decoding="async">
+        <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+      </button>
+      <figcaption><span>沿街喝咖啡 · 活动海报</span><span>1620 × 2160</span></figcaption>
+    </figure>
+    <div class="v79-s3-right">
+      <figure class="v79-s3-card">
+        <button type="button" data-v79-zoom="assets/v79/s3-pxB.webp" data-v79-title="PIXEL COFFEE · 一街一杯（四盒横幅 2400 × 1000）" aria-label="放大查看 PIXEL 四盒横幅">
+          <img src="assets/v79/s3-pxB.webp" alt="PIXEL COFFEE 一街一杯四盒横幅" loading="lazy" decoding="async">
+          <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+        </button>
+        <figcaption><span>一街一杯 · 四盒横幅</span><span>2400 × 1000</span></figcaption>
+      </figure>
+      <div class="v79-s3-lower">
+        <figure class="v79-s3-card">
+          <button type="button" data-v79-zoom="assets/v79/s3-pxS.webp" data-v79-title="PIXEL COFFEE · 下一站 04（社交方图 1800 × 1800）" aria-label="放大查看 PIXEL 下一站 04 社交图">
+            <img src="assets/v79/s3-pxS.webp" alt="PIXEL COFFEE 下一站 04 社交图" loading="lazy" decoding="async">
+            <span class="v79-zoom-tag" aria-hidden="true">＋</span>
+          </button>
+          <figcaption><span>下一站 04 · 社交方图</span><span>1800 × 1800</span></figcaption>
+        </figure>
+        <aside class="v79-s3-meta">
+          <div>
+            <small>PIXEL COFFEE / CAMPAIGN S3</small>
+            <h4>站号串联单盒与四盒。</h4>
+            <p>自绘阶梯像素中文标题，统一棋格地砖与微缩建筑布景，在包装之外延续系列记忆点。</p>
+          </div>
+          <ul class="v79-s3-specs">
+            <li><span>画幅体系</span><b>3:4 · 24:10 · 1:1</b></li>
+            <li><span>口径复核</span><b>地名仅指插画主题</b></li>
+            <li><span>审阅交互</span><b>点击任意画面放大</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section><div class="chapter" id="method"><div><i>03</i><h2>交付方法</h2></div><p>文件分清用途，结果留有核对依据。</p></div><div class="methods"><div><h3>保留生成与合成分层</h3><p>灯片、场景、瓶身与字稿分开管理，保留可追溯的源文件。</p></div><div><h3>为每个画幅复核</h3><p>逐张检查产品外形、品牌字、泵嘴边界和卖点可读性。</p></div><div><h3>按使用渠道交件</h3><p>线上用 RGB 文件，印刷另按厂规制作。概念素材使用前核清授权。</p></div></div><section class="offer" id="aigc"><div><small>02　 /　 Art direction & CGI</small><h2>AIGC 视觉设计师</h2><p>13 页作品集　 ·　 1 页简历　 /　 原投递会话联系</p></div><div class="links"><a href="aigc-book.html" >在线翻阅 ↗</a><a href="assets/portfolio-aigc.pdf" download>作品集 PDF ↓</a><a href="assets/cv-aigc.pdf" download>简历 PDF ↓</a><a href="assets/folio/aigc.zip" download>投递包 ↓</a></div></section><div class="v79-disclaimer"><b>保密与重绘说明</b>在职项目仅公开本人职责、工作流程与匿名重绘，工厂提供刀版结构，不含客户名称与生产参数；沐间、PIXEL COFFEE、NOTCH 与工作台均为个人概念或 AI 辅助自测作品，未作商业投放、量产证明或真实用户测试。联系方式与授权范围请回复原投递会话确认。</div></main><footer class="wrap" id="contact"><div><h3>周嘉豪　 /　 广州</h3><p>广州应用科技学院 · 视觉传达设计本科 · 2025 年 6 月毕业<br>Illustrator　/　Photoshop　/　Blender　 ·　 到岗面议</p></div><div>联系请回复原投递会话<br><a href="gallery.html">互动展厅 ↗</a>　　 <a href="#top">回到顶部 ↑</a></div></footer></div><script src="assets/paper/anchors.js"></script><script src="jobs.js"></script><script src="assets/folio/site.js"></script><script defer src="assets/folio/v79.js"></script></body></html>

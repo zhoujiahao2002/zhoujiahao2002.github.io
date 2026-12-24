@@ -1,0 +1,96 @@
+/*
+ * 周嘉豪作品集 · V79 gallery.html 专项视觉修复补丁（对齐 V74 P0/P1 逐项验收）
+ * 1. 修复 1440px 并排街景 (.table73 .streetlist) 固定高度裁切图注
+ * 2. 统一全断点放大钮 (+) 定位与毛玻璃细描边，避免 768px-1024px 与图注重叠
+ * 3. 清除 #roast 底部旧 .ambient62 几何残影，改用 1px 细实线 + overflow: clip
+ * 4. 为 #roast 改稿对照加「未改动 ✓」角标与更清晰的拖动手柄
+ * 5. 全站最小字号 >= 12px，移除汀白模块硬编码旧钴蓝 #204db9
+ */
+
+/* P0-1: 1440px 及所有宽度下并排街景不裁切 */
+html body.print73 #streets.table73 .streetlist {
+  height: auto !important;
+  overflow: visible !important;
+  align-items: start !important;
+  padding: 8px 0 12px;
+}
+
+html body.print73 #streets.table73 .streetlist figure {
+  height: auto !important;
+  aspect-ratio: auto !important;
+}
+
+html body.print73 #streets.table73 .streetlist figure img {
+  aspect-ratio: 928 / 1232;
+  height: auto !important;
+  object-fit: cover;
+}
+
+/* P0-2: 全断点统一右上角毛玻璃细描边放大钮 */
+html body.print73 #streets .streetlist figure button::after {
+  top: 10px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 28px !important;
+  background: rgba(18, 17, 15, 0.56) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f9f5ee !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* P1-3: 清除 #roast 底部残留几何背景 */
+html body.print73 #roast > .ambient62 {
+  display: none !important;
+}
+
+html body.print73 #roast {
+  overflow: clip !important;
+  border-top: 1px solid var(--rule, rgba(28, 26, 23, 0.14));
+  border-bottom: 1px solid var(--rule, rgba(28, 26, 23, 0.14));
+}
+
+/* P1-4: 改稿对照手柄 + 04 未改动角标 */
+html body.print73 #roast .mosaic .tile.t4::before {
+  content: "未改动 ✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  background: rgba(244, 241, 234, 0.92);
+  color: #1c1a17;
+  border: 1px solid rgba(28, 26, 23, 0.22);
+}
+
+/* P1-5: 移动端全站最小字号 >= 12px & 统一强调色去掉旧钴蓝 #204db9 */
+html body.print73 #roast .mosaic .tile figcaption,
+html body.print73 #roast .reg73,
+html body.print73 .tank73 .reg73,
+html body.print73 .mode73,
+html body.print73 .leaf > header,
+html body.print73 .leaf > footer {
+  font-size: max(12px, 0.82em) !important;
+}
+
+html body.print73 .explain73 b,
+html body.print73 .rail73 button[aria-pressed="true"] {
+  color: #193f67 !important;
+}
+
+html body.print73 .rail73 input[type="range"] {
+  accent-color: #193f67 !important;
+}
+
+html body.print73 #streets.table73 .streetlist figure h3 {
+ position:static!important;display:block!important;background:transparent!important;color:var(--coal,#25231f)!important;
+ padding:8px 0 0!important;font-size:clamp(12px,1vw,15px)!important;line-height:1.5!important;white-space:normal;
+}

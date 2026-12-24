@@ -1,0 +1,119 @@
+/* A short stretch of natural document scroll keeps the folding plane in view. */
+.scroll-cue{display:flex;align-items:center;gap:.7rem;color:#d9e5ff;font-size:.875rem;line-height:1.5;max-width:22rem;padding-top:1.65rem;font-weight:520;letter-spacing:.025em}
+.wheel-symbol{display:inline-flex;justify-content:center;align-items:start;border:1.4px solid currentColor;border-radius:10px;width:15px;height:23px;flex:none;padding-top:4px}
+.wheel-symbol::before{content:"";background:var(--accent);width:3px;height:5px;border-radius:3px;transform:translateY(calc(8px * var(--travel,0)))}
+.cue-line{height:2px;flex:1;max-width:9.8rem;min-width:1.65rem;border-radius:4px;background:#b8d4ff3d;position:relative}
+.cue-line b{position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--beam)/.25),var(--accent));transform-origin:left;transform:scaleX(var(--travel,0))}
+.cue-line::after{content:'';position:absolute;left:calc(100% * var(--travel,0));top:50%;transform:translate(-50%,-50%);width:.46rem;aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:0 0 11px rgb(var(--beam)/.94)}
+.cue-end{font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--accent);font-size:.81rem;min-width:3.3em;text-align:right}
+.scene-coffee .pc-near .pc-carton.unfolding .pc-wall{backface-visibility:visible}
+.scene-coffee .pc-near .pc-carton.unfolding .pc-back{backface-visibility:hidden}
+.scene-coffee .pc-near .pc-carton.unfolding .pc-inner{backface-visibility:hidden;background:linear-gradient(120deg,#525463,#2d303e)}
+.scene-coffee .pc-near .pc-inner{display:none}
+.scene-coffee .pc-near .pc-carton.unfolding .pc-inner{display:block}
+.scene-coffee .pc-near .pc-carton.unfolding :is(.pc-front,.pc-right,.pc-left,.pc-lid,.pc-foot,.pc-back){box-shadow:inset 0 0 1px 1px rgb(199 216 255 / .38)}
+.scene-coffee .pc-near .pc-carton.unfolding .pc-right::after,.scene-coffee .pc-near .pc-carton.unfolding .pc-left::after{opacity:.48}
+.scene-coffee .pc-near .pc-carton.unfolding .pc-lid,.scene-coffee .pc-near .pc-carton.unfolding .pc-foot{background:linear-gradient(140deg,#242935,#424758)}
+.scene-coffee .pc-near .pc-carton.unfolding :is(.pc-lid,.pc-foot)::before{content:"";position:absolute;inset:8%;border:1px dashed #d1d7e154;border-radius:4%/15%}
+.scene-coffee .scene-select{justify-content:center}
+.scene-coffee .scene-select button{padding-inline:clamp(.53rem,1.05vw,1.02rem)}
+@media(max-width:61rem){
+ .scene-coffee .scene-select button{padding-inline:.59rem}
+ .scene-coffee .scene-select button svg{display:none}
+}
+@media(max-width:24rem){
+ .scene-coffee .scene-select button{padding-inline:.46rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .scene-track.scroll-stage{--pin:var(--mast-height,4rem);position:relative;isolation:isolate;background:#091126}
+ .scene-track.scroll-stage::after{content:"";display:block;block-size:clamp(27rem,88svh,61rem);pointer-events:none}
+ .scroll-stage .scene-shell{position:sticky;top:min(var(--pin),calc(100svh - var(--panel-height,100svh) + 0px));min-height:calc(100svh - var(--pin));display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+ .scroll-stage .scene-shell::after{background:radial-gradient(30% 16% at var(--light-x,13%) 88%,rgb(var(--bloom) / .16),transparent 92%),radial-gradient(32% 17% at 73% 70%,rgb(var(--bloom)/.2),transparent)}
+ .scroll-stage .scene-orbit::before{scale:calc(1 - .09 * var(--travel,0))}
+ .scroll-stage .scene-orbit::after{rotate:calc(24deg * var(--travel,0));opacity:calc(.5 + .44 * var(--travel,0))}
+ .scroll-stage .scene-lead{translate:0 calc(-7px * var(--travel,0))}
+ .scroll-stage .scene-name{translate:calc(6px * var(--travel,0)) 0}
+ .scroll-stage .scene-copy{color:#e4ecff}
+ .scroll-stage .scene-demo{max-width:100%}
+ .scroll-stage .scene-art{max-width:min(100%,max(32rem,94svh))}
+ .scroll-stage .scene-bar{margin-top:1.12rem}
+ .scroll-stage .scene-shell:not(.scene-coffee) .scene-art{max-width:min(100%,max(31rem,89svh))}
+ .scroll-stage .scene-foot p{min-height:1.6em}
+ .scroll-stage .scene-foot span[data-scene-note]:not([hidden]){display:inline-block;animation:read-caption .32s cubic-bezier(.23,.62,.36,1)}
+ @keyframes read-caption{from{opacity:.5;transform:translateX(-6px)}}
+ @media(min-width:48.01rem) and (max-height:47rem){
+  .scroll-stage .chapter-opening{min-height:0;padding-block:.95rem}
+  .scroll-stage .scene-lead{padding-block:.9rem}
+  .scroll-stage .scene-copy{margin:1rem 0}
+  .scroll-stage .scene-credit,.scroll-stage .scene-bar{margin-top:.85rem}
+  .scroll-stage .scroll-cue{padding-top:1.12rem}
+ }
+ @media(max-width:48rem){
+  .scroll-stage .scroll-cue{padding-top:1rem;font-size:.83rem;max-width:18rem}
+  .scroll-stage .scene-shell .chapter-opening{padding-block:1.28rem .72rem;gap:.7rem}
+  .scene-track.scroll-stage::after{block-size:clamp(19rem,58svh,32rem)}
+  .scroll-stage .scene-credit{font-size:.82rem}
+  .scroll-stage .scene-bar{margin-top:.8rem}
+ }
+ @media(max-height:30rem){
+  .scene-track.scroll-stage{--pin:0px}
+  .scene-track.scroll-stage::after{block-size:68svh}
+ }
+ /* Scroll linked transitions on content only. The sections and hash targets never get translated. */
+ .motion-in:not(:focus-within){opacity:calc(.46 + var(--arrive,1) * .54);translate:0 calc(18px * (1 - var(--arrive,1)))}
+ .motion-in:is(.inspect-paper,.face-deck,.atlas-art,.pixel-spread figure,.audio-plates figure,.scent-frames,.process-view,.type-loupe):not(:focus-within){scale:calc(.966 + var(--arrive,1) * .034);transform-origin:50% 65%;opacity:calc(.3 + var(--arrive,1) * .7)}
+ .motion-in:is(.inspect-copy,.atlas-copy,.draft-narrative,.mu-copy,.pixel-jacket-copy):not(:focus-within){translate:calc(-14px * (1 - var(--arrive,1))) calc(10px * (1 - var(--arrive,1)))}
+ .kit-stage[data-flow] .kit-turn{transition:none;transform:rotateY(calc(180deg * var(--flip,0)))}
+ .kit-stage[data-flow] .kit-pattern{transform:rotate(calc(-4deg - var(--spread,1) * 9deg)) translateX(calc(42% * (1 - var(--spread,1))))}
+ .kit-stage[data-flow] .kit-stamp{transform:rotate(calc(8deg - var(--spread,1) * 17deg)) translate(calc(92% * (1 - var(--spread,1))),calc(-28% * (1 - var(--spread,1))))}
+ .jewel-study[data-flow] :is(.jewel-body,.jewel-tray,.jewel-shadow){transition:none!important}
+ .jewel-study[data-flow][data-drawer] .jewel-body{transform:translate(calc(-28px * (1 - var(--slide))),3px)}
+ .jewel-study[data-flow][data-drawer] .jewel-tray{transform:translate(calc(-76px * var(--slide)),calc(39.407px * var(--slide)))}
+ .jewel-study[data-flow][data-drawer] .jewel-shadow{opacity:var(--slide)}
+}
+/* Do not make the next document wait for a snapshot of the old page. */
+@media(prefers-reduced-motion:no-preference){
+ .scene-lead>.chapter-role,.scene-lead>h1,.scene-lead>.scene-name,.scene-lead>.scene-copy,.scene-lead>.scene-actions,
+ .scene-lead>.scene-credit,.scene-lead>.scroll-cue,.scene-art .scene-object,.scene-demo>.scene-bar,.profile-lead {
+   animation:chapter-intro .55s cubic-bezier(.18,.72,.27,1) backwards;
+ }
+ .scene-lead>h1,.scene-art .scene-object{animation-delay:.04s}
+ .scene-lead>.scene-name{animation-delay:.09s}
+ .scene-lead>.scene-copy,.scene-demo>.scene-bar{animation-delay:.13s}
+ .scene-lead>.scene-actions{animation-delay:.17s}
+ .scene-lead>.scene-credit,.scroll-cue{animation-delay:.21s}
+ @keyframes chapter-intro{from{opacity:.26;translate:0 13px}}
+ .mast nav a[aria-current=page]::after{animation:draw-rule .36s cubic-bezier(.2,.7,.24,1)}
+}
+@media print{
+ .scene-track.scroll-stage::after,.scroll-cue{display:none}
+ .scene-track.scroll-stage .scene-shell{position:relative;top:0;min-height:0}
+ .motion-in{scale:none!important;translate:none!important;opacity:1!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-stage .scene-shell[data-manual] .cue-line{opacity:.54}
+ .scroll-stage .scene-shell[data-manual] .cue-end{font-size:0}
+ .scroll-stage .scene-shell[data-manual] .cue-end::before{content:'手动';font-size:.81rem}
+ .scroll-stage .scene-shell[data-manual] .cue-title{font-size:0}
+ .scroll-stage .scene-shell[data-manual] .cue-title::before{font-size:.875rem;content:'滚动继续'}
+ .scroll-stage .scene-shell[data-playing] .cue-end::before{content:'播放'}
+ .revision-plates figure,.revision-notes,.channel-view>*,.scent-exhibition .scent-notes>p,.story-head+details[open]>div{animation:panel-shift .46s cubic-bezier(.22,.66,.32,1) both}
+ .revision-plates figure:nth-child(2),.channel-view>*:nth-child(2){animation-delay:.055s}
+ @keyframes panel-shift{from{opacity:.35;transform:translate3d(8px,5px,0)}}
+ .scene-contents.wrap .chapter-toc a::after{transition:scale .3s;transform-origin:left}
+ .scene-contents.wrap .chapter-toc a[aria-current]::after{animation:draw-rule .35s cubic-bezier(.2,.7,.24,1)}
+ @keyframes draw-rule{from{scale:0 1}}
+
+}
+
+/* Keep the navigation on the same plane when moving between chapters. */
+@media (prefers-reduced-motion:no-preference){
+ .mast{view-transition-name:folio-navigation}
+ ::view-transition-group(folio-navigation){animation-duration:.24s}
+ ::view-transition-old(folio-navigation){animation:none;opacity:0}
+ ::view-transition-new(folio-navigation){animation:none;mix-blend-mode:normal}
+ ::view-transition-old(root){animation:chapter-depart .22s cubic-bezier(.4,0,.6,1) both}
+ ::view-transition-new(root){animation:chapter-arrive .33s cubic-bezier(.22,.72,.24,1) both}
+ @keyframes chapter-depart{to{opacity:0;transform:translateY(-7px)}}
+ @keyframes chapter-arrive{from{opacity:0;transform:translateY(10px)}}
+}

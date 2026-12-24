@@ -1,0 +1,33 @@
+/* Screen presentation only. Keep press proofs and downloaded artwork unchanged. */
+@media screen {
+  .hero [data-drawer] img,
+  #drawer .stage img:is([src$="/lid61.webp"],[src$="/front61.webp"],[src$="/open.png"]),
+  img[src$="/case61-hero.webp"] {
+    filter: none;
+    image-rendering: auto;
+  }
+  #house .stage img[src$="/house.png"],
+  #basket .stage img[src$="/basket.png"] {
+    background: transparent;
+    image-rendering: auto;
+  }
+  .v79-verify160 .v79-ab-card[data-kind="proof"] button {
+    width: min(332px,100%);
+    padding: 0;
+    display: block;
+    cursor: zoom-in;
+  }
+  .v79-verify160 .v79-ab-card[data-kind="proof"] img {
+    display:block;
+    width:100%;
+    max-width:332px;
+    height:auto;
+  }
+  @media (min-resolution: 1.5dppx) {
+    .v79-verify160 .v79-ab-card[data-kind="proof"] img[src$="/mujian-compare-160.jpg"] {
+      content:url("../v79/mujian-compare-620.jpg");
+    }
+  }
+}
+@media screen { .hero .bio > p:not(.hero-proof-line),.v79-band-head p,.v79-band-head h2 {text-wrap:balance} }
+@media screen and (max-width:600px){header .bar{height:auto;padding-bottom:8px}html{scroll-padding-top:108px}}

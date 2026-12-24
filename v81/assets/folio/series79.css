@@ -1,0 +1,119 @@
+/* Series S1 四款街景模块（对齐 2026 Neo-Swiss 冰瓷纯白 + 14px Bento 圆角） */
+.series79 {
+  margin: 0 0 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--hair, rgba(11, 15, 26, 0.08));
+}
+
+.series79-sub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.series79-sub span {
+  font-family: var(--mono, var(--sans));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #2558ff);
+}
+
+.series79-sub p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--ink-2, #4e5a70);
+}
+
+.series79 > div.series79-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.series79 figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.series79 button {
+  display: block;
+  position: relative;
+  padding: 0;
+  width: 100%;
+  border: 1px solid var(--hair, rgba(11, 15, 26, 0.08));
+  border-radius: var(--radius-frame, 14px);
+  cursor: zoom-in;
+  overflow: hidden;
+  background: var(--paper-2, #f4f6fa);
+  box-shadow: 0 6px 22px rgba(11, 15, 26, 0.04);
+}
+
+.series79 img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.series79 button span {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(11, 15, 26, 0.56);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 50%;
+  font: 16px/30px var(--sans);
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.series79 figcaption {
+  position: static;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.55;
+  margin-top: 9px;
+  text-align: left;
+  color: var(--ink-2, #4e5a70);
+}
+
+.v79-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.v79-subhead span {
+  font-family: var(--mono, var(--sans));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #2558ff);
+}
+
+@media (max-width: 760px) {
+  .series79 > div.series79-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .series79 img {
+    transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .series79 button:is(:hover, :focus-visible) img {
+    transform: scale(1.03);
+  }
+}

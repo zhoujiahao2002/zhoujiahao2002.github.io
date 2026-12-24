@@ -1,0 +1,178 @@
+/* Chapter stops use real scroll space. Neither pointer nor wheel input is captured. */
+.folio-range,.folio-pin,.folio-work{display:contents}
+.folio-rail{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .folio-range{position:relative;display:block;min-width:0}
+ .folio-work{display:flow-root;min-width:0}
+ .folio-range:not(.is-pinned) .folio-rail{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none}
+ .folio-range.is-pinned{display:block;position:relative;min-width:0;isolation:isolate;--folio-accent:#1d52cc;--folio-ink:#111e39;--folio-hair:#cbd6e6;--folio-sub:#3c485f;--paper:#fff}
+ .folio-range.is-pinned::after{content:"";display:block;height:var(--hold);pointer-events:none}
+ .folio-range.is-pinned .folio-pin{display:flex;flex-direction:column;position:sticky;top:var(--dock);min-width:0}
+ .folio-range.is-pinned .folio-work{display:flow-root;min-width:0;position:relative}
+ .folio-range .folio-rail{display:flex;align-items:center;gap:clamp(.7rem,1.6vw,1.45rem);min-width:0;position:relative;padding:.95rem .1rem;isolation:isolate;color:var(--folio-ink)}
+ .folio-range.is-pinned.rail-first .folio-rail{order:-1}
+ .folio-rail>svg{width:clamp(3.8rem,6vw,5rem);height:auto;flex:none;overflow:visible;color:var(--folio-ink)}
+ .folio-lines{display:grid;grid-template-columns:minmax(0,1fr);flex:1;isolation:isolate;min-width:0}
+ .folio-line{grid-area:1/1;display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem 1.05rem;line-height:1.55;transition:opacity .23s,translate .34s cubic-bezier(.19,.72,.21,1)}
+ .folio-label{color:var(--folio-ink);font-size:clamp(1rem,1.29vw,1.2rem);font-weight:680;letter-spacing:-.025em}
+ .folio-sentence{font-size:clamp(.95rem,1.14vw,1.07rem);color:var(--folio-sub);font-weight:440}
+ .folio-line[aria-hidden=true]{visibility:hidden;opacity:0;translate:0 8px;pointer-events:none}
+ .folio-rail[data-direction=back] .folio-line[aria-hidden=true]{translate:0 -8px}
+ .folio-line[aria-hidden=false]{opacity:1;translate:none;transition-delay:.025s}
+ .folio-tabs{display:flex;align-items:center;gap:.15rem;flex-shrink:0}
+ .folio-cue{appearance:none;background:none;border:0;cursor:pointer;display:grid;height:44px;width:clamp(2.3rem,4.2vw,3.95rem);padding:0 .13rem;align-items:center;position:relative;color:var(--folio-accent);border-radius:.35rem}
+ .folio-cue:focus-visible{outline:2px solid currentColor;outline-offset:0}
+ .folio-notch{display:block;background:var(--folio-hair);height:3px;border-radius:5px;position:relative;transition:scale .2s}
+ .folio-notch::after{content:"";position:absolute;inset:0;background:currentColor;border-radius:inherit;transform-origin:left;transform:scaleX(clamp(0,calc(var(--playhead,0) * 3 - var(--i,0)),1))}
+ .folio-cue:nth-child(2){--i:1}.folio-cue:nth-child(3){--i:2}
+ .folio-cue[aria-pressed=true] .folio-notch{background:color-mix(in srgb,currentColor 28%,var(--folio-hair));scale:1 1.33}
+ .folio-cue[aria-pressed=true] .folio-notch::after{min-width:3px;transform:scaleX(clamp(.12,calc(var(--playhead,0) * 3 - var(--i,0)),1))}
+ @media(hover:hover){.folio-cue:hover .folio-notch{background:currentColor;scale:1 1.6}}
+ .folio-range[data-folio=revision]{--folio-ink:#fff5e9;--folio-sub:#f5e9de;--folio-accent:#ffbb7d;--folio-hair:#816656}
+ .folio-range[data-folio=revision] .press-tools{margin:0 0 .76rem}
+ .folio-range[data-folio=revision] .press-tools p{display:none}
+ .folio-range[data-folio=revision] .press-tools .mode-control{margin-inline:auto}
+ .folio-range[data-folio=revision] .folio-rail{padding-top:.6rem}
+ #mujian .folio-range{--folio-ink:#1f3632;--folio-sub:#43514d;--folio-accent:#44695a;--folio-hair:#bacbc7}
+ .folio-range[data-folio=exports] .folio-rail{border-bottom:1px solid var(--line)}
+ .folio-range[data-folio=audio] .audio-plates{margin:.6rem auto .3rem;width:min(100%,max(38rem,105svh))}
+ .folio-range[data-folio=audio] .folio-work{background:linear-gradient(128deg,#132039,#0c192e);border-radius:.88rem;overflow:clip}
+ .folio-range[data-folio=audio] .audio-plates{background:none;padding:clamp(.65rem,1.6vw,1.4rem)}
+ .folio-range[data-folio=audio]{margin:1.6rem 0 1.2rem}
+ .folio-range[data-folio=atlas] .atlas-art{align-self:center}
+ .folio-range[data-folio=atlas] .atlas-art .exhibit{max-height:none}
+ .folio-range[data-folio=shoe] .shoe-case{margin-top:1rem}
+ .folio-range[data-folio=fit] .process-board{padding-block:.7rem}
+ .folio-range[data-folio=fit] .process-view{min-height:0}
+ .folio-range[data-folio=fit] .process-board .fit-evidence{margin-block:.35rem}
+ .folio-range[data-folio=fit] .process-steps{margin-top:.4rem}
+ .folio-range[data-folio=fit] .folio-rail{padding-block:.5rem}
+ .folio-range[data-folio=handoff] .path-proof figcaption{display:none}
+ .folio-range[data-folio=handoff] .folio-rail{padding-bottom:0}
+ .folio-range[data-folio=labels] .folio-rail{padding-bottom:.2rem}
+ @media(max-width:54rem){
+  .folio-range .folio-rail{gap:.63rem;padding-block:.82rem}
+  .folio-line{display:block}
+  .folio-label{display:block;font-size:1rem;line-height:1.45;margin-bottom:.13rem}
+  .folio-sentence{display:block;font-size:.91rem;line-height:1.53}
+  .folio-rail>svg{width:3.6rem;align-self:flex-start;margin-top:.25rem}
+  .folio-tabs{position:absolute;left:0;bottom:.08rem;width:3.6rem;height:2.3rem}
+  .folio-cue{width:33.33%;padding:0 1.4px;height:100%}
+  .folio-notch{height:2px}
+  .folio-range .folio-lines{min-height:4.3rem}
+  .folio-range[data-folio=audio] .audio-plates{width:100%}
+ }
+ @media(max-width:42rem){
+  .folio-range[data-folio=audio] .audio-plates .exhibit{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:.65rem}
+  .folio-range[data-folio=audio] .audio-plates .audio-wing {max-width:34svw;margin-inline:auto}
+ }
+}
+@media print{
+ .folio-rail{display:none!important}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .folio-range[data-folio=audio] .audio-plates{position:relative;z-index:1}
+ .folio-range[data-folio=audio] .folio-work{perspective:88rem}
+ .folio-range[data-folio=audio]:not(.is-pinned) .folio-work>svg{display:none}
+ .folio-range[data-folio=atlas] .atlas-art {padding-block:clamp(.85rem,2.1svh,1.55rem)}
+ @media(min-width:54.01rem){
+  #pixel .folio-range .pc-street-rack{--pc-h:min(37vw,calc(100svh - var(--mast-height,4rem) - 20rem),38rem)}
+  #pixel .folio-range .pc-street-rack .zoomable{overflow:visible}
+  .folio-range[data-folio=film] .mu-media {padding-top:1rem}
+  .folio-range[data-folio=film] .mu-films video{max-height:52svh;width:100%;object-fit:contain;background:#13202a}
+  .folio-range[data-folio=bottle] .mu-theater{min-height:min(55svh,38vw,34rem)}
+ }
+ @media(max-width:42rem){
+   .folio-range[data-folio=fit] .draft-narrative h2{font-size:1.45rem;line-height:1.24}
+   .folio-range[data-folio=fit] .draft-narrative h2 br{display:none}
+   .folio-range[data-folio=audio] .audio-plates .audio-wing{max-width:min(27svw,14svh)}
+ }
+ @media(max-width:24rem){
+   .folio-range[data-folio=film] .mu-films video {max-height:30svh;object-fit:contain}
+   .folio-range[data-folio=film] .mu-films>div .exhibit {margin-top:.8rem}
+ }
+}
+
+.folio-vector,.folio-work>svg{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .folio-range.is-pinned .folio-vector,.folio-range.is-pinned .folio-work>svg{display:block;pointer-events:none}
+ .folio-range .folio-vector{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ .folio-range .layout-register{stroke:#3063b0;stroke-width:1.1;opacity:calc(.95 - .65 * var(--playhead,0));height:91%}
+ .layout-register .trim-track{opacity:.45;stroke-width:.8;stroke-dasharray:1 6}
+ .layout-register .page-outline{opacity:.53;stroke-width:.95;stroke-dasharray:1}
+ .layout-register .trim-corner{stroke-width:1.2}
+ .layout-register .fiducial{opacity:.67}
+ .folio-range[data-folio=exports] .folio-work{
+   background:radial-gradient(ellipse 58% 60% at 50% 59%,rgb(235 242 255 / .76),transparent);
+ }
+ .folio-range .folio-vector.gold-spacing{stroke:#ffdf96;stroke-width:1.1;stroke-dasharray:1;opacity:.7;z-index:-1}
+ .path-pack{transform:translateX(calc(-75% * var(--pull))) rotateX(calc(-14deg + var(--pull) * 8deg)) rotateY(calc(-39deg + var(--pull) * 25deg))}
+ .path-glass{transform:translateX(calc(75% * var(--pull))) rotateX(calc(-14deg * (1 - var(--pull)))) rotateY(calc(-39deg + 44deg * var(--pull))) translateZ(calc(12px * var(--pull)))}
+ .folio-vector.bottle-orbits{stroke:#ecfed0;z-index:0;opacity:.68;stroke-width:1.1}
+ .bottle-orbits .scent-orbit{stroke-dasharray:1}
+ .bottle-orbits .scent-axis{stroke-dasharray:4 7;opacity:.42}
+ #mu-inspect[data-scent=wood] .bottle-orbits{stroke:#ffb38d}
+ #mu-inspect[data-scent=tea] .bottle-orbits{stroke:#e2e9ff}
+ #pixel .folio-range .pc-proof-leaf{transform-style:preserve-3d}
+ #pixel .folio-range .pc-proof-leaf::after{
+   content:"";position:absolute;inset:0 auto 0 100%;width:24%;transform-origin:0 0;
+   transform:rotateY(90deg);background:linear-gradient(90deg,#41444c,#181b23);
+   box-shadow:inset 0 0 0 1px #81889788;
+ }
+ #pixel .folio-range .pc-proof-leaf:first-child::after{inset:0 100% 0 auto;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#171c26,#484d59)}
+ #pixel .folio-range .pc-proof-leaf::before{
+   content:"";position:absolute;inset:auto 0 100%;height:18%;transform-origin:50% 100%;
+   transform:rotateX(90deg);background:linear-gradient(165deg,#747880,#2f3442);
+ }
+ #pixel .folio-range .pc-proof-leaf{
+   transform:translate3d(calc(var(--dir) * var(--leaf-travel) * var(--pc-turn,1)),0,0) rotateX(calc(-11deg * (1 - var(--pc-turn,1)))) rotateY(calc(var(--dir) * (26deg - 102deg * var(--pc-turn,1)))) rotateZ(calc(var(--dir) * (1.5deg - 1.5deg * var(--pc-turn,1))));
+ }
+ @media(max-width:47rem){
+  .folio-range.is-pinned[data-folio=fit] .draft-narrative{padding-bottom:var(--cue-h,6rem)}
+  .folio-range.is-pinned[data-folio=fit] .folio-rail{position:absolute;inset:calc(var(--tab-start,300px) - var(--cue-h,6rem) - .35rem) 0 auto}
+ }
+ @media(max-width:48rem){
+  .folio-range .layout-register{display:none!important}
+ }
+}
+
+@media screen and (prefers-reduced-motion:no-preference){
+ .folio-range.is-pinned .folio-rail{opacity:calc(1 - var(--drift,0)*.53);translate:0 calc(12px * var(--edge,0))}
+ .folio-range.is-pinned .folio-work:not(:focus-within){opacity:calc(1 - var(--drift,0)*.16)}
+ .folio-range.is-pinned .folio-rail:focus-within{opacity:1;translate:none}
+ .folio-range.is-pinned .folio-line[aria-hidden=false]{animation:folio-read .39s cubic-bezier(.19,.76,.23,1) both}
+ .folio-range.is-pinned .folio-rail[data-direction=back]{--next-y:-8px}
+ @keyframes folio-read{from{opacity:0;translate:0 var(--next-y,8px)}to{opacity:1;translate:0}}
+ .folio-range.is-pinned .folio-label{display:inline-block}
+ .folio-range[data-folio=atlas] .atlas-copy{padding-block:1.6rem}
+ @media(max-width:54rem){
+  .folio-cue{width:24px;height:35px;min-width:24px}
+  .folio-tabs{width:74px;left:-4px}
+  .folio-range.is-pinned .folio-rail{gap:.98rem}
+  .folio-range.is-pinned .folio-label{display:block}
+  .folio-range[data-folio=atlas] .atlas-copy{padding-block:1.12rem}
+ }
+}
+
+/* Short stops. Keep all three comparison buttons, the four image edges and
+   the caption in the readable area between the masthead and the viewport. */
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:46rem) and (max-height:46rem) {
+ .folio-range[data-folio=revision] .press-tools{padding-top:.5rem;margin-bottom:.5rem}
+ .folio-range[data-folio=revision] .press-table{row-gap:.58rem}
+ .folio-range[data-folio=revision] .press-table label{gap:.46rem}
+ .folio-range[data-folio=revision] .print-caption{padding-bottom:.42rem;line-height:1.43}
+ .folio-range[data-folio=revision] .print-mount{height:clamp(5rem,min(30vw,15.5svh),10rem)}
+ .folio-range[data-folio=exports] .export-spread{margin-top:1rem;row-gap:.6rem}
+ .folio-range[data-folio=exports] .export-spread .exhibit a{display:block;width:min(100%,calc(22svh + 1.1rem));margin-inline:auto}
+ .folio-range[data-folio=exports] .export-spread .exhibit:nth-child(2) a{width:min(100%,calc(16.5svh + 1.1rem))}
+}
+
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:48rem) {
+ #mujian .folio-range[data-folio=bottle] .mu-theater{
+   min-height:clamp(11.6rem,var(--bottle-room,100svh),clamp(17.5rem,76vw,23rem))
+ }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:23rem) and (max-height:40rem) {
+ #pixel .folio-range .face-toolbar{gap:.24rem;padding-block:.37rem}
+ #pixel .folio-range .face-layout .faces{padding-top:.25rem}
+}

@@ -1,0 +1,1186 @@
+/*
+ * 周嘉豪作品集 · 2026 当代视觉重塑样式系统（木瓜 / 反重力）
+ * 风格定位：Neo-Swiss Crisp Studio × Luminous Bento × Electric Cobalt
+ * 彻底告别复古泛黄纸底与老宋体：
+ * 1. 纯白画布 #FFFFFF + 极净冷云灰 #F4F6FA + 锐墨 #0B0F1A
+ * 2. 高明度当代强调色：包装 #2558FF（电光克莱因蓝）/ AIGC #00A870（薄荷翡翠）/ AI 产品 #FF4D1C（工业橙）
+ * 3. 全站 Neo-Grotesque 现代粗黑无衬线（Noto Sans SC / FolioSans 700–800 字重）+ 等宽技术标签
+ * 4. 14–20px 柔和建筑圆角 + 悬浮磨砂玻璃顶栏 + 2 列无空洞 Bento 拼版
+ */
+
+@font-face {
+  font-family: "FolioSans";
+  src: url("../Sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FolioSansFallback";
+  src: url("../JHReadingSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 全站现代无衬线 + 等宽技术字族（彻底移除老宋体与复古斜体） */
+  --sans: "Noto Sans SC", "FolioSans", "FolioSansFallback", "PingFang SC", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --ser: var(--sans);
+  --mono: "Cascadia Code", "JetBrains Mono", "SF Mono", ui-monospace, Consolas, var(--sans);
+
+  /* 2026 冰瓷纯白 + 极净冷云灰基底 */
+  --paper: #ffffff;
+  --paper-2: #f4f6fa;
+  --surface-3: #e9eef7;
+  --bg: var(--paper);
+  --ink: #0b0f1a;
+  --ink-2: #4e5a70;
+  --mute: var(--ink-2);
+  --hair: rgba(11, 15, 26, 0.08);
+  --line: var(--hair);
+
+  /* 当代高明度强调色（包装默认：电光克莱因蓝） */
+  --accent: #2558ff;
+  --tone: var(--accent);
+  --role-mark: var(--accent);
+  --accent-soft: rgba(37, 88, 255, 0.09);
+  --accent-glow: rgba(37, 88, 255, 0.24);
+
+  /* NOTCH 暗场展间：深邃冷黑 + 电光酸柠 */
+  --band-dark: #070a12;
+  --band-dark-surface: #111624;
+  --band-dark-ink: #f5f7fc;
+  --band-dark-mute: rgba(245, 247, 252, 0.68);
+  --band-dark-hair: rgba(245, 247, 252, 0.12);
+
+  /* 当代 Bento 圆角与利落缓动 */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-stage: 20px;
+  --radius-frame: 14px;
+  --radius-sm: 10px;
+}
+
+.r1 {
+  --accent: #00a870;
+  --tone: #00a870;
+  --role-mark: #00a870;
+  --accent-soft: rgba(0, 168, 112, 0.1);
+  --accent-glow: rgba(0, 168, 112, 0.24);
+}
+
+.r2 {
+  --accent: #ff4d1c;
+  --tone: #ff4d1c;
+  --role-mark: #ff4d1c;
+  --accent-soft: rgba(255, 77, 28, 0.1);
+  --accent-glow: rgba(255, 77, 28, 0.24);
+}
+
+html { overflow-x: clip; }
+
+body {
+  background: var(--paper);
+  background-image: radial-gradient(ellipse 72% 460px at 74% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+i, em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* 1. 极净亮面磨砂玻璃顶栏 + 胶囊导航态 */
+header {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--hair);
+}
+
+.bar {
+  height: 70px;
+}
+
+.name {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.name i {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-left: 10px;
+}
+
+nav {
+  gap: 8px;
+}
+
+nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink-2);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+nav a:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a[aria-current] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+nav a[aria-current]::after {
+  display: none;
+}
+
+.deliver {
+  padding: 7px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  transition: border-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.deliver:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+p {
+  color: var(--ink-2);
+  line-height: 1.68;
+  max-width: 34em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 2. 全站 Neo-Grotesque 现代粗黑字阶（高冲击、极干脆、零复古感） */
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(44px, 4.9vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.036em;
+  margin: 18px 0 22px;
+  color: var(--ink);
+}
+
+.chapter {
+  padding: 84px 0 24px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.chapter i {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+}
+
+.chapter h2,
+.intro h1 {
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.words h2,
+.gauge h2,
+.offer h2,
+.v79-band-head h2 {
+  font-size: clamp(25px, 2.35vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  margin: 10px 0 12px;
+}
+
+/* 3. 首屏：发光圆点状态胶囊 + 800 字重粗黑主标 + 亮蓝主 CTA + 冰白柔光舞台 */
+.hero {
+  padding: clamp(44px, 4.5vw, 72px) 0 clamp(36px, 3.8vw, 58px);
+  min-height: min(72vh, 720px);
+}
+
+.hero i,
+.intro i {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.hero i::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.hero h3 {
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+.hero-proof-line {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 14px 0 0;
+  letter-spacing: 0.01em;
+}
+
+.hero .links {
+  margin-top: 28px;
+  gap: 12px 14px;
+}
+
+.hero .links a:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14.5px;
+  box-shadow: 0 10px 26px var(--accent-glow);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms var(--ease);
+}
+
+.hero .links a:first-child:hover {
+  transform: translateY(-2px);
+  background: var(--ink);
+  box-shadow: 0 12px 28px rgba(11, 15, 26, 0.2);
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero .links a:not(:first-child) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  transition: border-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.hero .links a:not(:first-child):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.links a, .links button {
+  color: var(--accent);
+  border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  font-weight: 600;
+}
+
+.links a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* 4. 冰瓷柔光主舞台 + 极净圆角展台 */
+.hero .toggle,
+.hero figure > img {
+  background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eef3fb 100%);
+  border: 1px solid rgba(11, 15, 26, 0.06);
+  border-radius: var(--radius-stage);
+  box-shadow: 0 18px 48px rgba(11, 15, 26, 0.06);
+}
+
+.hero .toggle {
+  padding: clamp(20px, 2.4vw, 34px);
+}
+
+.toggle button,
+.detail button,
+.hero figure > a {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  border: 1px solid rgba(11, 15, 26, 0.1);
+  box-shadow: 0 6px 20px rgba(11, 15, 26, 0.08);
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 650;
+  bottom: 16px;
+  right: 16px;
+  border-radius: 999px;
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+.hero figure > a {
+  bottom: 50px;
+  right: 16px;
+}
+
+.toggle button:hover,
+.detail button:hover,
+.hero figure > a:hover {
+  background: #fff;
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.hero figcaption,
+.stage figcaption,
+figcaption {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-top: 12px;
+}
+
+/* 信息横带轻量化 */
+.contents {
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-frame);
+  padding: 14px 22px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.contents a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contents a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* 案例区去高空框，纯净圆角直出 */
+.stage img {
+  height: auto;
+  max-height: clamp(320px, 31vw, 460px);
+  width: 100%;
+  object-fit: contain;
+  border: none;
+  border-radius: var(--radius-frame);
+}
+
+.stage video {
+  border-radius: var(--radius-frame);
+  border: 1px solid var(--hair);
+}
+
+.views button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border-bottom: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.views button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 5. 案例左侧：清透胶囊 + 800 粗黑 H2 + Bento 三联卡 */
+.v79-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.v79-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 0;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.v79-pill.muted {
+  color: var(--ink-2);
+  background: var(--paper-2);
+}
+
+.case-lead {
+  display: block;
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.v79-triad {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 14px 0 20px;
+  padding: 16px 18px;
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.v79-triad div {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.v79-triad dt {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.v79-triad dd {
+  margin: 0;
+  font: 450 13.5px/1.6 var(--sans);
+  color: var(--ink);
+}
+
+/* 6. 展墙系统：纯白主展厅 + 仅 NOTCH 极光冷黑暗场 */
+.gauge {
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-stage);
+  --tone: var(--accent);
+}
+
+.v79-band {
+  padding: clamp(60px, 5.8vw, 92px) 0;
+  margin: 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.v79-band-mujian {
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+
+#keys,
+.v79-band-dark {
+  background-color: var(--band-dark);
+  background-image: radial-gradient(ellipse 68% 420px at 50% 0%, rgba(37, 88, 255, 0.16), transparent 72%);
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 100vmax var(--band-dark);
+  clip-path: inset(0 -100vmax);
+  border-bottom-color: var(--band-dark-hair);
+  color: var(--band-dark-ink);
+  --ink: var(--band-dark-ink);
+  --ink-2: var(--band-dark-mute);
+  --mute: var(--band-dark-mute);
+  --hair: var(--band-dark-hair);
+  --line: var(--band-dark-hair);
+  --paper-2: var(--band-dark-surface);
+  --accent: #ccff00;
+  --tone: #ccff00;
+  --role-mark: #ccff00;
+  --accent-soft: rgba(204, 255, 0, 0.13);
+}
+
+#keys {
+  padding-top: clamp(76px, 6.8vw, 108px);
+}
+
+.v79-band-dark {
+  padding-bottom: clamp(76px, 6.8vw, 108px);
+}
+
+#keys h2,
+#keys h3,
+#keys .case-lead,
+.v79-band-dark h2,
+.v79-band-dark h3,
+.v79-band-dark h4 {
+  color: var(--band-dark-ink);
+}
+
+#keys p,
+.v79-band-dark p {
+  color: var(--band-dark-mute);
+}
+
+#keys .v79-triad dd {
+  color: var(--band-dark-ink);
+}
+
+#keys .links a,
+.v79-band-dark .links a {
+  color: #ccff00;
+  border-bottom-color: rgba(204, 255, 0, 0.4);
+}
+
+.v79-band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.v79-band-head p {
+  margin: 0;
+  font-size: 14.5px;
+  max-width: 34em;
+}
+
+/* 7. 2 列无空洞 Bento 杂志拼版（14px 圆角 + 纯净展卡） */
+.v79-s3-mosaic {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.v79-s3-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.v79-s3-lower {
+  display: grid;
+  grid-template-columns: 1fr 0.88fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.v79-s3-card {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.v79-s3-card button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-frame);
+  background: var(--paper-2);
+  text-align: left;
+  cursor: zoom-in;
+  box-shadow: 0 8px 28px rgba(11, 15, 26, 0.04);
+}
+
+.v79-s3-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 360ms var(--ease);
+}
+
+.v79-s3-card button:hover img {
+  transform: scale(1.022);
+}
+
+.v79-zoom-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(11, 15, 26, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.v79-s3-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.v79-s3-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-frame);
+  background: var(--paper-2);
+}
+
+.v79-s3-meta small {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.v79-s3-meta h4 {
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.v79-s3-meta p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+
+.v79-s3-specs {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: auto 0 0;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.v79-s3-specs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.v79-s3-specs b {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* 8. 沐间 160px 实测区：极净 Bento 直排 */
+.v79-verify160 {
+  margin-top: 44px;
+  padding: 34px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--hair);
+}
+
+.v79-verify-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.v79-verify-top small {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.v79-verify-top h3 {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 4px 0 0;
+}
+
+.v79-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+}
+
+.v79-tabs button {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+.v79-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.v79-ab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.12fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.v79-ab-card {
+  margin: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.v79-ab-card .v79-ab-imgwrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 224px;
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  padding: 16px;
+}
+
+.v79-ab-card img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 8px;
+  transition: width 260ms var(--ease), max-width 260ms var(--ease);
+}
+
+.v79-verify160[data-scale="160"] .v79-ab-card[data-kind="ab"] img {
+  width: 160px;
+  max-width: 160px;
+  box-shadow: 0 8px 24px rgba(11, 15, 26, 0.14);
+}
+
+.v79-ab-card b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-top: 12px;
+  color: var(--ink);
+}
+
+.v79-ab-card p {
+  font-size: 13px;
+  margin: 4px 0 0;
+  line-height: 1.55;
+}
+
+/* 9. 自定义毛玻璃视频控件 */
+.v79-vwrap {
+  position: relative;
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  background: #070a12;
+}
+
+.v79-vwrap video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  cursor: pointer;
+}
+
+.v79-vbar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(7, 10, 18, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: #f5f7fc;
+  font-size: 12.5px;
+}
+
+.v79-vbar button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: #f5f7fc;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.v79-vbar button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  text-decoration: none;
+}
+
+.v79-vprog {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.v79-vprog i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #ccff00;
+}
+
+.v79-vtime {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* 10. 沉浸灯箱 */
+dialog.v79-lightbox {
+  width: min(94vw, 1180px);
+  max-height: 92dvh;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: #0b0f1a;
+  color: #f5f7fc;
+}
+
+dialog.v79-lightbox::backdrop {
+  background: rgba(7, 10, 18, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.v79-lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.v79-lb-head button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #f5f7fc;
+  font-size: 13px;
+}
+
+.v79-lb-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v79-lb-body img {
+  max-width: 100%;
+  max-height: 78dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* 11. 交付与页脚：清爽 Bento 卡片 + 鲜活主按钮 + 轻盈尾注 */
+.methods {
+  padding-top: 28px;
+  gap: 20px;
+}
+
+.methods > div {
+  padding: 22px 24px;
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-frame);
+}
+
+.methods h3 {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.offer {
+  padding: 40px 32px;
+  margin-top: 28px;
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-stage);
+}
+
+.offer .links a:last-child {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 11px 22px;
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.offer .links a:last-child:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.v79-disclaimer {
+  margin: 24px 0 0;
+  padding: 16px 0 0;
+  background: transparent;
+  border-top: 1px solid var(--hair);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.v79-disclaimer b {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+footer.wrap {
+  margin-top: 28px;
+  padding: 28px 0 52px;
+  border-top: 1px solid var(--hair);
+}
+
+footer h3 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.pair,
+.scene78 {
+  overflow: clip;
+}
+
+#keys,
+.v79-band-dark {
+  overflow: visible;
+}
+
+/* 12. 响应式断点 */
+@media (max-width: 960px) {
+  .v79-s3-mosaic,
+  .v79-s3-lower,
+  .v79-ab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offer {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bar {
+    height: auto;
+    padding: 10px 0 12px;
+    gap: 8px;
+  }
+
+  .hero {
+    padding: 22px 0 28px;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10.4vw, 48px);
+    letter-spacing: -0.03em;
+    margin: 12px 0 16px;
+  }
+
+  .hero i {
+    font-size: 11.5px;
+    padding: 5px 12px;
+  }
+
+  .hero .links {
+    margin-top: 20px;
+    gap: 10px 12px;
+  }
+
+  .hero .links a:first-child,
+  .hero .links a:not(:first-child) {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .hero figure > img,
+  .hero .toggle img {
+    height: min(62vw, 280px);
+  }
+
+  .hero figure > a,
+  .toggle button,
+  .detail button {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 12px auto 0;
+  }
+
+  .hero figure {
+    text-align: center;
+  }
+
+  .v79-triad div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .posters,
+  .streets {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+
+  .posters > *,
+  .streets > * {
+    flex: 0 0 74%;
+    scroll-snap-align: start;
+  }
+
+  small,
+  figcaption,
+  dt,
+  .fine,
+  .contents {
+    font-size: max(12px, 0.8em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
