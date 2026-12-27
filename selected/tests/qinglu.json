@@ -1,0 +1,43 @@
+{
+  "size": [
+    1122,
+    1402
+  ],
+  "title_ys_inclusive": [
+    134,
+    268
+  ],
+  "protected_ys_inclusive": [
+    420,
+    1401
+  ],
+  "checks": [
+    {
+      "a": "日常上新",
+      "b": "618 礼赠",
+      "changed": 15755,
+      "outer": 0,
+      "product": 0,
+      "min": 160,
+      "max": 252
+    },
+    {
+      "a": "日常上新",
+      "b": "七夕限定",
+      "changed": 14916,
+      "outer": 0,
+      "product": 0,
+      "min": 160,
+      "max": 253
+    },
+    {
+      "a": "618 礼赠",
+      "b": "七夕限定",
+      "changed": 15452,
+      "outer": 0,
+      "product": 0,
+      "min": 160,
+      "max": 253
+    }
+  ]
+}

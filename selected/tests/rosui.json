@@ -1,0 +1,104 @@
+{
+  "sq": {
+    "rect": [
+      1080,
+      1080,
+      195,
+      15,
+      888,
+      160
+    ],
+    "before": {
+      "txt": "晨露上新",
+      "vol": "30 mL",
+      "inside": 0,
+      "outside": 0
+    },
+    "after": {
+      "txt": "初夏上新",
+      "vol": "30 mL",
+      "inside": 7560,
+      "outside": 0
+    },
+    "fault": {
+      "txt": "初夏上新",
+      "vol": "50 mL",
+      "inside": 7560,
+      "outside": 154
+    },
+    "undo": {
+      "txt": "晨露上新",
+      "vol": "30 mL",
+      "inside": 0,
+      "outside": 0
+    }
+  },
+  "vert": {
+    "rect": [
+      1080,
+      1440,
+      100,
+      37,
+      980,
+      218
+    ],
+    "before": {
+      "txt": "晨露上新",
+      "vol": "30 mL",
+      "inside": 0,
+      "outside": 0
+    },
+    "after": {
+      "txt": "初夏上新",
+      "vol": "30 mL",
+      "inside": 10825,
+      "outside": 0
+    },
+    "fault": {
+      "txt": "初夏上新",
+      "vol": "50 mL",
+      "inside": 10825,
+      "outside": 175
+    },
+    "undo": {
+      "txt": "晨露上新",
+      "vol": "30 mL",
+      "inside": 0,
+      "outside": 0
+    }
+  },
+  "wide": {
+    "rect": [
+      1600,
+      900,
+      55,
+      310,
+      680,
+      485
+    ],
+    "before": {
+      "txt": "晨露上新",
+      "vol": "30 mL",
+      "inside": 0,
+      "outside": 0
+    },
+    "after": {
+      "txt": "初夏上新",
+      "vol": "30 mL",
+      "inside": 8732,
+      "outside": 0
+    },
+    "fault": {
+      "txt": "初夏上新",
+      "vol": "50 mL",
+      "inside": 8732,
+      "outside": 182
+    },
+    "undo": {
+      "txt": "晨露上新",
+      "vol": "30 mL",
+      "inside": 0,
+      "outside": 0
+    }
+  }
+}

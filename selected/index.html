@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>周嘉豪 · 掌上作品 | 品牌包装与 AI 视觉设计</title>
+<style>
+*{box-sizing:border-box}html{background:#f7f5ee;color:#183c32}body{margin:auto;max-width:1080px;padding:0 5vw 45px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}header,footer,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:23px 0;border-bottom:1px solid #9faea4}header span,small{font:12px/1.5 monospace;letter-spacing:.08em}
+header a{font-weight:650}header a:last-child{font-weight:400;font-size:14px}main{display:grid;grid-template-columns:1fr minmax(320px,42%);gap:6%;padding:32px 0;align-items:start}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500}h1{font-size:clamp(34px,4.4vw,58px);line-height:1.18;margin:15px 0}h2{font-size:26px;margin:35px 0 12px}p{color:#50665b;margin:0 0 22px}small,.num{color:#91422a}.num{font:14px monospace;min-width:56px}
+.primary{display:inline-block;background:#183c32;color:white;padding:12px 19px}.link{display:flex;align-items:center;border-top:1px solid #b7c1b6;min-height:52px;gap:10px}.link span:last-child{font:13px monospace;margin-left:auto;color:#6c7163}a:hover,.link:hover,.link:hover span{color:#af4a1a}.primary:hover{background:#974023;color:white}
+#reader{position:sticky;top:10px;align-self:start;scroll-margin-top:10px;max-width:100%;text-align:center}
+#sheet{display:block;width:auto;height:auto;max-width:100%;max-height:80svh;margin:auto;box-shadow:0 4px 18px #16382f21}button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:10px 6px}button:disabled{opacity:.28}nav{font-size:14px;padding-top:8px}#original{color:#50665b;font-size:13px}footer{border-top:1px solid #b7c1b6;margin-top:14px;padding-top:14px;font-size:13px;color:#52675b}.viewer{display:none}
+@media(max-width:760px){body{padding:0 5vw 35px}header{padding:16px 0}header span{display:none}main{display:flex;flex-direction:column;padding-top:10px;gap:8px}main>div{display:contents}#reader{position:static;width:100%;order:2;margin:16px 0 0}#intro{order:1}#list{order:3;width:100%}#intro p{margin:6px 0 10px;font-size:14px}h1{font-size:29px;margin:5px 0}#intro small{display:none}.primary{font-size:14px;padding:8px 13px}.viewer{display:inline-block;font-size:14px;margin-left:16px}h2{font-size:23px;margin-top:23px}#sheet{max-height:76svh}.link{font-size:15px}}
+</style>
+<header><a href="../">周嘉豪　<span>JIAHAO ZHOU</span></a><a href="#files">全部分册 ↓</a></header>
+<main><div><div id="intro"><small>SELECTED WORK　/　2026</small><h1>品牌包装与<br>AI 视觉工作流</h1><p>从一只包装盒到一组上新物料，记录设计取舍、交付和改稿验证。</p><a class="primary" href="pdf/portfolio-26.pdf">完整作品集　26 页 PDF ↗</a><a class="viewer" href="#list">按章节看 ↓</a></div>
+<div id="list"><h2>在线翻阅</h2>
+<a class="link jump" href="#p02"><span class="num">02–06</span>谷雨方向 · AI 视觉工作流<span>↗</span></a>
+<a class="link jump" href="#p07"><span class="num">07–18</span>奈雪方向 · 品牌与包装<span>↗</span></a>
+<a class="link jump" href="#p19"><span class="num">19–22</span>山雾茶事 · 青柚白毫<span>↗</span></a>
+<a class="link jump" href="#p23"><span class="num">23–26</span>露序 · 精华上新<span>↗</span></a>
+<h2 id="files">项目分册</h2>
+<div id="books"></div>
+<h2>互动演示</h2>
+<a class="link" href="demos/banri.html">半日 · 改一次标题，看三种画幅<span>打开 ↗</span></a>
+<a class="link" href="demos/moff.html">MOFF · 抽一封回信<span>打开 ↗</span></a>
+<h2>改稿实测</h2>
+<a class="link" href="tests/rosui.json">露序 · 容量错稿检测<span>JSON ↗</span></a>
+<a class="link" href="tests/qinglu.json">轻露 · 三版标题对比<span>JSON ↗</span></a>
+</div></div>
+<aside id="reader" aria-label="手机作品集"><a id="large" href="pages/01.jpg"><img id="sheet" src="pages/01.jpg" alt="作品目录"></a>
+<nav><button id="prev">← 上一页</button><select id="page" aria-label="选择页码"></select><button id="next">下一页 →</button></nav>
+<a id="original" href="pages/01.jpg">查看高清单页 ↗</a></aside></main>
+<footer>个人作品集　/　求职方向与概念练习均非品牌委托。<a href="#">回到顶部 ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s),num=n=>String(n).padStart(2,'0')
+const books=[['guyu','谷雨方向 · AI 工作流',3],['naixue','奈雪方向 · 品牌设计',12],['mistea','山雾茶事 · 茶饮包装',4],['rosui','露序 · 精华上新',4],['qinglu','轻露 · 植萃护肤概念',4],['moff','MOFF · 六款性格提案',6],['moff-details','MOFF · 商品详情',6],['design-notes','设计对标笔记',2],['selected-18','包装与潮玩选集',18],['collection-42','综合作品集',42]]
+for(let [slug,label,count] of books){let a=document.createElement('a');a.className='link';a.href='pdf/'+slug+'.pdf';a.textContent=label;let s=document.createElement('span');s.textContent=count+' 页 PDF ↗';a.append(s);$('#books').append(a)
+if(['design-notes','qinglu'].includes(slug)){let box=document.createElement('div');box.style='display:flex;gap:8px;margin:0 0 14px';for(let n=1;n<=count;n++){let link=document.createElement('a');link.style='flex:1;max-width:24%';link.href='pages/'+slug+n+'.jpg';let im=new Image();im.loading='lazy';im.src=link.href;im.alt=label+' 第'+n+'页';im.style='width:100%;display:block';link.append(im);box.append(link)}$('#books').append(box)}}
+let pn=1
+for(let i=1;i<=26;i++)$('#page').add(new Option(num(i)+' / 26',i))
+function go(n,scroll=false){if(n<1||n>26)return;pn=n;$('#sheet').src=$('#large').href=$('#original').href='pages/'+num(n)+'.jpg';$('#sheet').alt='周嘉豪手机作品集 第'+n+'页';$('#page').value=n;$('#prev').disabled=n===1;$('#next').disabled=n===26;if(scroll&&matchMedia('(max-width:760px)').matches)$('#reader').scrollIntoView({block:'start'})}
+function change(n,sc=false){if(n<1||n>26)return;history.replaceState(null,'','#p'+num(n));go(n,sc)}
+function hash(){const m=location.hash.match(/^#p(\d\d)$/);if(m)go(+m[1],true)}
+document.querySelectorAll('.jump').forEach(a=>a.onclick=e=>{e.preventDefault();change(+a.hash.slice(2),true)})
+$('#prev').onclick=()=>change(pn-1);$('#next').onclick=()=>change(pn+1);$('#page').onchange=e=>change(+e.target.value)
+window.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')change(pn-1);if(e.key==='ArrowRight')change(pn+1)}
+let xy;$('#sheet').ontouchstart=e=>xy=e.touches.length===1?e.touches[0]:null;$('#sheet').ontouchend=e=>{if(!xy)return;let t=e.changedTouches[0],dx=t.clientX-xy.clientX;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-xy.clientY)*2)change(pn+(dx<0?1:-1));xy=null}
+go(1);hash();window.addEventListener('hashchange',hash)
+</script></html>
